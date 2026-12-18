@@ -1,0 +1,48 @@
+# connaccel-config.yml
+# 
+# Base configuration for Connector Accelerator
+# 
+# 
+
+settings:
+  tas_ttl_mins: 90
+  configonly: false
+  
+oiconfig:
+  postok: false
+  tasEndpoint: https://apmgw.dxi-na1.saas.broadcom.com
+  queryEndpoint: https://doi.dxi-na1.saas.broadcom.com
+  tasToken: <insert TAS token here>
+  cohortId: <insert cohort ID here>
+  
+consumers:
+- id: ariaops
+  type: rest
+  active: true
+  configfile: ariaops.yml
+  #endpoint: https://<vrops>.xxx.com
+  endpoint: http://localhost:7777/health
+  login:
+    authtype: basic
+    uri: /suite-api/api/auth/token/acquire
+    user: username
+    pw: password
+    authsource: authsource
+  datacategories:
+    inventory:
+      enabled: yes
+      pollinterval_mins: 60
+      ttl_days: 0.2
+    topology:
+      enabled: yes
+    metrics:
+      enabled: yes
+      configfile: vcfmetriclist.csv
+      polltypes: [ "HostSystem", "VirtualMachine" ]
+      pollinterval_secs: 300
+      querybatch: 2
+      postdata: false
+      logmetrics: true
+  settings:
+    vcenters: [ "vc_FCF_Shr" ]
+    invlog: true

@@ -1,0 +1,32 @@
+# dynatrace.yml
+#
+# Generic Consumer definition for Dynatrace
+#
+id: dynatrace
+
+product: Aveva
+
+urls:
+- id: elements
+  url: "/elements"
+
+settings:
+  severityMaps:
+  - mapname: "NORMAL_ALARM_1_NOOPEN_NOCLOSE_NOALARM"
+    mappings: "IN TRANSIT,Minor;NORMAL,Normal;ALARM,Critical;ERROR,Major"   
+
+inventory:
+  mdrtypes:
+  - typename: Element
+    keyattr: Id
+    nameattr: Name
+
+  collect:
+  # Management Zones
+  - urlid: elements
+    mdrtype: Element
+    resultArr: Items
+
+  normalize:
+    rules:
+ 

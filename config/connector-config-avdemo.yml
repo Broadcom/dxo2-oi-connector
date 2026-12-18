@@ -1,0 +1,46 @@
+# connaccel-config.yml
+# 
+# Base configuration for Connector Accelerator
+# 
+# 
+
+settings:
+  tas_ttl_mins: 90
+  configonly: true
+  
+oiconfig:
+  postok: false
+  tasEndpoint: https://apmgw.dxi-na1.saas.broadcom.com
+  queryEndpoint: https://doi.dxi-na1.saas.broadcom.com
+  tasToken: <insert TAS token here>
+  cohortId: <insert cohort ID here>
+  
+  
+consumers:
+- id: aveva
+  type: rest
+  active: true
+  configfile: aveva.yml
+  endpoint: https://<server>/piwebapi
+  login:
+    authtype: token
+    authprefix: Basic
+    token: "xxxxxxxxxx"
+  datacategories:
+    inventory:
+      enabled: yes
+      pollinterval_mins: 60
+      ttl_days: 0.2
+    topology:
+      enabled: yes
+    metrics:
+      enabled: no
+      pollInterval_secs: 300
+    alerts:
+      enabled: yes
+      pollInterval_secs: 120
+  settings:
+    custompoll: aveva
+    basePath: "\\\\<pi-server>\\ADMS\\Customer-6"
+    groups: Z_FAA Beacons,Z_Repeaters-Extenders
+    invFilterExp: ".*"

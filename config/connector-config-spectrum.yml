@@ -1,0 +1,40 @@
+# connector-config-spectrum
+# 
+# Test Config for Spectrum inventory poller
+# 
+# 
+
+settings:
+  tas_ttl_mins: 90
+  configonly: true
+  
+oiconfig:
+  postok: false
+  tasEndpoint: https://apmgw.dxi-na1.saas.broadcom.com
+  queryEndpoint: https://doi.dxi-na1.saas.broadcom.com
+  tasToken: <insert TAS token here>
+  cohortId: <insert cohort ID here>
+  
+consumers:
+- id: spectrum
+  type: rest
+  active: true
+  configfile: spectrum.yml
+  endpoint: https://<server>
+  login:
+    authtype: token
+    authprefix: Basic
+    token: "xxxxxxxxxx"
+  datacategories:
+    inventory:
+      enabled: yes
+      pollinterval_mins: 60
+      ttl_days: 0.2
+  settings:
+    custompoll: Spectrum
+    mhfilter:
+    - attribute: "0x129e7"
+      oper: has-substring
+      value: ":NetFlex:"
+    maxrecs: 10      
+    

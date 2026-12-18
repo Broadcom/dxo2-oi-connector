@@ -1,0 +1,186 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.broadcom.aiops.field.oi</groupId>
+  <artifactId>OIIntegrator</artifactId>
+  <version>1.5-beta2</version>
+  <packaging>jar</packaging>
+  <name>OIIntegrator</name>
+  <description>Generic Extensible Integration Framework for OI</description>
+
+  <properties>
+    <!-- Bytecode/API level: 8, per customer requirement (deployment hosts run
+         JRE 8). maven-compiler-plugin honors the release flag, so any JDK 8+ can
+         do the actual compiling (CI builds with 17, see .github/workflows/*.yml)
+         while still emitting Java-8-compatible bytecode and rejecting any API
+         added after 8. Was previously unset, which silently fell back to
+         maven-compiler-plugin 3.1's default of source/target 1.5 and failed to
+         build on any JDK 12 or newer; briefly set to 17 before this customer
+         requirement was confirmed. -->
+    <maven.compiler.release>8</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- Where the runnable deployment bundle is written.  Override to stage a
+         deployment directly, e.g. -Ddeploy.bundle.dir=C:/BCM/deploy/OIIntegrator -->
+    <deploy.bundle.dir>${project.build.directory}</deploy.bundle.dir>
+  </properties>
+
+   <dependencies>
+	<dependency>
+	    <groupId>com.fasterxml.jackson.core</groupId>
+	    <artifactId>jackson-databind</artifactId>
+	    <version>2.15.3</version>
+	</dependency>
+	<!-- https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-core -->
+	<dependency>
+	    <groupId>com.fasterxml.jackson.core</groupId>
+	    <artifactId>jackson-core</artifactId>
+	    <version>2.15.3</version>
+	</dependency>
+	<!-- https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-annotations -->
+	<dependency>
+	    <groupId>com.fasterxml.jackson.core</groupId>
+	    <artifactId>jackson-annotations</artifactId>
+	    <version>2.15.3</version>
+	</dependency>
+	<dependency>
+    	<groupId>com.fasterxml.jackson.dataformat</groupId>
+    	<artifactId>jackson-dataformat-yaml</artifactId>
+    	<version>2.15.3</version> <!-- Use the latest version -->
+	</dependency>
+	<!-- https://mvnrepository.com/artifact/com.jayway.jsonpath/json-path -->
+	<dependency>
+	    <groupId>com.jayway.jsonpath</groupId>
+	    <artifactId>json-path</artifactId>
+	    <version>2.4.0</version>
+	</dependency>
+	<!-- https://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-core -->
+	<dependency>
+	    <groupId>org.apache.logging.log4j</groupId>
+	    <artifactId>log4j-core</artifactId>
+	    <version>2.24.0</version>
+	</dependency>
+	<!-- https://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-api -->
+	<dependency>
+	    <groupId>org.apache.logging.log4j</groupId>
+	    <artifactId>log4j-api</artifactId>
+	    <version>2.24.0</version>
+	</dependency>
+	<!-- https://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-slf4j-impl -->
+	<dependency>
+	    <groupId>org.apache.logging.log4j</groupId>
+	    <artifactId>log4j-slf4j-impl</artifactId>
+	    <version>2.17.1</version>
+	</dependency>
+	<!-- https://mvnrepository.com/artifact/org.slf4j/slf4j-api -->
+	<dependency>
+	    <groupId>org.slf4j</groupId>
+	    <artifactId>slf4j-api</artifactId>
+	    <version>1.7.36</version>
+	</dependency>
+	<!-- https://mvnrepository.com/artifact/org.jdom/jdom2 -->
+	<dependency>
+	    <groupId>org.jdom</groupId>
+	    <artifactId>jdom2</artifactId>
+	    <version>2.0.6.1</version>
+	</dependency>
+	<!-- https://mvnrepository.com/artifact/commons-httpclient/commons-httpclient -->
+	<dependency>
+	    <groupId>commons-httpclient</groupId>
+	    <artifactId>commons-httpclient</artifactId>
+	    <version>3.1</version>
+	</dependency>
+  </dependencies>
+  
+  <build>
+  	<plugins>
+  		<plugin>
+  			<!-- Pinned explicitly.  Maven's default binding is 3.1, which is too old
+  			     to honour maven.compiler.release. -->
+		    <groupId>org.apache.maven.plugins</groupId>
+		    <artifactId>maven-compiler-plugin</artifactId>
+		    <version>3.13.0</version>
+		</plugin>
+		<plugin>
+			<!-- Stamp the version into the manifest so the running app can report it
+			     instead of hardcoding a string that goes stale. -->
+			<groupId>org.apache.maven.plugins</groupId>
+			<artifactId>maven-jar-plugin</artifactId>
+			<version>3.4.1</version>
+			<configuration>
+				<archive>
+					<manifest>
+						<addDefaultImplementationEntries>true</addDefaultImplementationEntries>
+					</manifest>
+				</archive>
+			</configuration>
+		</plugin>
+  		<plugin>
+		    <groupId>org.apache.maven.plugins</groupId>
+		    <artifactId>maven-dependency-plugin</artifactId>
+		    <version>3.8.0</version> <!-- Use the latest version -->
+		    <executions>
+		        <execution>
+		            <id>copy-dependencies</id>
+		            <phase>package</phase> <!-- Or another phase like 'install' -->
+		            <goals>
+		                <goal>copy-dependencies</goal>
+		            </goals>
+		            <configuration>
+		                <outputDirectory>${project.build.directory}/lib</outputDirectory>
+		                <includeScope>runtime</includeScope> <!-- Include runtime dependencies -->
+		            </configuration>
+		        </execution>
+		    </executions>
+		</plugin>
+		<plugin>
+			<artifactId>maven-assembly-plugin</artifactId>
+		    <version>3.7.1</version>
+		    <configuration>
+			  <!-- Was hardcoded to C:/BCM/deploy/OIIntegrator, which cannot work off
+			       Windows.  Now lands in target/ like every other build output; override
+			       with -Ddeploy.bundle.dir=/some/path when staging a real deployment. -->
+			  <outputDirectory>${deploy.bundle.dir}</outputDirectory>
+			  <appendAssemblyId>false</appendAssemblyId>
+		      <descriptors>
+		         <descriptor>src/assembly/deploy.xml</descriptor>
+		      </descriptors>
+		    </configuration>
+		    <executions>
+		      <execution>
+		        <!-- Was never bound to a phase, so the deployment bundle was silently
+		             never built during `mvn package` despite what the docs claimed. -->
+		        <id>build-deploy-bundle</id>
+		        <phase>package</phase>
+		        <goals>
+		          <goal>single</goal>
+		        </goals>
+		      </execution>
+		    </executions>
+		</plugin>
+		<plugin>
+		    <groupId>org.apache.maven.plugins</groupId>
+		    <artifactId>maven-antrun-plugin</artifactId>
+		    <version>3.2.0</version>
+		    <executions>
+		        <execution>
+		            <id>backup-to-local-folder</id>
+		            <phase>package</phase>
+		            <goals>
+		                <goal>run</goal>
+		            </goals>
+		            <configuration>
+		                <target>
+		                    <mkdir dir="${project.basedir}/oldjars" />
+		                    
+		                    <copy file="${project.build.directory}/${project.build.finalName}.jar" 
+		                          tofile="${project.basedir}/oldjars/${project.build.finalName}.jar" 
+		                          overwrite="true" />
+		                    
+		                    <echo message="Backup created in project folder: /oldjars/" />
+		                </target>
+		            </configuration>
+		        </execution>
+		    </executions>
+		</plugin>
+  	</plugins>
+  </build>
+</project>

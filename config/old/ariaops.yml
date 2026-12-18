@@ -1,0 +1,54 @@
+# ariaops.yml
+#
+# Generic Consumer definition for VCF Aria Ops
+#
+
+id: ariaops
+product: VMware
+
+urls:
+- id: resources
+  url: /suite-api/api/resources?adapterKind={adapterKind}&resourceKind={resourceKind}&_no_links=true
+
+#pagination:
+
+inventory:
+  mdrtypes:
+  - typename: VCenter
+    keyattr: identifier
+    nameattr: resourceKey.name
+  - typename: HostSystem
+    keyattr: identifier
+    nameattr: resourceKey.name
+  - typename: VirtualMachine
+    keyattr: identifier
+    nameattr: resourceKey.name
+  
+  collect:
+  # VCenters
+  - urlid: resources
+    mdrtype: VCenter
+    params: 
+      adapterKind: VMWARE
+      resourceKind: VMWare Adapter Instance
+    resultArr: resourceList
+    filter:
+      name: vcenters
+      attr: resourceKey.name
+  
+  normalize:
+    rules:
+    - ruleName: vcenters
+      matchCriteria:
+      - attr: mdrtype
+        oper: equals
+        value: VCenter
+      mapattr:
+        ci_unique_id: identifier
+        name: resourceKey.name
+
+     
+           
+    
+    
+  

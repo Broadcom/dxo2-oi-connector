@@ -1,0 +1,67 @@
+# f5conf.yml
+#
+# Consumer mappings for F5 Config
+#
+id: f5conf
+
+product: F5LTM
+
+inventory:
+  mdrtypes: 
+  - { typename: pool, keyattr: id, nameattr: name }
+  - { typename: node, keyattr: id, nameattr: name }
+  - { typename: virtual, keyattr: id, nameattr: name }
+  - { typename: virtual-address, keyattr: id, nameattr: address }
+  - { typename: F5Device, keyattr: id, nameattr: name }
+  
+  normalize:
+    rules:
+################
+    - ruleName: nodes
+      matchCriteria:
+      - { attr: mdrtype, oper: equals, value: node }
+      setattr:
+        oitype: HOST
+      copylist: id,partition,port,raw_ipaddress,hostname,fqdn
+      mapattr:
+        ipAddress: address
+################
+    - ruleName: vipaddr
+      matchCriteria:
+      - { attr: mdrtype, oper: equals, value: virtual-address }
+      copylist: id, partition, port
+      setattr:
+        oitype: VIPaddress
+      mapattr:
+        ipAddress: address
+        lbhost: Device
+################
+    - ruleName: pools
+      matchCriteria: 
+      - { attr: mdrtype, oper: equals, value: pool }
+      setattr:
+        oitype: F5LTMPool
+      copylist: id,app_id,app_env,partition
+      mapattr:
+        lbhost: Device
+#################
+    - ruleName: vips
+      matchCriteria: 
+      - { attr: mdrtype, oper: equals, value: virtual }
+      setattr:
+        oitype: F5LTMVIP
+      copylist: id,app_id,app_env,destination,partition,ipAddress
+      mapattr:
+        lbhost: Device
+      format:
+        app_key: ${app_id}_${app_env}
+#################
+    - ruleName: devices
+      matchCriteria:
+      - { attr: mdrtype, oper: equals, value: F5Device }
+      setattr:
+        oitype: LoadBalancer
+      copylist: id
+      mapattr:
+        hostname: name
+##############

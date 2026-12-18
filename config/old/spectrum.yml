@@ -1,0 +1,73 @@
+# spectrum
+#
+# Configuration for polling CA-Spectrum
+# This is supplemental to Spectrum Data Publisher
+# The use case is geared towards Event Models that don't easily map to OI
+#
+#
+id: dynatrace
+
+product: Spectrum
+
+urls:
+- id: models
+  url: "/spectrum/restful/models"
+
+settings: 
+  invattributes: [ "0x10006e", "0x129e7", "0x11ee8", "0x12adb", "0x11d42" ]
+  contentType: xml
+
+#pagination:
+#  scheme: followlink
+#  settings:
+#    linkpath: link
+#    linkattr: href
+
+inventory:
+  mdrtypes:
+  - typename: Model
+    keyattr: ModelHandle
+    nameattr: "0x1006e"
+    productInTasKey: false
+
+  collect:
+  # Management Zones
+  - urlid: models
+    mdrtype: Model
+    resultArr: model-responses
+    entrytag: model
+    forEachSetting: mhfilter
+
+  normalize:
+    rules:
+    - ruleName: allModels
+      matchCriteria:
+      - attr: mdrtype
+        oper: equals
+        value: model 
+      copylist: ModelHandle
+      valuemaps: 
+      - inattr: 0x129e7
+        outattr: oitype
+        default: Device
+        mappings:
+        - { oper: "contains", inval: ":NetFlex:", outval: "SONETDevice" }
+        - { oper: "contains", inval: ":PulseNet NMS:", outval: "EDETSCADARTU" }
+        - { oper: "contains", inval: ":WellTrack NMS:", outval: "EDETSCADARTU" }
+      setattr:
+        category: Network
+      mapattr:
+        name: "0x1006e"
+        TopologyModelNameString: "0x129e7"
+        ModelClass: "0x11ee8"
+        hostname: "0x1006e"
+        "spectrum.groups": "0x12adb"
+        spectrum_landscape: "0x11d42"
+      format:
+        ci_unique_id: ${spectrum_landscape}_${ModelHandle}
+        
+        
+        
+      
+     
+ 

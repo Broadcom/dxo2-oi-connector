@@ -1,0 +1,12 @@
+settings:
+  postok: false
+  inputfile: test/ConnectorAccelerator.log.6
+  matchexpr: .*ConnectorInstance - (\{.*)
+  #matchexpr: .*Json received - (\{.*)
+  breakexpr: ^\d{4}-\d\d-\d\d.*
+  multiline: true
+  #filter: bsm_alertname,Aspire_CeteraBroker_Failures
+  outputfile: test/capaylodas.json
+  connaccel_endpoint: http://localhost:7777
+  event_source: oem
+  delay: 0

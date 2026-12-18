@@ -1,0 +1,6 @@
+Device,VIP Name,VIP Destination,VIP Port,Pool Name,Pool Members,Server IP,Server Port
+f5server,Prod/P-235-myvip-VIP,Prod/172.22.33.44,8443,Prod/P-235-mypool,Prod/myserver1.mydomain.com,10.36.25.192
+f5server,Prod/P-235-myvip-VIP,Prod/172.22.33.44,8443,Prod/P-235-mypool,Prod/myserver2.mydomain.com,10.36.25.193
+f5server,Prod/P-235-myvip-VIP,Prod/172.22.33.44,8443,Prod/P-235-mypool,Prod/myserver3.mydomain.com,any6
+f5server,Common/P-546-myvip-VIP,Prod/172.33.44.55,7443,Prod/P-546-mypool,Prod/myserver4.mydomain.com,333
+f5server,Common/P-546-myvip-VIP,Prod/172.33.44.55,7443,none,--,--

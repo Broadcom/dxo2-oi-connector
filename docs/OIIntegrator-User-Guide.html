@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OIIntegrator User Guide</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.6;
+      color: #222;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 30px 60px 30px;
+    }
+    h1 { font-size: 22pt; color: #1a1a2e; border-bottom: 2px solid #1a1a2e; padding-bottom: 6px; margin-top: 40px; }
+    h2 { font-size: 16pt; color: #16213e; border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-top: 36px; }
+    h3 { font-size: 13pt; color: #0f3460; margin-top: 28px; }
+    h4 { font-size: 11pt; color: #333; margin-top: 20px; }
+    p { margin: 8px 0 12px 0; }
+    code {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 9.5pt;
+      background: #f4f4f4;
+      border: 1px solid #ddd;
+      border-radius: 3px;
+      padding: 1px 4px;
+    }
+    pre {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 9pt;
+      background: #f8f8f8;
+      border: 1px solid #ddd;
+      border-left: 4px solid #0f3460;
+      border-radius: 3px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 10px 0 18px 0;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 12px 0 20px 0;
+      font-size: 10pt;
+    }
+    th {
+      background-color: #1a1a2e;
+      color: #fff;
+      padding: 8px 12px;
+      text-align: left;
+      font-weight: bold;
+    }
+    td {
+      border: 1px solid #ccc;
+      padding: 7px 12px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background-color: #f5f7fa; }
+    .note {
+      background: #eaf4fb;
+      border-left: 4px solid #2196F3;
+      padding: 10px 14px;
+      margin: 14px 0;
+      font-size: 10pt;
+    }
+    .warning {
+      background: #fff8e1;
+      border-left: 4px solid #FFC107;
+      padding: 10px 14px;
+      margin: 14px 0;
+      font-size: 10pt;
+    }
+    .toc { background: #f5f7fa; border: 1px solid #ddd; padding: 16px 24px; margin: 20px 0 36px 0; display: inline-block; }
+    .toc a { color: #0f3460; text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .toc ol { margin: 6px 0; padding-left: 24px; }
+    .toc li { margin: 4px 0; }
+    .cover {
+      text-align: center;
+      margin: 60px 0 60px 0;
+      padding: 40px;
+      border: 2px solid #1a1a2e;
+      border-radius: 6px;
+    }
+    .cover h1 { border: none; font-size: 28pt; color: #1a1a2e; }
+    .cover p { font-size: 12pt; color: #555; margin: 6px 0; }
+    ul li, ol li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================ COVER PAGE -->
+<div class="cover">
+  <h1>OIIntegrator</h1>
+  <h2 style="border:none; font-size:18pt; color:#0f3460;">User Guide</h2>
+  <p style="font-size:14pt; margin-top:20px;">DX Operational Observability Integration Framework</p>
+  <p>&nbsp;</p>
+  <p><strong>Version:</strong> 1.5</p>
+  <p><strong>Product:</strong> Broadcom DX Operational Observability (DX O2)</p>
+  <p><strong>Author:</strong> Broadcom Field Engineering</p>
+  <p><strong>Date:</strong> June 2026</p>
+</div>
+
+<!-- ============================================================ TABLE OF CONTENTS -->
+<div class="toc">
+  <strong>Table of Contents</strong>
+  <ol>
+    <li><a href="#intro">Introduction</a></li>
+    <li><a href="#concepts">Key Concepts and Terminology</a></li>
+    <li><a href="#architecture">Architecture Overview</a></li>
+    <li><a href="#prerequisites">Prerequisites</a></li>
+    <li><a href="#installation">Installation and Directory Layout</a></li>
+    <li><a href="#configuration">Configuration</a>
+      <ol>
+        <li><a href="#config-master">Master Configuration File (connector-config.yml)</a></li>
+        <li><a href="#config-datasource">Per-Integration Data Source Config Files</a></li>
+        <li><a href="#config-logging">Logging Configuration</a></li>
+      </ol>
+    </li>
+    <li><a href="#running">Running OIIntegrator</a></li>
+    <li><a href="#integrations">Supported Integrations</a>
+      <ol>
+        <li><a href="#int-ariaops">VMware Aria Ops (vRealize Operations)</a></li>
+        <li><a href="#int-dynatrace">Dynatrace</a></li>
+        <li><a href="#int-spectrum">Broadcom Spectrum</a></li>
+        <li><a href="#int-f5">F5 LTM (CSV File)</a></li>
+        <li><a href="#int-aveva">Aveva PI</a></li>
+        <li><a href="#int-csv">Generic CSV</a></li>
+      </ol>
+    </li>
+    <li><a href="#datacategories">Data Categories</a></li>
+    <li><a href="#normalization">Normalization Rules</a></li>
+    <li><a href="#extending">Extending OIIntegrator (Developer Guide)</a></li>
+    <li><a href="#logfiles">Log Files Reference</a></li>
+    <li><a href="#troubleshooting">Troubleshooting Quick Reference</a></li>
+  </ol>
+</div>
+
+
+<!-- ============================================================ 1. INTRODUCTION -->
+<h1 id="intro">1. Introduction</h1>
+
+<p>
+  OIIntegrator is a multi-threaded Java integration framework that collects inventory, topology, metric,
+  and alert data from external monitoring and management systems and ingests that data into
+  <strong>Broadcom DX Operational Observability (DX O2)</strong> via its TAS (Topology and Analytics Service)
+  graph API.
+</p>
+<p>
+  Each external system is represented as a <strong>Consumer</strong> — an independently scheduled, polling
+  thread that connects to a data source, retrieves current state, normalizes the data into the DX O2 canonical
+  format, and posts it to the DX O2 graph store. Multiple consumers can run simultaneously, each on its own
+  polling schedule.
+</p>
+<p>OIIntegrator is intended to be deployed by Broadcom Field Engineering in customer environments where
+  DX O2 does not have a native connector for a given data source, or where custom topology mapping or
+  normalization logic is required.</p>
+
+<h2>1.1 What OIIntegrator Does</h2>
+<ul>
+  <li>Connects to external systems (REST APIs or local/shared files) on a configurable polling schedule.</li>
+  <li>Collects Configuration Items (CIs) such as hosts, virtual machines, load balancers, pools, and applications.</li>
+  <li>Normalizes and transforms raw data into DX O2's standard CI format.</li>
+  <li>Builds topology (relationships between CIs) and posts vertices and edges to DX O2.</li>
+  <li>Optionally collects and registers metric time-series data (e.g., VMware host performance metrics).</li>
+  <li>Optionally forwards alert/event data.</li>
+</ul>
+
+<h2>1.2 Supported Data Sources (out of the box)</h2>
+<table>
+  <tr><th>Data Source</th><th>Consumer Type</th><th>Config File</th></tr>
+  <tr><td>VMware Aria Ops (vRealize Operations)</td><td>REST</td><td>ariaops.yml</td></tr>
+  <tr><td>Dynatrace</td><td>REST</td><td>dynatrace.yml</td></tr>
+  <tr><td>Broadcom Spectrum</td><td>REST (XML)</td><td>spectrum.yml</td></tr>
+  <tr><td>F5 LTM (CSV export)</td><td>File</td><td>f5conf.yml</td></tr>
+  <tr><td>Aveva PI</td><td>REST</td><td>aveva.yml</td></tr>
+  <tr><td>Generic CSV file</td><td>File</td><td>custom</td></tr>
+</table>
+
+
+<!-- ============================================================ 2. KEY CONCEPTS -->
+<h1 id="concepts">2. Key Concepts and Terminology</h1>
+
+<table>
+  <tr><th>Term</th><th>Definition</th></tr>
+  <tr>
+    <td><strong>Consumer</strong></td>
+    <td>A single data source integration instance. Each consumer runs as its own thread, polls a specific
+    data source, and is identified by a unique <code>id</code> in the configuration. A single OIIntegrator
+    instance can run multiple consumers simultaneously.</td>
+  </tr>
+  <tr>
+    <td><strong>CI (Configuration Item)</strong></td>
+    <td>Any managed entity collected from a data source — a server, VM, load balancer, pool, application,
+    network device, etc.</td>
+  </tr>
+  <tr>
+    <td><strong>MDR Type</strong></td>
+    <td>The internal type name used within OIIntegrator to classify a CI during collection and normalization
+    (e.g., <code>HostSystem</code>, <code>VirtualMachine</code>, <code>pool</code>). MDR types are defined
+    in the data source config file.</td>
+  </tr>
+  <tr>
+    <td><strong>OI Type (<code>oitype</code>)</strong></td>
+    <td>The type label posted to DX O2 for a CI — the value that appears in the DX O2 UI
+    (e.g., <code>HOST</code>, <code>ESXHost</code>, <code>F5LTMPool</code>). Mapped from MDR type via
+    normalization rules.</td>
+  </tr>
+  <tr>
+    <td><strong>TAS</strong></td>
+    <td>Topology and Analytics Service — the DX O2 graph store API that accepts CI and relationship data.</td>
+  </tr>
+  <tr>
+    <td><strong>Vertex</strong></td>
+    <td>A single CI record in the DX O2 graph (analogous to a node). Each vertex has a unique external ID,
+    a type, and a set of attributes.</td>
+  </tr>
+  <tr>
+    <td><strong>Edge / Relationship</strong></td>
+    <td>A directed relationship between two vertices in the DX O2 graph (e.g., a VIP <em>contains</em> a Pool,
+    a Host <em>isHostedBy</em> a VCenter).</td>
+  </tr>
+  <tr>
+    <td><strong>TTL (Time-to-Live)</strong></td>
+    <td>How long DX O2 retains a posted CI before automatically expiring it. Controlled by
+    <code>tas_ttl_mins</code> in the master config. If OIIntegrator stops posting (e.g., the system is
+    decommissioned), DX O2 will automatically remove stale data after the TTL expires.</td>
+  </tr>
+  <tr>
+    <td><strong>Normalizer</strong></td>
+    <td>The rule engine that transforms raw API response data into DX O2-standard field names and values
+    according to rules defined in the data source config YAML.</td>
+  </tr>
+  <tr>
+    <td><strong><code>postok</code></strong></td>
+    <td>Master enable/disable switch for actually posting data to DX O2. When set to <code>false</code>
+    (the default in the shipped configuration), the full pipeline runs but nothing is sent to DX O2 —
+    useful for safe testing and dry runs.</td>
+  </tr>
+  <tr>
+    <td><strong><code>cohortId</code></strong></td>
+    <td>The DX O2 tenant/cohort identifier. All data posted by OIIntegrator is associated with this tenant.</td>
+  </tr>
+</table>
+
+
+<!-- ============================================================ 3. ARCHITECTURE -->
+<h1 id="architecture">3. Architecture Overview</h1>
+
+<p>
+  OIIntegrator is a multi-stage pipeline. Each stage runs as a separate Java thread and communicates with
+  adjacent stages through bounded in-memory queues. This design ensures that slow data sources or a slow
+  DX O2 endpoint cannot block other parts of the pipeline.
+</p>
+
+<pre>
+┌────────────────────────────────────────────────────────────────┐
+│  Startup: OIIntegrator.main()                                  │
+│  1. Load connector-config.yml                                  │
+│  2. Test TAS connectivity (exit if unreachable)                │
+│  3. Start pipeline threads (Normalizer, Processor, Ingestor)   │
+│  4. Create and start one Consumer thread per active consumer   │
+└────────────────────────────────────────────────────────────────┘
+
+[Consumer Threads]        [OINormalizer]      [NormInvProcessor]    [TASIngestor]
+  REST / File             (1 thread)          (1 thread)            (1 thread)
+  Poll data source        Apply rules         Build TAS             POST to DX O2
+  every N minutes         Transform fields    Vertex/Edge objects   /tas/graph/store
+        │                       │                   │                    │
+        ▼                       ▼                   ▼                    ▼
+  normalizeQ  ──────►  processQ     ──────►  tasIngestQ  ──────►  DX O2 TAS API
+  (cap: 1000)          (cap: 1000)           (cap: 50)
+</pre>
+
+<h3>Stage Descriptions</h3>
+<table>
+  <tr><th>Stage</th><th>Thread Name</th><th>Role</th></tr>
+  <tr>
+    <td><strong>Consumer</strong></td>
+    <td><code>Consumer &lt;consumerid&gt;</code></td>
+    <td>Polls a data source (REST API or file), applies optional filters, and places raw items on the normalize queue.</td>
+  </tr>
+  <tr>
+    <td><strong>OINormalizer</strong></td>
+    <td><code>OINormalizer</code></td>
+    <td>Dequeues raw items, evaluates match criteria, and applies transform rules (copylist, mapattr, setattr, format, valuemap) to produce a normalized payload.</td>
+  </tr>
+  <tr>
+    <td><strong>NormalizedInventoryProcessor</strong></td>
+    <td><code>NormInvProcessor</code></td>
+    <td>Groups normalized items into batches of up to 500, constructs TAS Vertex and Relationship objects, and queues TASDocument bundles for ingestion.</td>
+  </tr>
+  <tr>
+    <td><strong>OITASIngestor</strong></td>
+    <td><code>OITASIngestor</code></td>
+    <td>Dequeues TASDocument bundles and POSTs them to DX O2's <code>/tas/graph/store</code> endpoint. Logs the full JSON payload to <code>logs/tasingestor.log</code>.</td>
+  </tr>
+</table>
+
+<h3>Metric Data Path (separate from the inventory pipeline)</h3>
+<p>When metrics are enabled for a consumer, a separate inner <code>MetricPoller</code> thread is started
+after inventory collection. It polls metric time-series values and publishes them directly to DX O2's
+metric endpoints — bypassing the normalizer/processor/ingestor queue pipeline.</p>
+
+<pre>
+Consumer thread  ──►  MetricPoller (inner thread)
+                         │
+                         ├── POST /metadata/registerMetric  (first time per metric)
+                         └── POST /nass/metricValue/store   (each poll cycle)
+</pre>
+
+<h3>Queue Back-Pressure</h3>
+<p>
+  All three inter-stage queues are bounded. If a downstream stage is slow, the upstream stage will block
+  and log a <em>"Waiting for &lt;queue name&gt; queue"</em> warning. This is normal under heavy load and
+  ensures the JVM does not run out of memory. It does not indicate data loss.
+</p>
+
+
+<!-- ============================================================ 4. PREREQUISITES -->
+<h1 id="prerequisites">4. Prerequisites</h1>
+
+<table>
+  <tr><th>Requirement</th><th>Details</th></tr>
+  <tr>
+    <td><strong>Java Runtime</strong></td>
+    <td>Java 11 or later (Java 17 LTS recommended). The <code>java</code> binary must be on the system PATH.</td>
+  </tr>
+  <tr>
+    <td><strong>DX O2 TAS Token</strong></td>
+    <td>A valid Bearer JWT token for your DX O2 tenant. Tokens are obtained from the DX O2 portal or via
+    the DX O2 authentication API. Tokens expire — plan for rotation.</td>
+  </tr>
+  <tr>
+    <td><strong>DX O2 Cohort ID</strong></td>
+    <td>The tenant/cohort GUID for your DX O2 instance (e.g., <code>A1B2C3D4-E5F6-7890-ABCD-EF1234567890</code>).</td>
+  </tr>
+  <tr>
+    <td><strong>DX O2 Endpoint URLs</strong></td>
+    <td>The TAS endpoint base URL (e.g., <code>https://apmgw.dxi-na1.saas.broadcom.com</code>) and query
+    endpoint (e.g., <code>https://doi.dxi-na1.saas.broadcom.com</code>).</td>
+  </tr>
+  <tr>
+    <td><strong>Network Access</strong></td>
+    <td>Outbound HTTPS (port 443) from the OIIntegrator host to the DX O2 endpoints and to each data source
+    endpoint. If a proxy is required, it must be configured (see Section 6.1).</td>
+  </tr>
+  <tr>
+    <td><strong>Data Source Credentials</strong></td>
+    <td>Username/password or API token for each enabled consumer (e.g., Aria Ops service account,
+    Dynatrace API token).</td>
+  </tr>
+  <tr>
+    <td><strong>File System Permissions</strong></td>
+    <td>The OS user running OIIntegrator needs read access to the installation directory and write access
+    to the <code>logs/</code> subdirectory.</td>
+  </tr>
+</table>
+
+
+<!-- ============================================================ 5. INSTALLATION -->
+<h1 id="installation">5. Installation and Directory Layout</h1>
+
+<h2>5.1 Obtaining OIIntegrator</h2>
+<p>
+  OIIntegrator is distributed as a Maven-built JAR. To build from source, run the following from the
+  project root:
+</p>
+<pre>mvn package</pre>
+<p>
+  The Maven assembly plugin packages the full deployment to <code>C:/BCM/deploy/OIIntegrator</code>
+  (configurable in <code>pom.xml</code>).
+</p>
+
+<h2>5.2 Directory Layout</h2>
+<p>After deployment, the OIIntegrator installation directory has the following structure:</p>
+<pre>
+OIIntegrator/
+├── OIIntegrator-1.5.jar        ← Main application JAR
+├── connector-config.yml        ← Master configuration file (edit this)
+├── config/
+│   ├── log4j2.xml              ← Logging configuration
+│   ├── ariaops.yml             ← Aria Ops data source config
+│   ├── dynatrace.yml           ← Dynatrace data source config
+│   ├── spectrum.yml            ← Spectrum data source config
+│   ├── f5conf.yml              ← F5 LTM data source config
+│   └── aveva.yml               ← Aveva PI data source config
+├── lib/
+│   └── *.jar                   ← Runtime dependencies (auto-populated by Maven)
+├── logs/                       ← Created on first run
+│   ├── oiconnector.log
+│   ├── tasingestor.log
+│   ├── consumers/
+│   │   └── invpayload-&lt;id&gt;.log
+│   └── metrics/
+│       └── metrics-&lt;id&gt;.log
+└── start.sh / start.bat        ← Launch scripts
+</pre>
+
+<div class="note">
+  <strong>Note:</strong> OIIntegrator <em>must</em> be launched from its installation directory.
+  The logging configuration uses the relative path <code>./config/log4j2.xml</code>. If you launch from
+  a different working directory, logging will not initialize correctly and output will go to the console only.
+</div>
+
+<h2>5.3 Pre-Run Setup</h2>
+<p>Before the first run, create the log directories if they do not already exist:</p>
+<pre>mkdir logs
+mkdir logs\consumers
+mkdir logs\metrics</pre>
+
+
+<!-- ============================================================ 6. CONFIGURATION -->
+<h1 id="configuration">6. Configuration</h1>
+
+<p>OIIntegrator uses a two-level configuration structure:</p>
+<ol>
+  <li><strong>Master config</strong> (<code>connector-config.yml</code>) — defines global DX O2 connection
+  settings and the list of active consumers.</li>
+  <li><strong>Per-integration data source config</strong> (e.g., <code>config/ariaops.yml</code>) — defines
+  how to collect and normalize data from a specific system. Referenced from the master config.</li>
+</ol>
+
+<!-- ---- 6.1 Master Config ---- -->
+<h2 id="config-master">6.1 Master Configuration File (connector-config.yml)</h2>
+
+<p>
+  This file is the primary entry point. It is passed as a command-line argument when OIIntegrator is
+  launched. If no argument is given, the application looks for <code>connector-config.yml</code> in the
+  current working directory.
+</p>
+
+<h3>Complete Annotated Example</h3>
+<pre>
+settings:
+  tas_ttl_mins: 90          # How long (minutes) DX O2 retains posted CI data before expiry.
+                            # Must be longer than the longest poll interval.
+
+oiconfig:
+  postok: false             # IMPORTANT: Set to 'true' for production.
+                            # When false, data is collected and logged but never posted to DX O2.
+                            # Use false for testing / dry-run validation.
+  tasEndpoint: https://apmgw.dxi-na1.saas.broadcom.com
+                            # Base URL of the DX O2 TAS API (no trailing slash).
+  queryEndpoint: https://doi.dxi-na1.saas.broadcom.com
+                            # Base URL of the DX O2 query/graph API.
+  tasToken: eyJ...          # Bearer JWT token for DX O2 authentication.
+  cohortId: A1B2C3D4-...    # Your DX O2 tenant/cohort GUID.
+
+consumers:
+  - id: f5ltm               # Unique identifier for this consumer. Used in thread names and log files.
+    type: file              # Consumer type: 'rest' or 'file'.
+    active: true            # Set to false to disable without removing the configuration.
+    configfile: f5conf.yml  # Data source config file (looked up in the config/ directory).
+    datacategories:
+      inventory:
+        enabled: yes
+      topology:
+        enabled: yes
+    settings:
+      inputfile: pools.csv  # For file consumers: path to the input file.
+      informat: f5config    # File format identifier.
+
+  - id: ariaops
+    type: rest
+    active: false
+    configfile: ariaops.yml
+    endpoint: https://&lt;vrops-host&gt;.example.com
+                            # Base URL of the data source REST API.
+    login:
+      authtype: ariaops     # Auth type: ariaops | basic | token
+      uri: /suite-api/api/auth/token/acquire
+      user: username
+      pw: password
+      authsource: authsource
+    datacategories:
+      inventory:
+        enabled: yes
+        pollinterval_mins: 60   # How often to poll inventory (minutes).
+        ttl_days: 0.2           # Per-consumer TTL override (days). Overrides tas_ttl_mins.
+      topology:
+        enabled: yes
+      metrics:
+        enabled: no
+        pollInterval_secs: 300  # Metric poll interval (seconds).
+    settings:
+      vcenters: [ "vc_FCF_Shr" ]   # Consumer-specific filter: only collect these vCenters.
+</pre>
+
+<h3>oiconfig Fields</h3>
+<table>
+  <tr><th>Field</th><th>Required</th><th>Description</th></tr>
+  <tr><td><code>postok</code></td><td>Yes</td><td>Master switch. <code>true</code> = post to DX O2. <code>false</code> = dry-run (no posting). Default in shipped config: <code>false</code>.</td></tr>
+  <tr><td><code>tasEndpoint</code></td><td>Yes</td><td>Base URL of the DX O2 TAS graph store API.</td></tr>
+  <tr><td><code>queryEndpoint</code></td><td>Yes</td><td>Base URL of the DX O2 graph query API.</td></tr>
+  <tr><td><code>tasToken</code></td><td>Yes</td><td>Bearer JWT token for DX O2 authentication. Tokens expire and must be refreshed periodically.</td></tr>
+  <tr><td><code>cohortId</code></td><td>Yes</td><td>DX O2 tenant/cohort GUID.</td></tr>
+</table>
+
+<h3>Consumer Fields</h3>
+<table>
+  <tr><th>Field</th><th>Required</th><th>Description</th></tr>
+  <tr><td><code>id</code></td><td>Yes</td><td>Unique identifier string. Used as the thread name and log file name suffix. Must be unique across all consumers.</td></tr>
+  <tr><td><code>type</code></td><td>Yes</td><td><code>rest</code> or <code>file</code>.</td></tr>
+  <tr><td><code>active</code></td><td>Yes</td><td><code>true</code> to enable, <code>false</code> to skip at startup.</td></tr>
+  <tr><td><code>configfile</code></td><td>Yes</td><td>Name of the data source YAML file in the <code>config/</code> directory.</td></tr>
+  <tr><td><code>endpoint</code></td><td>REST only</td><td>Base URL of the data source API (no trailing slash).</td></tr>
+  <tr><td><code>login.authtype</code></td><td>REST only</td><td>Authentication type: <code>ariaops</code>, <code>basic</code>, or <code>token</code>.</td></tr>
+  <tr><td><code>login.uri</code></td><td>REST (ariaops/basic)</td><td>Login endpoint URI (relative to <code>endpoint</code>).</td></tr>
+  <tr><td><code>login.user</code> / <code>login.pw</code></td><td>REST (ariaops/basic)</td><td>Credentials for the data source.</td></tr>
+  <tr><td><code>login.token</code></td><td>REST (token)</td><td>Pre-configured API token (e.g., Dynatrace API key).</td></tr>
+  <tr><td><code>datacategories</code></td><td>Yes</td><td>Enables/disables and configures each data category (inventory, topology, metrics, alerts).</td></tr>
+  <tr><td><code>settings</code></td><td>No</td><td>Consumer-specific settings (e.g., vCenter filter, input file path, page size).</td></tr>
+</table>
+
+<h3>settings Block (Global)</h3>
+<table>
+  <tr><th>Field</th><th>Description</th></tr>
+  <tr><td><code>tas_ttl_mins</code></td><td>Time-to-live in minutes for all CI data posted to DX O2. Should be at least 2–3 times the longest poll interval to prevent premature expiry between polls. Example: if the longest poll interval is 60 minutes, set to at least 150.</td></tr>
+</table>
+
+<div class="warning">
+  <strong>Important:</strong> The shipped <code>connector-config.yml</code> has <code>postok: false</code>
+  by default. You must change this to <code>postok: true</code> before OIIntegrator will post any data to DX O2.
+  This is intentional — it allows safe testing without affecting the production DX O2 environment.
+</div>
+
+<!-- ---- 6.2 Data Source Config ---- -->
+<h2 id="config-datasource">6.2 Per-Integration Data Source Config Files</h2>
+
+<p>
+  Each consumer references a data source config YAML file via its <code>configfile:</code> setting. These
+  files define what to collect, how to collect it, and how to normalize (transform) the raw data before
+  posting to DX O2. They live in the <code>config/</code> directory.
+</p>
+
+<h3>Top-Level Structure</h3>
+<pre>
+id: ariaops           # Must match the consumer's configfile name (without extension).
+product: VMware       # Product label applied to all DX O2 vertices for this consumer.
+
+urls:                 # (REST consumers) Named URL templates.
+  - id: resources
+    url: /suite-api/api/resources?adapterKind={adapterKind}&amp;resourceKind={resourceKind}
+
+inventory:
+  mdrtypes:           # Define the CI types collected by this consumer.
+    - typename: VCenter
+      keyattr: identifier       # JSON attribute used as the unique key.
+      nameattr: resourceKey.name # JSON attribute used as the display name.
+
+  collect:            # One entry per data fetch operation.
+    - collid: vcenters
+      urlid: resources          # Reference to a URL defined in 'urls'.
+      mdrtype: VCenter
+      params:                   # URL parameter overrides (substituted into {placeholders}).
+        adapterKind: VMWARE
+        resourceKind: VMWareAdapter Instance
+      resultArr: resourceList   # JSON array key in the API response.
+      filter:                   # Optional: only keep items matching this filter.
+        name: vcenters
+        attr: resourceKey.name
+
+    - collid: clusters
+      foreach:                  # Loop through previously collected items of this type.
+        mdrtype: VCenter
+      urlid: ...
+      addFromParent:            # Copy attributes from the parent object into child items.
+        vcenter: resourceKey.name
+
+  normalize:          # Transformation rules applied after collection.
+    global:           # Applied to ALL items regardless of type.
+      mapattr:
+        ci_unique_id: identifier
+        name: resourceKey.name
+    rules:            # Type-specific rules.
+      - ruleName: esxhosts
+        matchCriteria:
+          - { attr: mdrtype, oper: inlist, value: [ "HostSystem", "VirtualMachine" ] }
+        mapattr:
+          fqdn: resourceKey.name
+        format:
+          hostname: ${$fn_shortName( fqdn )}
+</pre>
+
+<h3>collect Block Fields</h3>
+<table>
+  <tr><th>Field</th><th>Description</th></tr>
+  <tr><td><code>collid</code></td><td>Unique identifier for this collection step. Referenced in log output.</td></tr>
+  <tr><td><code>urlid</code></td><td>References a URL defined in the <code>urls:</code> section.</td></tr>
+  <tr><td><code>mdrtype</code></td><td>The MDR type assigned to items collected by this step.</td></tr>
+  <tr><td><code>params</code></td><td>URL parameter key/value pairs substituted into <code>{placeholder}</code> tokens in the URL template.</td></tr>
+  <tr><td><code>resultArr</code></td><td>The JSON array key in the API response that contains the collection results.</td></tr>
+  <tr><td><code>foreach</code></td><td>Causes this collection step to loop over each previously collected item of the specified <code>mdrtype</code>, using its attributes as URL parameters. Used for hierarchical discovery.</td></tr>
+  <tr><td><code>filter</code></td><td>Optional inclusion filter: only items whose named attribute is in the configured filter list (from consumer <code>settings:</code>) are retained.</td></tr>
+  <tr><td><code>addFromParent</code></td><td>Copies attributes from the parent (foreach) item into each child item.</td></tr>
+  <tr><td><code>maxrecs</code></td><td>Optional: limits the number of items collected. Useful during testing.</td></tr>
+</table>
+
+<!-- ---- 6.3 Logging Config ---- -->
+<h2 id="config-logging">6.3 Logging Configuration</h2>
+
+<p>
+  Logging is controlled by <code>config/log4j2.xml</code>. The default log level for all OIIntegrator
+  classes is <code>DEBUG</code>.
+</p>
+
+<p>To change the log level without restarting the application, edit <code>config/log4j2.xml</code> and
+change the <code>level</code> attribute of the main logger:</p>
+
+<pre>
+&lt;!-- Default: DEBUG --&gt;
+&lt;Logger name="com.broadcom" level="DEBUG" additivity="false"&gt;
+
+&lt;!-- For more detail (HTTP bodies, full payloads): --&gt;
+&lt;Logger name="com.broadcom" level="TRACE" additivity="false"&gt;
+</pre>
+
+<div class="note">
+  <strong>Note:</strong> The log configuration is monitored for changes every 60 seconds. A restart is
+  not required for log level changes to take effect.
+</div>
+<div class="warning">
+  <strong>Warning:</strong> TRACE logging produces very large log files very quickly, especially with large
+  data sets. Revert to DEBUG once troubleshooting is complete.
+</div>
+
+
+<!-- ============================================================ 7. RUNNING -->
+<h1 id="running">7. Running OIIntegrator</h1>
+
+<h2>7.1 Launch Command</h2>
+<p>Launch OIIntegrator from its installation directory:</p>
+<pre>java -classpath ./OIIntegrator-1.5.jar;lib/* com.broadcom.aiops.field.oiconn.OIIntegrator connector-config.yml</pre>
+<p>On Linux/macOS, use a colon separator in the classpath:</p>
+<pre>java -classpath ./OIIntegrator-1.5.jar:lib/* com.broadcom.aiops.field.oiconn.OIIntegrator connector-config.yml</pre>
+<p>You may also pass an alternate config file name as the argument:</p>
+<pre>java -classpath ./OIIntegrator-1.5.jar:lib/* com.broadcom.aiops.field.oiconn.OIIntegrator my-custom-config.yml</pre>
+
+<h2>7.2 Startup Sequence</h2>
+<p>On startup, OIIntegrator performs the following steps in order:</p>
+<ol>
+  <li>Loads and parses <code>connector-config.yml</code> (or the specified config file).</li>
+  <li>Tests connectivity to the DX O2 TAS endpoint. <strong>The application exits if this test fails.</strong></li>
+  <li>Starts the three pipeline threads: OINormalizer, NormalizedInventoryProcessor, OITASIngestor.</li>
+  <li>Starts one Consumer thread for each consumer with <code>active: true</code>.</li>
+  <li>Each Consumer performs its first inventory poll immediately, then repeats on the configured interval.</li>
+</ol>
+
+<h2>7.3 Verifying the Application Is Running</h2>
+<p>Check <code>logs/oiconnector.log</code> for lines similar to:</p>
+<pre>
+INFO  [main] OIIntegrator - Starting OIIntegrator version 1.5
+INFO  [main] OIIntegrator - TAS connection established
+INFO  [Consumer ariaops] RESTConsumer - Polling inventory
+INFO  [OITASIngestor] OITASIngestor - Publishing batch containing 42 vertices and 38 edges
+INFO  [OITASIngestor] OITASIngestor - Publish to OI complete
+</pre>
+
+<h2>7.4 Dry-Run Mode (<code>postok: false</code>)</h2>
+<p>
+  When <code>postok: false</code> is set, OIIntegrator runs the complete collection and normalization
+  pipeline but does not post anything to DX O2. You will see the following in the log:
+</p>
+<pre>INFO  [OITASIngestor] OITASIngestor - Posting to OI not enabled</pre>
+<p>
+  This mode is useful for verifying that configuration is correct, normalization rules are working, and
+  that the expected inventory items are being collected and transformed — all without touching the
+  production DX O2 environment.
+</p>
+<p>
+  The full JSON payload that <em>would</em> have been posted is still written to
+  <code>logs/tasingestor.log</code> for inspection.
+</p>
+
+<h2>7.5 Stopping OIIntegrator</h2>
+<p>
+  OIIntegrator runs until its process is terminated. Send a <code>SIGTERM</code> (Linux/macOS) or close the
+  console window (Windows), or use Task Manager / <code>kill</code> to stop the process. There is no
+  graceful shutdown hook — in-flight polling cycles will be abandoned.
+</p>
+
+
+<!-- ============================================================ 8. DATA CATEGORIES -->
+<h1 id="datacategories">8. Data Categories</h1>
+
+<p>
+  Each consumer can independently enable or disable four categories of data. They are configured in the
+  <code>datacategories:</code> block of each consumer entry in <code>connector-config.yml</code>.
+</p>
+
+<table>
+  <tr><th>Category</th><th>Description</th><th>Key Config Fields</th></tr>
+  <tr>
+    <td><strong>inventory</strong></td>
+    <td>CI records (hosts, VMs, devices, etc.) posted as vertices to the DX O2 graph. This is the
+    foundational category — topology, metrics, and alerts all depend on inventory being present.</td>
+    <td><code>enabled</code>, <code>pollinterval_mins</code>, <code>ttl_days</code></td>
+  </tr>
+  <tr>
+    <td><strong>topology</strong></td>
+    <td>Relationships (edges) between CIs. Topology is always built from the inventory collected in the
+    same poll cycle. No separate poll interval — topology runs at the end of each inventory poll.</td>
+    <td><code>enabled</code></td>
+  </tr>
+  <tr>
+    <td><strong>metrics</strong></td>
+    <td>Time-series performance data associated with inventory items. Polled on a separate, typically
+    shorter interval (seconds). Requires inventory to be collected first so that metric registrations
+    can be resolved to DX O2 vertex IDs.</td>
+    <td><code>enabled</code>, <code>pollInterval_secs</code>, <code>settings.configfile</code></td>
+  </tr>
+  <tr>
+    <td><strong>alerts</strong></td>
+    <td>Alert/event data from the data source. Forwarded to DX O2 as alert objects.</td>
+    <td><code>enabled</code></td>
+  </tr>
+</table>
+
+<h3>Example: Enabling All Categories</h3>
+<pre>
+datacategories:
+  inventory:
+    enabled: yes
+    pollinterval_mins: 60
+  topology:
+    enabled: yes
+  metrics:
+    enabled: yes
+    pollInterval_secs: 300
+    settings:
+      configfile: ariaops-metrics.yml
+  alerts:
+    enabled: no
+</pre>
+
+
+<!-- ============================================================ 9. NORMALIZATION -->
+<h1 id="normalization">9. Normalization Rules</h1>
+
+<p>
+  After a consumer collects raw data from a source, the <strong>OINormalizer</strong> transforms it into
+  the DX O2 canonical field format using rules defined in the data source config YAML. Understanding these
+  rules is essential for customizing what data appears in DX O2 and how it is labeled.
+</p>
+
+<h2>9.1 How the Rule Engine Works</h2>
+<ol>
+  <li>The <strong>global</strong> normalizer block (if present) is applied to every item regardless of type.</li>
+  <li>The <strong>rules</strong> list is evaluated in order. Any rule whose <code>matchCriteria</code> is satisfied
+  is applied (multiple rules can match the same item — they are applied in order, each building on the previous result).</li>
+  <li>After all rules, if <code>name</code> is not set, it defaults to the item's key attribute.</li>
+  <li>The <code>oitype</code> value is translated to the final DX O2 <code>type</code> field and a
+  <code>ci_unique_id</code> is constructed if not explicitly mapped.</li>
+  <li>Required attributes (<code>reqattrs:</code>) are validated. Items missing any required attribute are
+  <strong>dropped</strong> and will not appear in DX O2.</li>
+</ol>
+
+<h2>9.2 Match Criteria</h2>
+<p>Each rule has an optional <code>matchCriteria:</code> list. A rule applies if <em>all</em> criteria match.</p>
+<table>
+  <tr><th>Operator</th><th>Description</th><th>Example</th></tr>
+  <tr><td><code>equals</code></td><td>Exact string match.</td><td><code>{ attr: mdrtype, oper: equals, value: pool }</code></td></tr>
+  <tr><td><code>inlist</code></td><td>Value is in a list of strings.</td><td><code>{ attr: mdrtype, oper: inlist, value: [HOST, VM] }</code></td></tr>
+  <tr><td><code>regex</code></td><td>Attribute value matches a regular expression.</td><td><code>{ attr: name, oper: regex, value: ".*-prod.*" }</code></td></tr>
+</table>
+
+<h2>9.3 Transform Operations</h2>
+<p>Within each matching rule, transforms are applied in the following order:</p>
+
+<table>
+  <tr><th>Operation</th><th>Purpose</th><th>Example</th></tr>
+  <tr>
+    <td><code>copylist</code></td>
+    <td>Copy named attributes verbatim from the source payload to the output. Comma-separated list.</td>
+    <td><code>copylist: id, partition, port</code></td>
+  </tr>
+  <tr>
+    <td><code>setattr</code></td>
+    <td>Hard-code a fixed value for an attribute.</td>
+    <td><code>setattr: { oitype: HOST }</code></td>
+  </tr>
+  <tr>
+    <td><code>valuemap</code></td>
+    <td>Map specific input values to specific output values (lookup table).</td>
+    <td><code>valuemap: { status: { UP: "Active", DOWN: "Inactive" } }</code></td>
+  </tr>
+  <tr>
+    <td><code>mapattr</code></td>
+    <td>Rename/remap a source attribute to a destination attribute name. Optionally, extract a value
+    using a regex capture group.</td>
+    <td><code>mapattr: { hostname: resourceKey.name }</code></td>
+  </tr>
+  <tr>
+    <td><code>format</code></td>
+    <td>Build an attribute value from an expression. Supports <code>${attr}</code> variable substitution
+    and built-in functions.</td>
+    <td><code>format: { hostname: "${$fn_shortName( fqdn )}" }</code></td>
+  </tr>
+</table>
+
+<h3>Built-in Format Functions</h3>
+<table>
+  <tr><th>Function</th><th>Description</th></tr>
+  <tr><td><code>$fn_shortName(attr)</code></td><td>Returns the portion of a string before the first dot. Useful for extracting a short hostname from an FQDN (e.g., <code>host.example.com</code> → <code>host</code>).</td></tr>
+</table>
+
+<h2>9.4 Required Attributes</h2>
+<p>
+  Use <code>reqattrs:</code> in a rule to declare attributes that must be present after normalization.
+  If any required attribute is missing or empty, the item is silently dropped from the pipeline.
+</p>
+<pre>
+reqattrs: hostname, ipAddress
+</pre>
+
+<h2>9.5 Example: F5 LTM Node Rule</h2>
+<pre>
+- ruleName: nodes
+  matchCriteria:
+    - { attr: mdrtype, oper: equals, value: node }
+  setattr:
+    oitype: HOST
+  copylist: id, partition, port
+  mapattr:
+    ipAddress: address
+    hostname: name
+</pre>
+<p>
+  This rule matches all items of MDR type <code>node</code>, assigns the DX O2 type <code>HOST</code>,
+  copies <code>id</code>, <code>partition</code>, and <code>port</code> verbatim, and renames
+  <code>address</code> → <code>ipAddress</code> and <code>name</code> → <code>hostname</code>.
+</p>
+
+
+<!-- ============================================================ 10. SUPPORTED INTEGRATIONS -->
+<h1 id="integrations">10. Supported Integrations</h1>
+
+<!-- ---- 10.1 Aria Ops ---- -->
+<h2 id="int-ariaops">10.1 VMware Aria Ops (vRealize Operations)</h2>
+
+<p>
+  The Aria Ops consumer connects to the VMware Aria Ops REST API and performs a hierarchical traversal
+  of the VMware infrastructure: vCenter → Datacenter → Cluster → ESX Host → Virtual Machine.
+</p>
+
+<h3>CI Types Collected</h3>
+<table>
+  <tr><th>DX O2 Type</th><th>Source Object</th></tr>
+  <tr><td>VCenter</td><td>Aria Ops vSphere Adapter Instance</td></tr>
+  <tr><td>DataCenter</td><td>VMware DataCenter</td></tr>
+  <tr><td>Cluster</td><td>VMware ClusterComputeResource</td></tr>
+  <tr><td>ESXHost</td><td>VMware HostSystem</td></tr>
+  <tr><td>VirtualMachine</td><td>VMware VirtualMachine</td></tr>
+</table>
+
+<h3>Authentication</h3>
+<p>Use <code>authtype: ariaops</code>. Credentials are submitted to the Aria Ops login URI to obtain a
+session token, which is then used for subsequent API calls.</p>
+
+<h3>Key Consumer Settings</h3>
+<table>
+  <tr><th>Setting</th><th>Description</th></tr>
+  <tr><td><code>vcenters</code></td><td>List of vCenter names to collect. If specified, only these vCenters (and their children) are collected. If omitted, all vCenters are collected.</td></tr>
+</table>
+
+<h3>Metrics Support</h3>
+<p>When metrics are enabled, the Aria Ops consumer polls time-series performance data (CPU, memory, disk,
+network) for ESX Hosts and VMs at the configured <code>pollInterval_secs</code> interval.</p>
+
+<!-- ---- 10.2 Dynatrace ---- -->
+<h2 id="int-dynatrace">10.2 Dynatrace</h2>
+
+<p>
+  The Dynatrace consumer connects to the Dynatrace REST API (v2) and collects host entities, synthetic
+  test monitors, HTTP checks, and management zone groupings.
+</p>
+
+<h3>Authentication</h3>
+<p>Use <code>authtype: token</code> with a Dynatrace API token (<code>login.token:</code>). The token is
+sent as an <code>Api-token</code> authorization header.</p>
+
+<h3>Key Consumer Settings</h3>
+<table>
+  <tr><th>Setting</th><th>Description</th></tr>
+  <tr><td><code>tenant</code></td><td>Dynatrace environment/tenant GUID (embedded in API URLs).</td></tr>
+  <tr><td><code>invfields</code></td><td>Additional Dynatrace API fields to request (e.g., <code>+fromRelationships,+tags,+managementZones</code>).</td></tr>
+  <tr><td><code>pagesize</code></td><td>Number of items per page for paginated API responses (default: 500).</td></tr>
+  <tr><td><code>invlog</code></td><td>Set to <code>true</code> to log raw inventory API responses for debugging.</td></tr>
+</table>
+
+<!-- ---- 10.3 Spectrum ---- -->
+<h2 id="int-spectrum">10.3 Broadcom Spectrum</h2>
+
+<p>
+  The Spectrum consumer uses Broadcom Spectrum's XML-over-REST API to collect network device (model)
+  inventory and topology. It constructs XML query documents, POSTs them to Spectrum's OneClick REST
+  endpoint, and parses the XML responses.
+</p>
+
+<h3>Authentication</h3>
+<p>Use <code>authtype: basic</code> with Spectrum OneClick credentials.</p>
+
+<h3>Notes</h3>
+<ul>
+  <li>Spectrum API responses are XML, which the consumer automatically converts to JSON before normalization.</li>
+  <li>The Spectrum consumer requires a custom config file (<code>spectrum.yml</code>) that defines the
+  XML query templates and attribute mappings.</li>
+</ul>
+
+<!-- ---- 10.4 F5 LTM ---- -->
+<h2 id="int-f5">10.4 F5 LTM (CSV File)</h2>
+
+<p>
+  The F5 LTM consumer reads a de-normalized CSV export from an F5 BIG-IP system and builds a complete
+  load balancer topology in DX O2. No direct connection to the F5 device is required — only the CSV file.
+</p>
+
+<h3>CSV File Format</h3>
+<p>The input CSV must contain the following columns:</p>
+<table>
+  <tr><th>Column</th><th>Description</th></tr>
+  <tr><td>VIP Name</td><td>Name of the virtual server (VIP)</td></tr>
+  <tr><td>VIP Destination</td><td>VIP IP address</td></tr>
+  <tr><td>VIP Port</td><td>VIP listening port</td></tr>
+  <tr><td>Pool Name</td><td>Name of the load balancer pool</td></tr>
+  <tr><td>Pool Members</td><td>Pool member node name</td></tr>
+  <tr><td>Server IP</td><td>Pool member server IP</td></tr>
+  <tr><td>Server Port</td><td>Pool member server port</td></tr>
+  <tr><td>Device</td><td>F5 device hostname</td></tr>
+</table>
+
+<h3>CI Types Collected</h3>
+<table>
+  <tr><th>DX O2 Type</th><th>Description</th></tr>
+  <tr><td><code>LoadBalancer</code></td><td>F5 device</td></tr>
+  <tr><td><code>F5LTMVIP</code></td><td>Virtual server (VIP)</td></tr>
+  <tr><td><code>VIPaddress</code></td><td>Virtual IP address</td></tr>
+  <tr><td><code>F5LTMPool</code></td><td>Load balancer pool</td></tr>
+  <tr><td><code>HOST</code></td><td>Pool member node (server)</td></tr>
+</table>
+
+<h3>Topology Relationships Created</h3>
+<table>
+  <tr><th>Source</th><th>Relationship</th><th>Target</th></tr>
+  <tr><td>LoadBalancer</td><td>contains</td><td>F5LTMVIP</td></tr>
+  <tr><td>F5LTMVIP</td><td>contains</td><td>F5LTMPool</td></tr>
+  <tr><td>VIPaddress</td><td>IsUsedBy</td><td>F5LTMVIP</td></tr>
+  <tr><td>F5LTMPool</td><td>DependsOn</td><td>HOST (node)</td></tr>
+</table>
+
+<h3>Configuration</h3>
+<p>In <code>connector-config.yml</code>, set the consumer <code>settings:</code> block:</p>
+<pre>
+settings:
+  inputfile: pools.csv     # Path to the F5 CSV export file.
+  informat: f5config       # Must be set to 'f5config' for F5 LTM CSV files.
+</pre>
+
+<!-- ---- 10.5 Aveva PI ---- -->
+<h2 id="int-aveva">10.5 Aveva PI</h2>
+
+<p>
+  The Aveva PI consumer connects to the Aveva PI Web API to collect industrial data assets and their
+  attributes for DX O2 visibility.
+</p>
+
+<!-- ---- 10.6 Generic CSV ---- -->
+<h2 id="int-csv">10.6 Generic CSV</h2>
+
+<p>
+  The generic CSV consumer reads any CSV file with a header row and treats each row as a CI. Column
+  headers become attribute names. This is useful for one-off or custom inventory feeds where a full
+  REST consumer is not warranted.
+</p>
+<p>
+  One CI type is produced per file. Use normalization rules in the data source config to map column
+  names to DX O2 attribute names and set the appropriate <code>oitype</code>.
+</p>
+
+
+<!-- ============================================================ 11. EXTENDING -->
+<h1 id="extending">11. Extending OIIntegrator (Developer Guide)</h1>
+
+<p>
+  OIIntegrator is designed to be extended. New data sources can be added by either configuring an
+  existing consumer type (for standard REST or CSV sources) or by writing a new Java consumer class
+  (for sources requiring custom logic).
+</p>
+
+<h2>11.1 Adding a New REST Consumer (Config Only)</h2>
+<p>
+  For REST APIs that return JSON and use standard authentication, no Java code is required. Create a
+  new data source config YAML file in <code>config/</code> and add a consumer entry in
+  <code>connector-config.yml</code>.
+</p>
+<ol>
+  <li>Create <code>config/mysource.yml</code> defining the product name, MDR types, URL templates,
+  collect steps, and normalization rules.</li>
+  <li>Add a consumer entry in <code>connector-config.yml</code> with <code>type: rest</code> and
+  <code>configfile: mysource.yml</code>.</li>
+  <li>Set <code>active: true</code> and provide endpoint/login details.</li>
+  <li>Start OIIntegrator with <code>postok: false</code> and check <code>logs/tasingestor.log</code>
+  to verify the expected payload structure before enabling posting.</li>
+</ol>
+
+<h2>11.2 Adding a New Custom REST Consumer (Java)</h2>
+<p>
+  For data sources requiring custom collection logic (e.g., non-standard auth, XML responses, complex
+  hierarchical traversal), subclass <code>RESTConsumer</code>:
+</p>
+<ol>
+  <li>Create a new class in <code>com.broadcom.aiops.field.oiconn.rest</code> that extends
+  <code>RESTConsumer</code>.</li>
+  <li>Override <code>initialize()</code> for any custom setup.</li>
+  <li>Override <code>run()</code> or <code>pollInventory()</code> for custom collection logic.</li>
+  <li>Register the consumer class by setting <code>settings.custompoll: &lt;classname&gt;</code>
+  in the consumer config block (e.g., <code>custompoll: ariaops</code>).</li>
+</ol>
+
+<h2>11.3 Adding a New File Consumer (Java)</h2>
+<p>Subclass <code>FileConsumer</code> in <code>com.broadcom.aiops.field.oiconn.file</code>:</p>
+<ol>
+  <li>Implement <code>initialize()</code> to resolve and validate the input file path.</li>
+  <li>Implement <code>run()</code> to read the file, build <code>PolledInvItem</code> objects, and
+  put them on the normalize queue.</li>
+  <li>Implement <code>pollTopology()</code> if the data source has topology relationships to build.</li>
+</ol>
+
+<h2>11.4 Authentication Types</h2>
+<table>
+  <tr><th>authtype</th><th>Class</th><th>Use Case</th></tr>
+  <tr><td><code>ariaops</code></td><td><code>AriaOpsAuthenticator</code></td><td>VMware Aria Ops — POSTs credentials to a login URI and extracts a session token from the response.</td></tr>
+  <tr><td><code>basic</code></td><td><code>BasicAuthenticator</code></td><td>HTTP Basic authentication (Base64-encoded username:password in the Authorization header).</td></tr>
+  <tr><td><code>token</code></td><td><code>BasicTokenAuthenticator</code></td><td>Pre-configured API token. Token is sent as a custom header (e.g., <code>Api-token</code> for Dynatrace).</td></tr>
+</table>
+
+<h2>11.5 Pagination Schemes</h2>
+<p>OIIntegrator supports two automatic pagination schemes for REST consumers:</p>
+<table>
+  <tr><th>Scheme</th><th>Description</th></tr>
+  <tr><td><code>ByResponseAttrPagination</code></td><td>Extracts a <code>nextPageKey</code> (or equivalent) attribute from each API response and appends it as a query parameter to the next request. Continues until no next-page key is returned.</td></tr>
+  <tr><td><code>FollowLinkPagination</code></td><td>Follows a next-page URL embedded in the response body. Continues until no next-page URL is returned.</td></tr>
+</table>
+
+
+<!-- ============================================================ 12. LOG FILES -->
+<h1 id="logfiles">12. Log Files Reference</h1>
+
+<p>
+  All log file paths are relative to the working directory from which OIIntegrator is launched. The
+  logging configuration is defined in <code>config/log4j2.xml</code>.
+</p>
+
+<table>
+  <tr><th>Log File</th><th>Contents</th><th>Roll Policy</th><th>When to Check</th></tr>
+  <tr>
+    <td><code>logs/oiconnector.log</code></td>
+    <td>Main application log — all threads, all components. Startup, consumer activity, normalizer,
+    processor, and ingestor output.</td>
+    <td>20 MB, up to 10 rolled files</td>
+    <td>Always — this is the primary diagnostic log.</td>
+  </tr>
+  <tr>
+    <td><code>logs/tasingestor.log</code></td>
+    <td>Full JSON payloads (vertices + edges) posted to DX O2's <code>/tas/graph/store</code> endpoint.</td>
+    <td>20 MB, up to 20 rolled files</td>
+    <td>When data is not appearing in DX O2, or to verify the exact payload structure being submitted.</td>
+  </tr>
+  <tr>
+    <td><code>logs/consumers/invpayload-&lt;id&gt;.log</code></td>
+    <td>Raw normalized inventory payload per consumer — one item per log entry, before bundling.</td>
+    <td>20 MB, up to 20 rolled files</td>
+    <td>When specific inventory items are missing from DX O2.</td>
+  </tr>
+  <tr>
+    <td><code>logs/metrics/metrics-&lt;id&gt;.log</code></td>
+    <td>Metric time-series data per consumer.</td>
+    <td>Daily + 50 MB, up to 10 rolled files</td>
+    <td>When metric values are not flowing for a specific consumer.</td>
+  </tr>
+  <tr>
+    <td><code>logs/metricmeta-&lt;id&gt;.log</code></td>
+    <td>Metric registration payloads per consumer (sent to DX O2 to define metric definitions).</td>
+    <td>20 MB, up to 10 rolled files</td>
+    <td>When metrics appear in raw data but are not registered as metric definitions in DX O2.</td>
+  </tr>
+</table>
+
+<h3>Log Entry Format</h3>
+<pre>YYYY-MM-DD HH:mm:ss.SSS [LEVEL] [ThreadName] [ClassName] - Message</pre>
+<p>Example:</p>
+<pre>
+2026-06-02 08:15:43.210 [INFO ] [Consumer ariaops] [rest.RESTConsumer] - Polling inventory
+2026-06-02 08:15:44.001 [ERROR] [Consumer ariaops] [rest.RESTConsumer] - Error in REST request, statusline = HTTP/1.1 401 Unauthorized
+</pre>
+
+<div class="note">
+  <strong>Tip:</strong> Consumer threads are named <code>Consumer &lt;consumerid&gt;</code>, where
+  <code>&lt;consumerid&gt;</code> matches the <code>id:</code> field in <code>connector-config.yml</code>.
+  This makes it easy to filter log output for a specific integration.
+</div>
+
+
+<!-- ============================================================ 13. TROUBLESHOOTING -->
+<h1 id="troubleshooting">13. Troubleshooting Quick Reference</h1>
+
+<h2>13.1 Application Won't Start</h2>
+<div class="note">Check <strong>console output</strong> first — very early startup errors appear on stdout before log4j2 initializes, not in the log file.</div>
+<table>
+  <tr><th>Log Message</th><th>Cause</th><th>Resolution</th></tr>
+  <tr><td><code>Error loading/parsing config &lt;msg&gt;</code></td><td>YAML parse error or file not found</td><td>Check YAML indentation, colons, and that the file exists in the working directory.</td></tr>
+  <tr><td><code>No 'consumers' found - nothing to do</code></td><td>Missing <code>consumers:</code> section</td><td>Add at least one consumer to <code>connector-config.yml</code>.</td></tr>
+  <tr><td><code>Error loading data source configuration</code></td><td>Consumer <code>configfile:</code> not found or malformed</td><td>Verify the file exists in <code>config/</code> and is valid YAML.</td></tr>
+  <tr><td><code>Unable to establish connection to OI</code></td><td>DX O2 TAS endpoint unreachable</td><td>Check network connectivity, firewall rules, and that <code>tasEndpoint</code> URL is correct.</td></tr>
+</table>
+
+<h2>13.2 No Data Appearing in DX O2</h2>
+<table>
+  <tr><th>Check</th><th>What to Look For</th></tr>
+  <tr><td><code>postok</code> setting</td><td>If <code>postok: false</code>, data is intentionally not posted. Change to <code>true</code> for production.</td></tr>
+  <tr><td><code>logs/oiconnector.log</code></td><td>Search for <code>TAS post failed</code> or <code>Unable to establish connection</code>.</td></tr>
+  <tr><td>Token expiry</td><td>Search for <code>401</code> in the log. If found, generate a new <code>tasToken</code>.</td></tr>
+  <tr><td><code>logs/tasingestor.log</code></td><td>Verify the JSON payload looks correct and contains the expected vertices.</td></tr>
+</table>
+
+<h2>13.3 Consumer Not Running</h2>
+<table>
+  <tr><th>Log Message</th><th>Meaning</th></tr>
+  <tr><td><code>Consumer &lt;id&gt; not active - skipping</code></td><td>Intentionally disabled (<code>active: false</code>). Not an error.</td></tr>
+  <tr><td><code>Error during initialization - terminating consumer</code></td><td>Check the preceding log lines for the specific error.</td></tr>
+  <tr><td><code>Authenticated: false</code></td><td>Login to the data source failed — verify credentials.</td></tr>
+  <tr><td><code>'endpoint' and one of 'login.uri' or 'login.token' are required</code></td><td>Missing required fields in the consumer config block.</td></tr>
+</table>
+
+<h2>13.4 Specific Items Missing from DX O2</h2>
+<table>
+  <tr><th>Log Message</th><th>Cause</th></tr>
+  <tr><td><code>Required attributes '&lt;list&gt;' missing from normalized payload</code></td><td>Item dropped because required attributes were not populated after normalization. Check normalization rules.</td></tr>
+  <tr><td><code>No results returned from '&lt;urlId&gt;'</code></td><td>API returned no data for this collection step. Verify the URL and filter settings.</td></tr>
+  <tr><td><code>Result attribute &lt;attr&gt; not found</code></td><td><code>resultArr</code> in the data source config doesn't match the actual JSON response key.</td></tr>
+  <tr><td><code>Stopping at maxRecs = &lt;n&gt;</code></td><td>Collection is capped. Increase or remove <code>maxrecs:</code>.</td></tr>
+</table>
+
+<h2>13.5 HTTP Errors from Data Source</h2>
+<table>
+  <tr><th>HTTP Status</th><th>Likely Cause</th></tr>
+  <tr><td>401 Unauthorized</td><td>Credentials wrong or session token expired.</td></tr>
+  <tr><td>403 Forbidden</td><td>Account lacks the required API permissions.</td></tr>
+  <tr><td>404 Not Found</td><td>API URL path is incorrect — check <code>url:</code> entries in the data source config.</td></tr>
+  <tr><td>429 Too Many Requests</td><td>Rate limiting — increase the poll interval.</td></tr>
+  <tr><td>500 / 503</td><td>Data source error or unavailability.</td></tr>
+</table>
+
+<h2>13.6 Metric Data Not Flowing</h2>
+<ol>
+  <li>Confirm <code>datacategories.metrics.enabled: yes</code> in the consumer block.</li>
+  <li>Verify <code>settings.configfile:</code> points to a valid metric config YAML.</li>
+  <li>Check <code>logs/oiconnector.log</code> for <code>missing vertex</code> — if inventory has not been
+  fully resolved in DX O2, metrics cannot be registered. Allow a full inventory poll cycle to complete first.</li>
+  <li>Check <code>logs/metricmeta-&lt;id&gt;.log</code> to confirm metric definitions were registered successfully.</li>
+</ol>
+
+<h2>13.7 Symptom → Log File Quick Reference</h2>
+<table>
+  <tr><th>Symptom</th><th>Primary Log</th><th>Secondary Log</th></tr>
+  <tr><td>Application won't start</td><td>Console (stdout)</td><td><code>logs/oiconnector.log</code></td></tr>
+  <tr><td>Cannot reach DX O2</td><td><code>logs/oiconnector.log</code></td><td>—</td></tr>
+  <tr><td>Consumer not running</td><td><code>logs/oiconnector.log</code></td><td>—</td></tr>
+  <tr><td>No inventory in DX O2</td><td><code>logs/oiconnector.log</code></td><td><code>logs/tasingestor.log</code></td></tr>
+  <tr><td>Specific items missing</td><td><code>logs/oiconnector.log</code></td><td><code>logs/consumers/invpayload-&lt;id&gt;.log</code></td></tr>
+  <tr><td>Field values wrong in DX O2</td><td><code>logs/oiconnector.log</code> (filter on OINormalizer thread)</td><td>—</td></tr>
+  <tr><td>HTTP errors from data source</td><td><code>logs/oiconnector.log</code></td><td>—</td></tr>
+  <tr><td>Metric data missing</td><td><code>logs/oiconnector.log</code></td><td><code>logs/metrics/metrics-&lt;id&gt;.log</code></td></tr>
+  <tr><td>Metrics not registered</td><td><code>logs/metricmeta-&lt;id&gt;.log</code></td><td><code>logs/oiconnector.log</code></td></tr>
+</table>
+
+<h2>13.8 Key Search Terms by Problem Area</h2>
+<table>
+  <tr><th>Problem Area</th><th>Search Term in Log</th></tr>
+  <tr><td>Config loading</td><td><code>Error loading</code>, <code>InvalidConfiguration</code></td></tr>
+  <tr><td>DX O2 connectivity</td><td><code>Unable to establish connection</code>, <code>TAS post failed</code></td></tr>
+  <tr><td>Authentication</td><td><code>Authenticated: false</code>, <code>401</code></td></tr>
+  <tr><td>Missing inventory</td><td><code>No results returned</code>, <code>Required attributes</code></td></tr>
+  <tr><td>Normalization</td><td><code>normalization</code>, <code>format evaluation</code>, <code>getVarSubst</code></td></tr>
+  <tr><td>Ingestion pipeline</td><td><code>Publishing batch</code>, <code>Publish to OI complete</code></td></tr>
+  <tr><td>REST errors</td><td><code>Error in REST request</code>, <code>statusline</code></td></tr>
+  <tr><td>Metric polling</td><td><code>Polling Metrics</code>, <code>missing vertex</code></td></tr>
+</table>
+
+<hr />
+<p style="text-align:center; color:#999; font-size:9pt;">
+  OIIntegrator User Guide — Version 1.5 — Broadcom Field Engineering — June 2026
+</p>
+
+</body>
+</html>

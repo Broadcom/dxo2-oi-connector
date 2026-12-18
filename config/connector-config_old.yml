@@ -1,0 +1,73 @@
+# connaccel-config.yml
+# 
+# Base configuration for Connector Accelerator
+# 
+# 
+
+settings:
+  tas_ttl_mins: 90
+  
+oiconfig:
+  postok: false
+  tasEndpoint: https://apmgw.dxi-na1.saas.broadcom.com
+  queryEndpoint: https://doi.dxi-na1.saas.broadcom.com
+  tasToken: <insert TAS token here>
+  cohortId: <insert cohort ID here>
+  
+consumers:
+- id: ariaops
+  type: rest
+  active: false
+  configfile: ariaops.yml
+  endpoint: https://<vrops>.xxx.com
+  login:
+    authtype: ariaops
+    uri: /suite-api/api/auth/token/acquire
+    user: username
+    pw: password
+    authsource: authsource
+  datacategories:
+    inventory:
+      enabled: yes
+      pollinterval_mins: 60
+      ttl_days: 0.2
+    topology:
+      enabled: yes
+    metrics:
+      enabled: no
+      pollInterval_secs: 300
+  settings:
+    vcenters: [ "vc_FCF_Shr" ]
+- id: dynatrace
+  type: rest
+  active: false
+  configfile: dynatrace.yml
+  endpoint: https://<dt>.xxx.com
+  login:
+    uri: /e/*****/api/v2/apiTokens
+    user: username
+    pw: password
+    authprefix: Api-token
+    token: xxx 
+  datacategories:
+    inventory:
+      enabled: yes
+      pollinterval_mins: 60
+      #ttl_days: 0.2
+    topology:
+      enabled: yes
+    metrics:
+      enabled: no
+      pollInterval_secs: 300
+    alerts:
+      enabled: no
+  settings:
+    tenant: "<insert Dynatrace tenant ID>"
+    invfields: "+fromRelationships,+tags,+managementZones,+properties"
+    pagesize: 500
+    invlog: true
+    metriclog: false
+    
+    
+
+  

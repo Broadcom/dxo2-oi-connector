@@ -1,0 +1,46 @@
+# f5pools.yml
+#
+# Data source config for CSVInventoryConsumer processing F5 pool data from a CSV file.
+#
+# Expected CSV columns (minimum): id, name
+# Additional columns (e.g. partition, description, loadBalancingMode) are passed
+# through as payload attributes and can be mapped in the normalize block below.
+#
+# Companion connector-config.yml consumer entry:
+#
+#   - id: f5pools-csv
+#     type: file
+#     active: true
+#     configfile: f5pools.yml
+#     datacategories:
+#       inventory:
+#         enabled: yes
+#     settings:
+#       inputfile: /path/to/f5pools.csv
+#       informat: csv
+
+id: f5pools
+product: F5
+
+settings:
+  mdrtype: pool
+
+inventory:
+  mdrtypes:
+  - typename: pool
+    keyattr: id
+    nameattr: name
+
+  normalize:
+    global:
+      mapattr:
+        ci_unique_id: id
+        name: name
+    rules:
+    - ruleName: f5pool
+      matchCriteria:
+      - { attr: mdrtype, oper: equals, value: pool }
+      mapattr:
+        description: description
+        partition: partition
+        load_balancing_mode: loadBalancingMode

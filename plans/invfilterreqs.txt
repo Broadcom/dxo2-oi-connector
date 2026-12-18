@@ -1,0 +1,8 @@
+- Support both inclusion and exclusion filters
+	- Which takes precedence if both exist
+	- Possibly separate yaml tags - "inclfilter", "exclfilter"
+- based on attribute values from payload (simple json path - dot notation - use JSONObject get(), column names for csv)
+- support regex in the value portion of the filter
+- Configuration shhould be in the "consumers" entry in the main config file
+  - Possibly under the "datacategories.inventory" section?  (open to suggestions)
+  - In prototype, I think I placed these in "settings" but this was more of a hack.  (advise if you agree or if this is the right place)

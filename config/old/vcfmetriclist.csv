@@ -1,0 +1,33 @@
+do_poll,mdr_type,mdr_metric_name,metric_name,metric_type,metric_subtype,metric_unit,conv_div,decimals,aggregation,data_value_type,data_point_freq,query_by
+yes,HostSystem,mem|host_usable,Memory Free,Host Metrics,Physical Memory,GB,1073741824,3,avg,2,60,host
+yes,HostSystem,mem|host_usage,Memory Used,Host Metrics,Physical Memory,GB,1073741824,3,avg,2,60,host
+yes,HostSystem,mem|host_usagePct,Percent Used,Host Metrics,Physical Memory,GB,1073741824,3,avg,2,60,host
+no,HostSystem,,Memory Committed,Host Metrics,Physical Memory,GB,1073741824,3,avg,2,60,host
+no,HostSystem,,Memory Total,Host Metrics,Physical Memory,GB,1073741824,3,avg,2,60,host
+no,HostSystem,,Memory Paged,Host Metrics,Physical Memory,GB,1073741824,3,avg,2,60,host
+no,HostSystem,,Memory Non-paged,Host Metrics,Physical Memory,GB,1073741824,3,avg,2,60,host
+no,HostSystem,,Swap Free,Host Metrics,Virtual Memory,GB,1073741824,3,avg,2,60,host
+no,HostSystem,,Swap Total,Host Metrics,Virtual Memory,GB,1073741824,3,avg,2,60,host
+no,HostSystem,,Swap Used,Host Metrics,Virtual Memory,GB,1073741824,3,avg,2,60,host
+no,HostSystem,,Swap Free %,Host Metrics,Virtual Memory,%,1,2,avg,2,60,host
+no,HostSystem,,Pagefile Free,Host Metrics,Pagefile,GB,1073741824,3,avg,2,60,host
+no,HostSystem,,Pagefile Total,Host Metrics,Pagefile,GB,1073741824,3,avg,2,60,host
+no,HostSystem,,Pagefile Used,Host Metrics,Pagefile,GB,1073741824,3,avg,2,60,host
+no,HostSystem,,Pagefile Free %,Host Metrics,Pagefile,GB,1073741824,3,avg,2,60,host
+no,HostSystem,,Pagefile Usable %,Host Metrics,Pagefile,GB,1073741824,3,avg,2,60,host
+yes,HostSystem,cpu|usage_average,CPU Average Usage %,Host Metrics,CPU,%,1,2,avg,2,60,host
+yes,HostSystem,cpu|utilization_average,CPU Average Utilization %,Host Metrics,CPU,%,1,2,avg,2,60,host
+yes,HostSystem,cpu|demancPct,CPU Demand %,Host Metrics,CPU,%,1,2,avg,2,60,host
+yes,HostSystem,cpu|iowait,CPU I/O Wait %,Host Metrics,CPU,%,1,2,avg,2,60,host
+no,HostSystem,,CPU Interrupt,Host Metrics,CPU,%,1,2,avg,2,60,host
+no,HostSystem,,CPU Stolen,Host Metrics,CPU,%,1,2,avg,2,60,host
+no,HostSystem,,CPU Guest,Host Metrics,CPU,%,1,2,avg,2,60,host
+no,HostSystem,,Processor Queue Length,Host Metrics,CPU,,1,0,avg,2,60,host
+no,HostSystem,,Disk Free,Disk usage by device,,GB,1073741824,3,avg,2,60,"host,device"
+no,HostSystem,,Disk Total,Disk usage by device,,GB,1073741824,3,avg,2,60,"host,device"
+no,HostSystem,,Disk Used,Disk usage by device,,GB,1073741824,3,avg,2,60,"host,device"
+no,HostSystem,,Disk In Use %,Disk usage by device,,%,1,2,avg,2,60,"host,device"
+no,HostSystem,,Disk Read Time %,Disk usage by device,,%,1,2,avg,2,60,"host,device"
+no,HostSystem,,Disk Write Time %,Disk usage by device,,%,1,2,avg,2,60,"host,device"
+yes,HostSystem,badge|health,Health,Host Metrics,Badge,,,,,,,
+yes,HostSystem,badge|efficiency,Efficiency,Host Metrics,Badge,,,,,,,

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN" monitorInterval="60">
+   <Appenders>
+      <Console name="stdout">
+         <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} [%p] [%t] [%c{2}] - %m%n" />
+      </Console>
+      <RollingFile name="mainlog" fileName="logs/oiconnector.log" filePattern="logs/oiconnector-%i.log" >
+         <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} [%p] [%t] [%c{2}] - %n%m%n" />
+         <Policies>
+            <SizeBasedTriggeringPolicy size="20 MB" />
+         </Policies>
+         <DefaultRolloverStrategy max="10" fileIndex="min" />
+      </RollingFile>
+	  <RollingFile name="consumers" fileName="logs/consumers/consumer.log" filePattern="logs/consumer/consumer-%i.log" >
+	     <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] [%logger] - %m%n" />
+         <Policies>
+            <SizeBasedTriggeringPolicy size="20 MB" />
+         </Policies>
+         <DefaultRolloverStrategy max="10" fileIndex="min" />
+	  </RollingFile>
+		 
+   </Appenders>
+   
+   <Loggers>
+      <Logger name="com.broadcom" level="DEBUG" additivity="false">
+         <AppenderRef ref="stdout" />
+         <AppenderRef ref="mainlog" />
+      </Logger>
+
+	  <Logger name="consumer" level="INFO" additivity="false" >
+	     <AppenderRef ref="consumers" />
+      </Logger>
+
+      <Root level="INFO">
+         <AppenderRef ref="stdout" />
+         <AppenderRef ref="mainlog" />
+      </Root>
+   </Loggers>
+</Configuration>

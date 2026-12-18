@@ -1,0 +1,81 @@
+# dynatrace.yml
+#
+# Generic Consumer definition for Dynatrace
+#
+id: dynatrace
+
+product: Dynatrace
+
+urls:
+- id: mgmtzones
+  url: "/e/{tenant}/api/v2/settings/objects?schemaIds=builtin:management-zones&pageSize={pagesize}"
+
+- id: allhosts
+  url: "/e/{tenant}/api/v2/entities?entitySelector=type(host)&fields={invfields}&pageSize={pagesize}"
+  nextPage:
+    url: "/e/{tenant}/api/v2/entities?nextPageKey={nextPageKeyVal}"
+
+pagination:
+  scheme: attr
+  settings:
+    nextPageResultAttr: nextPageKey
+    nextPageQueryParm: nextPageKey
+  
+inventory:
+  mdrtypes:
+  - typename: MgmtZone
+    keyattr: objectId
+    nameattr: value.name
+  - typename: Host
+    keyattr: entityId
+    nameattr: properties.detectedName
+    productInTasKey: true
+
+  collect:
+  # Management Zones
+  - urlid: mgmtzones
+    mdrtype: MgmtZone
+    resultArr: items
+  # Hosts (All Hosts)
+#  - urlid: allhosts
+#    mdrtype: Host
+#    resultArr: entities
+
+  normalize:
+    rules:
+    - ruleName: allhosts
+      matchCriteria:
+      - attr: mdrtype
+        oper: equals      
+        value: host
+
+      copylist: displayName
+      setattr:
+        oitype: HOST
+      mapattr:
+        ci_unique_id: entityId
+        name: properties.detectedName
+        app_id_env: properties.hostGroupName
+        fqdn: properties.detectedName
+        ipAddress: properties.ipAddress
+      format:
+        hostname: $fn_shortName( name )
+
+    - ruleName: mgmtzones
+      matchCriteria:
+      - attr: mdrtype
+        oper: equals
+        value: MgmtZone
+
+      setattr:
+        oitype: Application
+      mapattr:
+        name: value.name
+        app_id: 
+          srcattr: value.name
+          pattern: (.*?)_.*
+        app_env:
+          srcattr: value.name
+          pattern: (?i).*_(Prod|QA|Dev|Tst)
+        description: value.description
+      reqattrs: [ app_id, app_env ] 

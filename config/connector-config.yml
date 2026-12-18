@@ -1,0 +1,98 @@
+# connaccel-config.yml
+#
+# Base configuration for Connector Accelerator
+#
+# Credentials are placeholders on purpose. Fill them in on the deployment host and
+# keep them out of git: this file is tracked, and the deployment bundle built by
+# `mvn package` includes it, so a real token committed here gets distributed.
+# Consumer credentials (login.user / login.pw / login.token) are the same.
+#
+# With postok: false nothing is posted to OI, so the connector runs end to end
+# against a placeholder token -- that is how tools/smoke-test.sh works.
+
+settings:
+  tas_ttl_mins: 90
+
+oiconfig:
+  postok: false
+  tasEndpoint: https://apmgw.dxi-na1.saas.broadcom.com
+  queryEndpoint: https://doi.dxi-na1.saas.broadcom.com
+  tasToken: <insert TAS token here>
+  cohortId: <insert cohort ID here>
+  
+consumers:
+- id: f5ltm
+  type: file
+  active: true
+  configfile: f5conf.yml
+  datacategories:
+    inventory:
+      enabled: yes
+      pollinterval_mins: 2
+      reqattrs: [ "Device", "VIP Name", "Pool Name", "Server IP" ]     # or: reqattrs: "VIP Name, Server IP"
+      exclfilter:
+      - attr: "Pool Name"
+        values: [ "none" ]
+    topology:
+      enabled: yes
+  settings:
+    inputfile: pools.csv
+    informat: f5config
+    maxrecs: 2
+
+- id: ariaops
+  type: rest
+  active: false
+  configfile: ariaops.yml
+  endpoint: https://<vrops>.xxx.com
+  login:
+    authtype: ariaops
+    uri: /suite-api/api/auth/token/acquire
+    user: username
+    pw: password
+    authsource: authsource
+  datacategories:
+    inventory:
+      enabled: yes
+      pollinterval_mins: 60
+      ttl_days: 0.2
+    topology:
+      enabled: yes
+    metrics:
+      enabled: no
+      pollInterval_secs: 300
+  settings:
+    vcenters: [ "vc_FCF_Shr" ]
+- id: dynatrace
+  type: rest
+  active: false
+  configfile: dynatrace.yml
+  endpoint: https://<dt>.xxx.com
+  login:
+    uri: /e/****/api/v2/apiTokens
+    user: username
+    pw: password
+    authprefix: Api-token
+    token: xxx 
+  datacategories:
+    inventory:
+      enabled: yes
+      pollinterval_mins: 60
+      #ttl_days: 0.2
+    topology:
+      enabled: yes
+    metrics:
+      enabled: no
+      pollInterval_secs: 300
+    alerts:
+      enabled: no
+  settings:
+    tenant: "<insert Dynatrace tenant ID>"
+    invfields: "+fromRelationships,+tags,+managementZones,+properties"
+    pagesize: 500
+    invlog: true
+    metriclog: false
+    
+    
+
+  

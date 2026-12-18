@@ -1,0 +1,130 @@
+# dynatrace.yml
+#
+# Generic Consumer definition for Dynatrace
+#
+id: dynatrace
+
+product: Dynatrace
+
+urls:
+- id: mgmtzones
+  url: "/e/{tenant}/api/v2/settings/objects?schemaIds=builtin:management-zones&pageSize={pagesize}"
+
+- id: allhosts
+  url: "/e/{tenant}/api/v2/entities?entitySelector=type(host)&fields={invfields}&pageSize={pagesize}"
+  nextPage:
+    url: "/e/{tenant}/api/v2/entities?nextPageKey={nextPageKeyVal}"
+
+- id: synthetic_test
+  url: "/e/{tenant}/api/v2/entities?entitySelector=type(synthetic_test)&fields={invfields}&pageSize={pagesize}"
+  nextPage:
+    url: "/e/{tenant}/api/v2/entities?nextPageKey={nextPageKeyVal}"
+
+- id: http_check
+  url: "/e/{tenant}/api/v2/entities?entitySelector=type(http_check)&fields={invfields}&pageSize={pagesize}"
+  nextPage:
+    url: "/e/{tenant}/api/v2/entities?nextPageKey={nextPageKeyVal}"
+
+pagination:
+  scheme: attr
+  settings:
+    nextPageResultAttr: nextPageKey
+    nextPageQueryParm: nextPageKey
+  
+inventory:
+  mdrtypes:
+  - typename: MgmtZone
+    keyattr: objectId
+    nameattr: value.name
+
+  - typename: HOST
+    keyattr: entityId
+    nameattr: properties.detectedName
+
+  - typename: SYNTHETIC_TEST
+    keyattr: entityId
+    nameattr: properties.detectedName
+
+  - typename: HTTP_CHECK
+    keyattr: entityId
+    nameattr: properties.detectedName
+
+  collect:
+  # Management Zones
+  - urlid: mgmtzones
+    mdrtype: MgmtZone
+    resultArr: items
+  # Hosts (All Hosts)
+  - urlid: allhosts
+    mdrtype: HOST
+    resultArr: entities
+  # Synthetic Tests
+  - urlid: synthetic_test
+    mdrtype: SYNTHETIC_TEST
+    resultArr: entities
+  # Http Check
+  - urlid: http_check
+    mdrtype: HTTP_CHECK
+    resultArr: entities
+
+  normalize:
+    rules:
+    - ruleName: allhosts
+      matchCriteria:
+      - attr: mdrtype
+        oper: equals      
+        value: host
+
+      copylist: displayName
+      setattr:
+        oitype: HOST
+      mapattr:
+        ci_unique_id: entityId
+        name: properties.detectedName
+        app_id_env: properties.hostGroupName
+        fqdn: properties.detectedName
+        ipAddress: properties.ipAddress
+      format:
+        hostname: ${$fn_shortName( name )}
+
+    - ruleName: mgmtzones
+      matchCriteria:
+      - attr: mdrtype
+        oper: equals
+        value: MgmtZone
+
+      setattr:
+        oitype: Application
+      mapattr:
+        name: value.name
+        app_id: 
+          srcattr: value.name
+          pattern: (.*?)_.*
+        app_env:
+          srcattr: value.name
+          pattern: (?i).*_(Prod|QA|Dev|Tst)
+        description: value.description
+      format:
+        ci_unique_id: ${oitype}:${app_id}_${app_env}
+      reqattrs: [ app_id, app_env ] 
+
+    - ruleName: synthetics
+      matchCriteria:
+      - attr: mdrtype
+        oper: inlist
+        value: [ SYNTHETIC_TEST, HTTP_CHECK ]
+
+      setattr:
+        oitype: SyntheticTransaction
+      mapattr:
+        ci_unique_id: entityId
+        app_id:
+           srcattr: displayName
+           pattern: (.*?)[ _].*
+        app_env:
+           srcattr: displayName
+           pattern: (?i).*_(Prod|QA|Dev|Tst)
+        url: properties.url
+      format:
+        app_key: ${app_id}_${app_env}
+

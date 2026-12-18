@@ -1,0 +1,70 @@
+# dynatrace.yml
+#
+# Generic Consumer definition for Dynatrace
+#
+id: dynatrace
+product: Dynatrace
+
+urls:
+- id: mgmtzones
+  url: "/e/{tenant}/api/v2/settings/objects?schemaIds=builtin:management-zones&pageSize={pagesize}"
+
+- id: allhosts
+  url: "/e/{tenant}/api/v2/entities?entitySelector=type(host)&fields={fields}&pageSize={pagesize}"
+  nextPage:
+    url: "/e/{tenant}/api/v2/entities?nextPageKey={nextPageKeyVal}"
+
+pagination:
+  scheme: attr
+  settings:
+    nextPageResultAttr: nextPageKey
+  
+inventory:
+  mdrtypes:
+  - typename: MgmtZone
+    keyattr: objectId
+    nameattr: value.name
+  - typename: host
+    keyattr: entityId
+    nameattr: detectedName
+
+  collect:
+  # Management Zones
+  - urlid: mgmtzones
+    mdrtype: MgmtZone
+    resultArr: items
+  # Hosts (All Hosts)
+  - urlid: allhosts
+    mdrtype: host
+    resultArr: entities
+
+  normalize:
+    rules:
+    - ruleName: allhosts
+      matchCriteria:
+      - attr: mdrtype
+        oper: equals      
+        value: host
+
+      copylist: displayName
+      setattr:
+        oitype: HOST
+      mapattr:
+        ci_unique_id: entityId
+        name: properties.detectedName
+        app_id_env: properties.hostGroupName
+        fqdn: properties.detectedName
+        ipAddress: properties.ipAddress
+      format:
+        hostname: $fn_shortName( name )
+          
+      
+      
+      
+      
+      
+      
+      
+       
+    
+  

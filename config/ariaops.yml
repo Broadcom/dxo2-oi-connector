@@ -1,0 +1,121 @@
+# ariaops.yml
+#
+# Generic Consumer definition for VCF Aria Ops
+#
+
+id: ariaops
+product: VMware
+
+urls:
+- id: resources
+  url: /suite-api/api/resources?adapterKind={adapterKind}&resourceKind={resourceKind}&_no_links=true
+- id: resourcesbyadapter
+  url: /suite-api/api/resources?adapterInstanceId={parentId}&resourceKind={resourceKind}&no_links=true
+- id: childresources
+  url: /suite-api/api/resources?parentId={parentId}&resourceKind={resourceKind}&no_links=true
+
+#pagination:
+
+inventory:
+  mdrtypes:
+  - typename: VCenter
+    keyattr: identifier
+    nameattr: resourceKey.name
+  - typename: ClusterComputeResource
+    keyattr: identifier
+    nameattr: resourceKey.name
+  - typename: DataCenter
+    keyattr: identifier
+    nameattr: resourceKey.name
+  - typename: HostSystem
+    keyattr: identifier
+    nameattr: resourceKey.name
+  - typename: VirtualMachine
+    keyattr: identifier
+    nameattr: resourceKey.name
+  
+  collect:
+  # VCenters
+  - collid: vcenters
+    urlid: resources
+    mdrtype: VCenter
+    params: 
+      adapterKind: VMWARE
+      resourceKind: VMWareAdapter Instance
+    resultArr: resourceList
+    filter:
+      name: vcenters
+      attr: resourceKey.name
+  # Clusters
+  - collid: clusters
+    urlid: resourcesbyadapter
+    foreach:
+      mdrtype: VCenter
+    mdrtype: ClusterComputeResource
+    oitype: VMCluster
+    params:
+      parentId: "{identifier}"
+      resourceKind: ClusterComputeResource
+    resultArr: resourceList
+    addFromParent: 
+      vcenter: resourceKey.name
+  # Datacenters    
+  - collid: datacenters
+    urlid: resourcesbyadapter
+    foreach:
+      mdrtype: VCenter
+    mdrtype: DataCenter
+    oitype: VMDataCenter
+    params:
+      parentId: "{identifier}"
+      resourceKind: DataCenter
+    resultArr: resourceList
+    addFromParent:
+      vcenter: resourceKey.name
+  # ESX Hosts    
+  - collid: esxhosts
+    urlid: childresources
+    foreach:
+      mdrtype: ClusterComputeResource
+    mdrtype: HostSystem
+    oitype: ESXHost
+    params:
+      parentId: "{identifier}"
+      resourceKind: HostSystem
+    resultArr: resourceList
+    addFromParent:
+      vm_cluster: resourceKey.name
+      vcenter: vcenter 
+  # Virtual Machines
+  - collid: vms
+    urlid: childresources
+    foreach:
+      mdrtype: HostSystem
+    mdrtype: VirtualMachine
+    oitype: VirtualMachine
+    params:
+      parentId: "{identifier}"
+      resourceKind: VirtualMachine
+    resultArr: resourceList
+    addFromParent:
+      esxhost: resourceKey.name
+      vm_cluster: vm_cluster
+      vcenter: vcenter
+      
+  normalize:
+    global:
+      mapattr:
+        ci_unique_id: identifier
+        name: resourceKey.name
+    rules:
+    # ESX Hosts Rule
+    - ruleName: esxhosts
+      matchCriteria: 
+      - { attr: mdrtype, oper: inlist, value: [ "HostSystem", "VirtualMachine" ] }
+      
+      mapattr:      
+        fqdn: resourceKey.name
+      format:
+        hostname: ${$fn_shortName( fqdn )}
+        dx_hostname: ${hostname}
+        

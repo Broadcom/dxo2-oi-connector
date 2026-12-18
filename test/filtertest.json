@@ -1,0 +1,8 @@
+[ {
+  "State" : "OPEN",
+  "ImpactedEntities" : [ {
+    "type" : "HOST",
+    "name" : "MyServer",
+    "entity" : "HOST-2222"
+  } ]
+} ]

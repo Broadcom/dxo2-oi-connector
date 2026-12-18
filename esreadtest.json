@@ -1,0 +1,1179 @@
+{
+    "took": 24,
+    "timed_out": false,
+    "_shards": {
+        "total": 35,
+        "successful": 35,
+        "skipped": 0,
+        "failed": 0
+    },
+    "hits": {
+        "total": {
+            "value": 9,
+            "relation": "eq"
+        },
+        "max_score": 14.2473955,
+        "hits": [
+            {
+                "_index": "ao_itoa_alarms_all_3_47",
+                "_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890964905.dxi-na1.saas.broadcom.com-ef6b7917-2efc-414b-81c2-62b6dc6a7609-lab-host-001",
+                "_score": 14.2473955,
+                "_source": {
+                    "cs_id": "SuperDomain|lab-host-001|Infrastructure|Agent",
+                    "sourceTimestamp": "2023-11-17T06:43:00+0000",
+                    "alarmType": "Application",
+                    "startTime": "2023-11-17T06:38:45+0000",
+                    "alarm_unique_id": "964905.dxi-na1.saas.broadcom.com-ef6b7917-2efc-414b-81c2-62b6dc6a7609-lab-host-001",
+                    "ci_unique_id": "SuperDomain|lab-host-001|Infrastructure|Agent|TestData|CoarseRes2|GranularRes1",
+                    "caution_threshold": 30,
+                    "danger_threshold": 40,
+                    "metric_value": "37",
+                    "metric_external_id": "TestData|CoarseRes2|GranularRes1:Responses Per Interval",
+                    "alert_external_id": "SuperDomain:Demo-ASM:TestPlugin1",
+                    "vertex_id": "964905.dxi-na1.saas.broadcom.com_12448",
+                    "vertex_type": "AGENT",
+                    "isolation_view_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700203380000&alert_id=SuperDomain%3ADemo-ASM%3ATestPlugin1&vertex_id=12448",
+                    "metric_view_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700203380000&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CTestData%7CCoarseRes2%7CGranularRes1%3AResponses%20Per%20Interval",
+                    "metric_group_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700203380000&alert_id=SuperDomain%3ADemo-ASM%3ATestPlugin1&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CTestData%7CCoarseRes2%7CGranularRes1%3AResponses%20Per%20Interval",
+                    "alert_definition_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&alert_id=SuperDomain%3ADemo-ASM%3ATestPlugin1",
+                    "breached_threshold": 30,
+                    "timestamp": "2023-11-17T06:43:00+0000",
+                    "severity": "major",
+                    "status": "UPDATED",
+                    "agent": "SuperDomain|lab-host-001|Infrastructure|Agent",
+                    "product": "Application Performance Management",
+                    "external_ids": [
+                        "APM_INFRASTRUCTURE:AGENT:lab-host-001|Infrastructure|Agent"
+                    ],
+                    "metric_name": "SuperDomain|lab-host-001|Infrastructure|Agent|TestData|CoarseRes2|GranularRes1:Responses Per Interval",
+                    "summaryAlert": false,
+                    "product_version": "2023.9.1.22(Build 990022)",
+                    "alarm_name": "TestPlugin1",
+                    "alarm_domain": "SuperDomain",
+                    "ip": "198.18.0.19",
+                    "management_module": "Demo-ASM",
+                    "alarmURL": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alarm_link?t_id=861&alert=SuperDomain%3ADemo-ASM%3ATestPlugin1",
+                    "agent_process": "Infrastructure",
+                    "message": "The alert TestPlugin1 has breached the MAJOR threshold of 30",
+                    "component_name": "lab-host-001|Infrastructure|Agent",
+                    "host": "lab-host-001",
+                    "doc_type_id": "itoa_alarms_apm",
+                    "doc_type_version": "1",
+                    "exists_metadata": false,
+                    "version": 1700203380594,
+                    "apm_alarm_unique_id": "964905.dxi-na1.saas.broadcom.com|SuperDomain|lab-host-001|Infrastructure|Agent|TestData|CoarseRes2|GranularRes1:Responses Per Interval|SuperDomain|TestPlugin1",
+                    "external_id": "12448",
+                    "maintenance": "false",
+                    "initial_message": "The alert TestPlugin1 has breached the CRITICAL threshold of 35",
+                    "alarm_update": [
+                        {
+                            "propName": "sourceTimestamp",
+                            "oldValue": [
+                                "2023-11-17T06:41:45+0000"
+                            ],
+                            "newValue": [
+                                "2023-11-17T06:43:00+0000"
+                            ]
+                        },
+                        {
+                            "propName": "metric_value",
+                            "oldValue": [
+                                "44"
+                            ],
+                            "newValue": [
+                                "37"
+                            ]
+                        },
+                        {
+                            "propName": "isolation_view_link",
+                            "oldValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700203305000&alert_id=SuperDomain%3ADemo-ASM%3ATestPlugin1&vertex_id=12448"
+                            ],
+                            "newValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700203380000&alert_id=SuperDomain%3ADemo-ASM%3ATestPlugin1&vertex_id=12448"
+                            ]
+                        },
+                        {
+                            "propName": "metric_view_link",
+                            "oldValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700203305000&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CTestData%7CCoarseRes2%7CGranularRes1%3AResponses%20Per%20Interval"
+                            ],
+                            "newValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700203380000&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CTestData%7CCoarseRes2%7CGranularRes1%3AResponses%20Per%20Interval"
+                            ]
+                        },
+                        {
+                            "propName": "metric_group_link",
+                            "oldValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700203305000&alert_id=SuperDomain%3ADemo-ASM%3ATestPlugin1&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CTestData%7CCoarseRes2%7CGranularRes1%3AResponses%20Per%20Interval"
+                            ],
+                            "newValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700203380000&alert_id=SuperDomain%3ADemo-ASM%3ATestPlugin1&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CTestData%7CCoarseRes2%7CGranularRes1%3AResponses%20Per%20Interval"
+                            ]
+                        },
+                        {
+                            "propName": "breached_threshold",
+                            "oldValue": [
+                                "40"
+                            ],
+                            "newValue": [
+                                "30"
+                            ]
+                        },
+                        {
+                            "propName": "timestamp",
+                            "oldValue": [
+                                "2023-11-17T06:41:45+0000"
+                            ],
+                            "newValue": [
+                                "2023-11-17T06:43:00+0000"
+                            ]
+                        },
+                        {
+                            "propName": "severity",
+                            "oldValue": [
+                                "critical"
+                            ],
+                            "newValue": [
+                                "major"
+                            ]
+                        },
+                        {
+                            "propName": "message",
+                            "oldValue": [
+                                "The alert TestPlugin1 has breached the CRITICAL threshold of 40"
+                            ],
+                            "newValue": [
+                                "The alert TestPlugin1 has breached the MAJOR threshold of 30"
+                            ]
+                        },
+                        {
+                            "propName": "version",
+                            "oldValue": [
+                                "1700203305563"
+                            ],
+                            "newValue": [
+                                "1700203380594"
+                            ]
+                        }
+                    ],
+                    "@product_id": "ao",
+                    "@tenant_id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567890",
+                    "@doc_type_id": "itoa_alarms_all",
+                    "@doc_type_version": "3",
+                    "@timestamp": 1700203380905
+                }
+            },
+            {
+                "_index": "ao_itoa_alarms_all_3_47",
+                "_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890964905.dxi-na1.saas.broadcom.com-f3869e4b-0f88-44f4-b7b5-0ee9ab615db2-lab-host-001",
+                "_score": 14.2473955,
+                "_source": {
+                    "cs_id": "SuperDomain|lab-host-001|Infrastructure|Agent",
+                    "sourceTimestamp": "2023-11-17T06:40:15+0000",
+                    "alarmType": "Application",
+                    "startTime": "2023-11-17T06:35:15+0000",
+                    "alarm_unique_id": "964905.dxi-na1.saas.broadcom.com-f3869e4b-0f88-44f4-b7b5-0ee9ab615db2-lab-host-001",
+                    "ci_unique_id": "SuperDomain|lab-host-001|Infrastructure|Agent|App Synthetic Monitor|Monitors|Visa Web|Visa Web",
+                    "alarm_name": "ASM Total time",
+                    "alarm_domain": "SuperDomain",
+                    "management_module": "Demo-ASM",
+                    "agent_process": "Infrastructure",
+                    "component_name": "lab-host-001|Infrastructure|Agent",
+                    "caution_threshold": 1000,
+                    "danger_threshold": 1800,
+                    "metric_value": "2449",
+                    "metric_name": "SuperDomain|lab-host-001|Infrastructure|Agent|App Synthetic Monitor|Monitors|Visa Web|Visa Web:Total Time (ms)",
+                    "metric_external_id": "App Synthetic Monitor|Monitors|Visa Web|Visa Web:Total Time (ms)",
+                    "alert_external_id": "SuperDomain:Demo-ASM:ASM Total time",
+                    "timestamp": "2023-11-17T06:40:15+0000",
+                    "vertex_type": "AGENT",
+                    "isolation_view_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700203215000&alert_id=SuperDomain%3ADemo-ASM%3AASM%20Total%20time&vertex_id=12448",
+                    "metric_view_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700203215000&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CApp%20Synthetic%20Monitor%7CMonitors%7CVisa%20Web%7CVisa%20Web%3ATotal%20Time%20%28ms%29",
+                    "metric_group_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700203215000&alert_id=SuperDomain%3ADemo-ASM%3AASM%20Total%20time&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CApp%20Synthetic%20Monitor%7CMonitors%7CVisa%20Web%7CVisa%20Web%3ATotal%20Time%20%28ms%29",
+                    "alert_definition_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&alert_id=SuperDomain%3ADemo-ASM%3AASM%20Total%20time",
+                    "status": "UPDATED",
+                    "breached_threshold": 1800,
+                    "product_version": "2023.9.1.22(Build 990022)",
+                    "host": "lab-host-001",
+                    "agent": "SuperDomain|lab-host-001|Infrastructure|Agent",
+                    "alarmURL": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alarm_link?t_id=861&alert=SuperDomain%3ADemo-ASM%3AASM+Total+time",
+                    "external_ids": [
+                        "APM_INFRASTRUCTURE:AGENT:lab-host-001|Infrastructure|Agent"
+                    ],
+                    "product": "Application Performance Management",
+                    "ip": "198.18.0.19",
+                    "summaryAlert": false,
+                    "severity": "critical",
+                    "vertex_id": "964905.dxi-na1.saas.broadcom.com_12448",
+                    "message": "The alert ASM Total time has breached the CRITICAL threshold of 1800",
+                    "doc_type_id": "itoa_alarms_apm",
+                    "doc_type_version": "1",
+                    "exists_metadata": false,
+                    "version": 1700203215140,
+                    "apm_alarm_unique_id": "964905.dxi-na1.saas.broadcom.com|SuperDomain|lab-host-001|Infrastructure|Agent|App Synthetic Monitor|Monitors|Visa Web|Visa Web:Total Time (ms)|SuperDomain|ASM Total time",
+                    "external_id": "12448",
+                    "maintenance": "false",
+                    "initial_message": "The alert ASM Total time has breached the MAJOR threshold of 1000",
+                    "alarm_update": [
+                        {
+                            "propName": "sourceTimestamp",
+                            "oldValue": [
+                                "2023-11-17T06:35:15+0000"
+                            ],
+                            "newValue": [
+                                "2023-11-17T06:40:15+0000"
+                            ]
+                        },
+                        {
+                            "propName": "metric_value",
+                            "oldValue": [
+                                "1893"
+                            ],
+                            "newValue": [
+                                "2449"
+                            ]
+                        },
+                        {
+                            "propName": "timestamp",
+                            "oldValue": [
+                                "2023-11-17T06:35:15+0000"
+                            ],
+                            "newValue": [
+                                "2023-11-17T06:40:15+0000"
+                            ]
+                        },
+                        {
+                            "propName": "isolation_view_link",
+                            "oldValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700202915000&alert_id=SuperDomain%3ADemo-ASM%3AASM%20Total%20time&vertex_id=12448"
+                            ],
+                            "newValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700203215000&alert_id=SuperDomain%3ADemo-ASM%3AASM%20Total%20time&vertex_id=12448"
+                            ]
+                        },
+                        {
+                            "propName": "metric_view_link",
+                            "oldValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700202915000&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CApp%20Synthetic%20Monitor%7CMonitors%7CVisa%20Web%7CVisa%20Web%3ATotal%20Time%20%28ms%29"
+                            ],
+                            "newValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700203215000&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CApp%20Synthetic%20Monitor%7CMonitors%7CVisa%20Web%7CVisa%20Web%3ATotal%20Time%20%28ms%29"
+                            ]
+                        },
+                        {
+                            "propName": "metric_group_link",
+                            "oldValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700202915000&alert_id=SuperDomain%3ADemo-ASM%3AASM%20Total%20time&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CApp%20Synthetic%20Monitor%7CMonitors%7CVisa%20Web%7CVisa%20Web%3ATotal%20Time%20%28ms%29"
+                            ],
+                            "newValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700203215000&alert_id=SuperDomain%3ADemo-ASM%3AASM%20Total%20time&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CApp%20Synthetic%20Monitor%7CMonitors%7CVisa%20Web%7CVisa%20Web%3ATotal%20Time%20%28ms%29"
+                            ]
+                        },
+                        {
+                            "propName": "status",
+                            "oldValue": [
+                                "NEW"
+                            ],
+                            "newValue": [
+                                "UPDATED"
+                            ]
+                        },
+                        {
+                            "propName": "version",
+                            "oldValue": [
+                                "1700202915103"
+                            ],
+                            "newValue": [
+                                "1700203215140"
+                            ]
+                        }
+                    ],
+                    "@product_id": "ao",
+                    "@tenant_id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567890",
+                    "@doc_type_id": "itoa_alarms_all",
+                    "@doc_type_version": "3",
+                    "@timestamp": 1700203215255
+                }
+            },
+            {
+                "_index": "ao_itoa_alarms_all_3_47",
+                "_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890964905.dxi-na1.saas.broadcom.com-0bacf351-9b63-462d-9eeb-319f47539509-prod-oiaccel-01",
+                "_score": 14.2473955,
+                "_source": {
+                    "cs_id": "SuperDomain|host-688|Infrastructure|Agent",
+                    "sourceTimestamp": "2023-11-17T06:28:30+0000",
+                    "alarmType": "Application",
+                    "startTime": "2023-11-17T04:27:45+0000",
+                    "alarm_unique_id": "964905.dxi-na1.saas.broadcom.com-0bacf351-9b63-462d-9eeb-319f47539509-prod-oiaccel-01",
+                    "ci_unique_id": "SuperDomain|host-688|Infrastructure|Agent|SystemEdge|host-688.example.com|CPU|Core3",
+                    "alarm_name": "CPU Core Util Percent",
+                    "alarm_domain": "SuperDomain",
+                    "management_module": "SaaS",
+                    "agent_process": "Infrastructure",
+                    "component_name": "host-688.example.com",
+                    "alarm_description": "Alert triggered when the threshold of Total CPU Core utilization percent is exceeded for Sysedge monitoring agent.",
+                    "danger_threshold": 97,
+                    "metric_name": "SuperDomain|host-688|Infrastructure|Agent|SystemEdge|host-688.example.com|CPU|Core3:UtilPercent",
+                    "metric_value": "100",
+                    "metric_external_id": "SystemEdge|host-688.example.com|CPU|Core3:UtilPercent",
+                    "alert_external_id": "SuperDomain:SaaS:CPU Core Util Percent",
+                    "vertex_id": "964905.dxi-na1.saas.broadcom.com_13301",
+                    "vertex_type": "HOST",
+                    "isolation_view_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700202510000&alert_id=SuperDomain%3ASaaS%3ACPU%20Core%20Util%20Percent&vertex_id=13301",
+                    "severity": "critical",
+                    "metric_view_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700202510000&metric=SuperDomain%host-689%7CInfrastructure%7CAgent%7CSystemEdge%host-689.example.com%7CCPU%7CCore3%3AUtilPercent",
+                    "metric_group_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700202510000&alert_id=SuperDomain%3ASaaS%3ACPU%20Core%20Util%20Percent&metric=SuperDomain%host-689%7CInfrastructure%7CAgent%7CSystemEdge%host-689.example.com%7CCPU%7CCore3%3AUtilPercent",
+                    "alert_definition_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&alert_id=SuperDomain%3ASaaS%3ACPU%20Core%20Util%20Percent",
+                    "status": "UPDATED",
+                    "breached_threshold": 97,
+                    "message": "The alert CPU Core Util Percent has breached the CRITICAL threshold of 97",
+                    "agent": "SuperDomain|host-688|Infrastructure|Agent",
+                    "product_version": "2023.9.1.22(Build 990022)",
+                    "alarmURL": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alarm_link?t_id=861&alert=SuperDomain%3ASaaS%3ACPU+Core+Util+Percent",
+                    "caution_threshold": 90,
+                    "external_ids": [
+                        "INFRASTRUCTURE:HOST:host-688.example.com"
+                    ],
+                    "product": "Application Performance Management",
+                    "timestamp": "2023-11-17T06:28:30+0000",
+                    "ip": "198.18.0.20",
+                    "host": "host-688",
+                    "summaryAlert": false,
+                    "doc_type_id": "itoa_alarms_apm",
+                    "doc_type_version": "1",
+                    "exists_metadata": false,
+                    "version": 1700202511039,
+                    "apm_alarm_unique_id": "964905.dxi-na1.saas.broadcom.com|SuperDomain|host-688|Infrastructure|Agent|SystemEdge|host-688.example.com|CPU|Core3:UtilPercent|SuperDomain|CPU Core Util Percent",
+                    "external_id": "13301",
+                    "maintenance": "false",
+                    "initial_message": "The alert CPU Core Util Percent has breached the CRITICAL threshold of 97",
+                    "alarm_update": [
+                        {
+                            "propName": "sourceTimestamp",
+                            "oldValue": [
+                                "2023-11-17T06:26:00+0000"
+                            ],
+                            "newValue": [
+                                "2023-11-17T06:28:30+0000"
+                            ]
+                        },
+                        {
+                            "propName": "metric_value",
+                            "oldValue": [
+                                "96"
+                            ],
+                            "newValue": [
+                                "100"
+                            ]
+                        },
+                        {
+                            "propName": "isolation_view_link",
+                            "oldValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700202360000&alert_id=SuperDomain%3ASaaS%3ACPU%20Core%20Util%20Percent&vertex_id=13301"
+                            ],
+                            "newValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700202510000&alert_id=SuperDomain%3ASaaS%3ACPU%20Core%20Util%20Percent&vertex_id=13301"
+                            ]
+                        },
+                        {
+                            "propName": "severity",
+                            "oldValue": [
+                                "major"
+                            ],
+                            "newValue": [
+                                "critical"
+                            ]
+                        },
+                        {
+                            "propName": "metric_view_link",
+                            "oldValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700202360000&metric=SuperDomain%host-689%7CInfrastructure%7CAgent%7CSystemEdge%host-689.example.com%7CCPU%7CCore3%3AUtilPercent"
+                            ],
+                            "newValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700202510000&metric=SuperDomain%host-689%7CInfrastructure%7CAgent%7CSystemEdge%host-689.example.com%7CCPU%7CCore3%3AUtilPercent"
+                            ]
+                        },
+                        {
+                            "propName": "metric_group_link",
+                            "oldValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700202360000&alert_id=SuperDomain%3ASaaS%3ACPU%20Core%20Util%20Percent&metric=SuperDomain%host-689%7CInfrastructure%7CAgent%7CSystemEdge%host-689.example.com%7CCPU%7CCore3%3AUtilPercent"
+                            ],
+                            "newValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700202510000&alert_id=SuperDomain%3ASaaS%3ACPU%20Core%20Util%20Percent&metric=SuperDomain%host-689%7CInfrastructure%7CAgent%7CSystemEdge%host-689.example.com%7CCPU%7CCore3%3AUtilPercent"
+                            ]
+                        },
+                        {
+                            "propName": "breached_threshold",
+                            "oldValue": [
+                                "90"
+                            ],
+                            "newValue": [
+                                "97"
+                            ]
+                        },
+                        {
+                            "propName": "message",
+                            "oldValue": [
+                                "The alert CPU Core Util Percent has breached the MAJOR threshold of 90"
+                            ],
+                            "newValue": [
+                                "The alert CPU Core Util Percent has breached the CRITICAL threshold of 97"
+                            ]
+                        },
+                        {
+                            "propName": "timestamp",
+                            "oldValue": [
+                                "2023-11-17T06:26:00+0000"
+                            ],
+                            "newValue": [
+                                "2023-11-17T06:28:30+0000"
+                            ]
+                        },
+                        {
+                            "propName": "version",
+                            "oldValue": [
+                                "1700202360965"
+                            ],
+                            "newValue": [
+                                "1700202511039"
+                            ]
+                        }
+                    ],
+                    "@product_id": "ao",
+                    "@tenant_id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567890",
+                    "@doc_type_id": "itoa_alarms_all",
+                    "@doc_type_version": "3",
+                    "@timestamp": 1700202511374
+                }
+            },
+            {
+                "_index": "ao_itoa_alarms_all_3_46",
+                "_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890964905.dxi-na1.saas.broadcom.com-40c935de-d9e7-4ef4-80b1-a0083e940d44-lab-host-001",
+                "_score": 14.173365,
+                "_source": {
+                    "cs_id": "SuperDomain|lab-host-001|Infrastructure|Agent",
+                    "sourceTimestamp": "2023-11-05T03:38:45+0000",
+                    "alarmType": "Application",
+                    "startTime": "2023-11-05T03:38:45+0000",
+                    "alarm_unique_id": "964905.dxi-na1.saas.broadcom.com-40c935de-d9e7-4ef4-80b1-a0083e940d44-lab-host-001",
+                    "ci_unique_id": "SuperDomain|lab-host-001|Infrastructure|Agent|App Synthetic Monitor|Monitors|Visa Web|Visa Direct",
+                    "breached_threshold": 1800,
+                    "product_version": "2023.9.1.22(Build 990022)",
+                    "host": "lab-host-001",
+                    "agent": "SuperDomain|lab-host-001|Infrastructure|Agent",
+                    "alarmURL": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alarm_link?t_id=861&alert=SuperDomain%3ADemo-ASM%3AASM+Total+time",
+                    "external_ids": [
+                        "APM_INFRASTRUCTURE:AGENT:lab-host-001|Infrastructure|Agent"
+                    ],
+                    "ip": "198.18.0.19",
+                    "summaryAlert": false,
+                    "product": "Application Performance Management",
+                    "severity": "critical",
+                    "message": "The alert ASM Total time has breached the CRITICAL threshold of 1800",
+                    "alarm_name": "ASM Total time",
+                    "alarm_domain": "SuperDomain",
+                    "management_module": "Demo-ASM",
+                    "agent_process": "Infrastructure",
+                    "component_name": "lab-host-001|Infrastructure|Agent",
+                    "caution_threshold": 1000,
+                    "danger_threshold": 1800,
+                    "status": "NEW",
+                    "metric_name": "SuperDomain|lab-host-001|Infrastructure|Agent|App Synthetic Monitor|Monitors|Visa Web|Visa Direct:Total Time (ms)",
+                    "metric_external_id": "App Synthetic Monitor|Monitors|Visa Web|Visa Direct:Total Time (ms)",
+                    "alert_external_id": "SuperDomain:Demo-ASM:ASM Total time",
+                    "vertex_id": "964905.dxi-na1.saas.broadcom.com_12448",
+                    "vertex_type": "AGENT",
+                    "isolation_view_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699155525000&alert_id=SuperDomain%3ADemo-ASM%3AASM%20Total%20time&vertex_id=12448",
+                    "metric_view_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699155525000&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CApp%20Synthetic%20Monitor%7CMonitors%7CVisa%20Web%7CVisa%20Direct%3ATotal%20Time%20%28ms%29",
+                    "metric_group_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699155525000&alert_id=SuperDomain%3ADemo-ASM%3AASM%20Total%20time&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CApp%20Synthetic%20Monitor%7CMonitors%7CVisa%20Web%7CVisa%20Direct%3ATotal%20Time%20%28ms%29",
+                    "timestamp": "2023-11-05T03:38:45+0000",
+                    "alert_definition_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&alert_id=SuperDomain%3ADemo-ASM%3AASM%20Total%20time",
+                    "metric_value": "3179",
+                    "doc_type_id": "itoa_alarms_apm",
+                    "doc_type_version": "1",
+                    "exists_metadata": false,
+                    "version": 1699156241970,
+                    "apm_alarm_unique_id": "964905.dxi-na1.saas.broadcom.com|SuperDomain|lab-host-001|Infrastructure|Agent|App Synthetic Monitor|Monitors|Visa Web|Visa Direct:Total Time (ms)|SuperDomain|ASM Total time",
+                    "external_id": "12448",
+                    "maintenance": "false",
+                    "initial_message": "The alert ASM Total time has breached the MAJOR threshold of 1000",
+                    "alarm_update": [
+                        {
+                            "propName": "sourceTimestamp",
+                            "oldValue": [
+                                "2023-11-05T03:23:15+0000"
+                            ],
+                            "newValue": [
+                                "2023-11-05T03:38:45+0000"
+                            ]
+                        },
+                        {
+                            "propName": "startTime",
+                            "oldValue": [
+                                "2023-11-05T02:52:45+0000"
+                            ],
+                            "newValue": [
+                                "2023-11-05T03:38:45+0000"
+                            ]
+                        },
+                        {
+                            "propName": "alarm_unique_id",
+                            "oldValue": [
+                                "964905.dxi-na1.saas.broadcom.com-e4347be2-fdc1-4347-9b0f-1ef38b0a0b75-lab-host-001"
+                            ],
+                            "newValue": [
+                                "964905.dxi-na1.saas.broadcom.com-40c935de-d9e7-4ef4-80b1-a0083e940d44-lab-host-001"
+                            ]
+                        },
+                        {
+                            "propName": "breached_threshold",
+                            "oldValue": [
+                                "0"
+                            ],
+                            "newValue": [
+                                "1800"
+                            ]
+                        },
+                        {
+                            "propName": "status",
+                            "oldValue": [
+                                "CLOSED"
+                            ],
+                            "newValue": [
+                                "NEW"
+                            ]
+                        },
+                        {
+                            "propName": "isolation_view_link",
+                            "oldValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699154595000&alert_id=SuperDomain%3ADemo-ASM%3AASM%20Total%20time&vertex_id=12448"
+                            ],
+                            "newValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699155525000&alert_id=SuperDomain%3ADemo-ASM%3AASM%20Total%20time&vertex_id=12448"
+                            ]
+                        },
+                        {
+                            "propName": "metric_view_link",
+                            "oldValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699154595000&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CApp%20Synthetic%20Monitor%7CMonitors%7CVisa%20Web%7CVisa%20Direct%3ATotal%20Time%20%28ms%29"
+                            ],
+                            "newValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699155525000&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CApp%20Synthetic%20Monitor%7CMonitors%7CVisa%20Web%7CVisa%20Direct%3ATotal%20Time%20%28ms%29"
+                            ]
+                        },
+                        {
+                            "propName": "metric_group_link",
+                            "oldValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699154595000&alert_id=SuperDomain%3ADemo-ASM%3AASM%20Total%20time&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CApp%20Synthetic%20Monitor%7CMonitors%7CVisa%20Web%7CVisa%20Direct%3ATotal%20Time%20%28ms%29"
+                            ],
+                            "newValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699155525000&alert_id=SuperDomain%3ADemo-ASM%3AASM%20Total%20time&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CApp%20Synthetic%20Monitor%7CMonitors%7CVisa%20Web%7CVisa%20Direct%3ATotal%20Time%20%28ms%29"
+                            ]
+                        },
+                        {
+                            "propName": "timestamp",
+                            "oldValue": [
+                                "2023-11-05T03:28:15+0000"
+                            ],
+                            "newValue": [
+                                "2023-11-05T03:38:45+0000"
+                            ]
+                        },
+                        {
+                            "propName": "metric_value",
+                            "oldValue": [
+                                "883"
+                            ],
+                            "newValue": [
+                                "3179"
+                            ]
+                        },
+                        {
+                            "propName": "version",
+                            "oldValue": [
+                                "1699156223165"
+                            ],
+                            "newValue": [
+                                "1699156241970"
+                            ]
+                        },
+                        {
+                            "propName": "closedTime",
+                            "oldValue": [
+                                "2023-11-05T03:50:23+0000"
+                            ]
+                        }
+                    ],
+                    "@product_id": "ao",
+                    "@tenant_id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567890",
+                    "@doc_type_id": "itoa_alarms_all",
+                    "@doc_type_version": "3",
+                    "@timestamp": 1699156247667
+                }
+            },
+            {
+                "_index": "ao_itoa_alarms_all_3_46",
+                "_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890964905.dxi-na1.saas.broadcom.com-864df827-dfa4-4d2f-a21d-722281e8da84-lab-host-001",
+                "_score": 13.779804,
+                "_source": {
+                    "cs_id": "SuperDomain|lab-host-001|Infrastructure|Agent",
+                    "sourceTimestamp": "2023-11-05T03:38:45+0000",
+                    "alarmType": "Application",
+                    "startTime": "2023-11-05T03:38:45+0000",
+                    "alarm_unique_id": "964905.dxi-na1.saas.broadcom.com-864df827-dfa4-4d2f-a21d-722281e8da84-lab-host-001",
+                    "ci_unique_id": "SuperDomain|lab-host-001|Infrastructure|Agent|App Synthetic Monitor|Monitors|Visa Web|Visa B2B",
+                    "breached_threshold": 1000,
+                    "product_version": "2023.9.1.22(Build 990022)",
+                    "host": "lab-host-001",
+                    "agent": "SuperDomain|lab-host-001|Infrastructure|Agent",
+                    "alarmURL": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alarm_link?t_id=861&alert=SuperDomain%3ADemo-ASM%3AASM+Total+time",
+                    "external_ids": [
+                        "APM_INFRASTRUCTURE:AGENT:lab-host-001|Infrastructure|Agent"
+                    ],
+                    "ip": "198.18.0.19",
+                    "summaryAlert": false,
+                    "product": "Application Performance Management",
+                    "severity": "major",
+                    "message": "The alert ASM Total time has breached the MAJOR threshold of 1000",
+                    "alarm_name": "ASM Total time",
+                    "alarm_domain": "SuperDomain",
+                    "management_module": "Demo-ASM",
+                    "agent_process": "Infrastructure",
+                    "component_name": "lab-host-001|Infrastructure|Agent",
+                    "caution_threshold": 1000,
+                    "danger_threshold": 1800,
+                    "status": "NEW",
+                    "metric_name": "SuperDomain|lab-host-001|Infrastructure|Agent|App Synthetic Monitor|Monitors|Visa Web|Visa B2B:Total Time (ms)",
+                    "metric_external_id": "App Synthetic Monitor|Monitors|Visa Web|Visa B2B:Total Time (ms)",
+                    "alert_external_id": "SuperDomain:Demo-ASM:ASM Total time",
+                    "vertex_id": "964905.dxi-na1.saas.broadcom.com_12448",
+                    "vertex_type": "AGENT",
+                    "isolation_view_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699155525000&alert_id=SuperDomain%3ADemo-ASM%3AASM%20Total%20time&vertex_id=12448",
+                    "metric_view_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699155525000&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CApp%20Synthetic%20Monitor%7CMonitors%7CVisa%20Web%7CVisa%20B2B%3ATotal%20Time%20%28ms%29",
+                    "metric_group_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699155525000&alert_id=SuperDomain%3ADemo-ASM%3AASM%20Total%20time&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CApp%20Synthetic%20Monitor%7CMonitors%7CVisa%20Web%7CVisa%20B2B%3ATotal%20Time%20%28ms%29",
+                    "timestamp": "2023-11-05T03:38:45+0000",
+                    "alert_definition_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&alert_id=SuperDomain%3ADemo-ASM%3AASM%20Total%20time",
+                    "metric_value": "1203",
+                    "doc_type_id": "itoa_alarms_apm",
+                    "doc_type_version": "1",
+                    "exists_metadata": false,
+                    "version": 1699156241971,
+                    "apm_alarm_unique_id": "964905.dxi-na1.saas.broadcom.com|SuperDomain|lab-host-001|Infrastructure|Agent|App Synthetic Monitor|Monitors|Visa Web|Visa B2B:Total Time (ms)|SuperDomain|ASM Total time",
+                    "external_id": "12448",
+                    "maintenance": "false",
+                    "initial_message": "The alert ASM Total time has breached the MAJOR threshold of 1000",
+                    "alarm_update": [
+                        {
+                            "propName": "sourceTimestamp",
+                            "oldValue": [
+                                "2023-11-05T03:23:15+0000"
+                            ],
+                            "newValue": [
+                                "2023-11-05T03:38:45+0000"
+                            ]
+                        },
+                        {
+                            "propName": "startTime",
+                            "oldValue": [
+                                "2023-11-05T03:18:15+0000"
+                            ],
+                            "newValue": [
+                                "2023-11-05T03:38:45+0000"
+                            ]
+                        },
+                        {
+                            "propName": "alarm_unique_id",
+                            "oldValue": [
+                                "964905.dxi-na1.saas.broadcom.com-2e04a1f6-4e29-47de-a9c2-b93a9d3864ab-lab-host-001"
+                            ],
+                            "newValue": [
+                                "964905.dxi-na1.saas.broadcom.com-864df827-dfa4-4d2f-a21d-722281e8da84-lab-host-001"
+                            ]
+                        },
+                        {
+                            "propName": "breached_threshold",
+                            "oldValue": [
+                                "0"
+                            ],
+                            "newValue": [
+                                "1000"
+                            ]
+                        },
+                        {
+                            "propName": "status",
+                            "oldValue": [
+                                "CLOSED"
+                            ],
+                            "newValue": [
+                                "NEW"
+                            ]
+                        },
+                        {
+                            "propName": "isolation_view_link",
+                            "oldValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699154595000&alert_id=SuperDomain%3ADemo-ASM%3AASM%20Total%20time&vertex_id=12448"
+                            ],
+                            "newValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699155525000&alert_id=SuperDomain%3ADemo-ASM%3AASM%20Total%20time&vertex_id=12448"
+                            ]
+                        },
+                        {
+                            "propName": "metric_view_link",
+                            "oldValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699154595000&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CApp%20Synthetic%20Monitor%7CMonitors%7CVisa%20Web%7CVisa%20B2B%3ATotal%20Time%20%28ms%29"
+                            ],
+                            "newValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699155525000&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CApp%20Synthetic%20Monitor%7CMonitors%7CVisa%20Web%7CVisa%20B2B%3ATotal%20Time%20%28ms%29"
+                            ]
+                        },
+                        {
+                            "propName": "metric_group_link",
+                            "oldValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699154595000&alert_id=SuperDomain%3ADemo-ASM%3AASM%20Total%20time&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CApp%20Synthetic%20Monitor%7CMonitors%7CVisa%20Web%7CVisa%20B2B%3ATotal%20Time%20%28ms%29"
+                            ],
+                            "newValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699155525000&alert_id=SuperDomain%3ADemo-ASM%3AASM%20Total%20time&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CApp%20Synthetic%20Monitor%7CMonitors%7CVisa%20Web%7CVisa%20B2B%3ATotal%20Time%20%28ms%29"
+                            ]
+                        },
+                        {
+                            "propName": "timestamp",
+                            "oldValue": [
+                                "2023-11-05T03:28:15+0000"
+                            ],
+                            "newValue": [
+                                "2023-11-05T03:38:45+0000"
+                            ]
+                        },
+                        {
+                            "propName": "metric_value",
+                            "oldValue": [
+                                "870"
+                            ],
+                            "newValue": [
+                                "1203"
+                            ]
+                        },
+                        {
+                            "propName": "version",
+                            "oldValue": [
+                                "1699156223169"
+                            ],
+                            "newValue": [
+                                "1699156241971"
+                            ]
+                        },
+                        {
+                            "propName": "closedTime",
+                            "oldValue": [
+                                "2023-11-05T03:50:23+0000"
+                            ]
+                        }
+                    ],
+                    "@product_id": "ao",
+                    "@tenant_id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567890",
+                    "@doc_type_id": "itoa_alarms_all",
+                    "@doc_type_version": "3",
+                    "@timestamp": 1699156247668
+                }
+            },
+            {
+                "_index": "ao_itoa_alarms_all_3_46",
+                "_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890964905.dxi-na1.saas.broadcom.com-61ba1776-e951-44ba-9000-77d8a2d2fa62-lab-host-001",
+                "_score": 13.775255,
+                "_source": {
+                    "cs_id": "SuperDomain|lab-host-001|Infrastructure|Agent",
+                    "sourceTimestamp": "2023-11-11T07:57:30+0000",
+                    "alarmType": "Application",
+                    "startTime": "2023-11-11T07:57:30+0000",
+                    "alarm_unique_id": "964905.dxi-na1.saas.broadcom.com-61ba1776-e951-44ba-9000-77d8a2d2fa62-lab-host-001",
+                    "ci_unique_id": "SuperDomain|lab-host-001|Infrastructure|Agent|TestData|CoarseRes2|GranularRes1",
+                    "ip": "198.18.0.19",
+                    "metric_view_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699689450000&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CTestData%7CCoarseRes2%7CGranularRes1%3AResponses%20Per%20Interval",
+                    "alert_definition_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&alert_id=SuperDomain%3ADemo-ASM%3ATestPlugin1",
+                    "breached_threshold": 40,
+                    "message": "The alert TestPlugin1 has breached the CRITICAL threshold of 40",
+                    "timestamp": "2023-11-11T07:57:30+0000",
+                    "agent": "SuperDomain|lab-host-001|Infrastructure|Agent",
+                    "external_ids": [
+                        "APM_INFRASTRUCTURE:AGENT:lab-host-001|Infrastructure|Agent"
+                    ],
+                    "product": "Application Performance Management",
+                    "severity": "critical",
+                    "alarmURL": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alarm_link?t_id=861&alert=SuperDomain%3ADemo-ASM%3ATestPlugin1",
+                    "summaryAlert": false,
+                    "alarm_name": "TestPlugin1",
+                    "alarm_domain": "SuperDomain",
+                    "status": "NEW",
+                    "management_module": "Demo-ASM",
+                    "metric_name": "SuperDomain|lab-host-001|Infrastructure|Agent|TestData|CoarseRes2|GranularRes1:Responses Per Interval",
+                    "agent_process": "Infrastructure",
+                    "component_name": "lab-host-001|Infrastructure|Agent",
+                    "caution_threshold": 30,
+                    "danger_threshold": 40,
+                    "metric_value": "48",
+                    "metric_group_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699689450000&alert_id=SuperDomain%3ADemo-ASM%3ATestPlugin1&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CTestData%7CCoarseRes2%7CGranularRes1%3AResponses%20Per%20Interval",
+                    "metric_external_id": "TestData|CoarseRes2|GranularRes1:Responses Per Interval",
+                    "product_version": "2023.9.1.22(Build 990022)",
+                    "alert_external_id": "SuperDomain:Demo-ASM:TestPlugin1",
+                    "vertex_id": "964905.dxi-na1.saas.broadcom.com_12448",
+                    "isolation_view_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699689450000&alert_id=SuperDomain%3ADemo-ASM%3ATestPlugin1&vertex_id=12448",
+                    "vertex_type": "AGENT",
+                    "host": "lab-host-001",
+                    "doc_type_id": "itoa_alarms_apm",
+                    "doc_type_version": "1",
+                    "exists_metadata": false,
+                    "version": 1699689544968,
+                    "apm_alarm_unique_id": "964905.dxi-na1.saas.broadcom.com|SuperDomain|lab-host-001|Infrastructure|Agent|TestData|CoarseRes2|GranularRes1:Responses Per Interval|SuperDomain|TestPlugin1",
+                    "external_id": "12448",
+                    "maintenance": "false",
+                    "initial_message": "The alert TestPlugin1 has breached the CRITICAL threshold of 35",
+                    "alarm_update": [
+                        {
+                            "propName": "sourceTimestamp",
+                            "oldValue": [
+                                "2023-11-11T07:57:15+0000"
+                            ],
+                            "newValue": [
+                                "2023-11-11T07:57:30+0000"
+                            ]
+                        },
+                        {
+                            "propName": "startTime",
+                            "oldValue": [
+                                "2023-11-11T06:52:15+0000"
+                            ],
+                            "newValue": [
+                                "2023-11-11T07:57:30+0000"
+                            ]
+                        },
+                        {
+                            "propName": "alarm_unique_id",
+                            "oldValue": [
+                                "964905.dxi-na1.saas.broadcom.com-2a7df56a-02b3-49d7-898f-dbb0f3e0c1c7-lab-host-001"
+                            ],
+                            "newValue": [
+                                "964905.dxi-na1.saas.broadcom.com-61ba1776-e951-44ba-9000-77d8a2d2fa62-lab-host-001"
+                            ]
+                        },
+                        {
+                            "propName": "metric_view_link",
+                            "oldValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699689435000&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CTestData%7CCoarseRes2%7CGranularRes1%3AResponses%20Per%20Interval"
+                            ],
+                            "newValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699689450000&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CTestData%7CCoarseRes2%7CGranularRes1%3AResponses%20Per%20Interval"
+                            ]
+                        },
+                        {
+                            "propName": "breached_threshold",
+                            "oldValue": [
+                                "0"
+                            ],
+                            "newValue": [
+                                "40"
+                            ]
+                        },
+                        {
+                            "propName": "message",
+                            "oldValue": [
+                                "The alert TestPlugin1 has breached the MAJOR threshold of 30"
+                            ],
+                            "newValue": [
+                                "The alert TestPlugin1 has breached the CRITICAL threshold of 40"
+                            ]
+                        },
+                        {
+                            "propName": "timestamp",
+                            "oldValue": [
+                                "2023-11-11T07:57:15+0000"
+                            ],
+                            "newValue": [
+                                "2023-11-11T07:57:30+0000"
+                            ]
+                        },
+                        {
+                            "propName": "severity",
+                            "oldValue": [
+                                "major"
+                            ],
+                            "newValue": [
+                                "critical"
+                            ]
+                        },
+                        {
+                            "propName": "status",
+                            "oldValue": [
+                                "CLOSED"
+                            ],
+                            "newValue": [
+                                "NEW"
+                            ]
+                        },
+                        {
+                            "propName": "metric_value",
+                            "oldValue": [
+                                "30"
+                            ],
+                            "newValue": [
+                                "48"
+                            ]
+                        },
+                        {
+                            "propName": "metric_group_link",
+                            "oldValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699689435000&alert_id=SuperDomain%3ADemo-ASM%3ATestPlugin1&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CTestData%7CCoarseRes2%7CGranularRes1%3AResponses%20Per%20Interval"
+                            ],
+                            "newValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699689450000&alert_id=SuperDomain%3ADemo-ASM%3ATestPlugin1&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CTestData%7CCoarseRes2%7CGranularRes1%3AResponses%20Per%20Interval"
+                            ]
+                        },
+                        {
+                            "propName": "isolation_view_link",
+                            "oldValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699689435000&alert_id=SuperDomain%3ADemo-ASM%3ATestPlugin1&vertex_id=12448"
+                            ],
+                            "newValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1699689450000&alert_id=SuperDomain%3ADemo-ASM%3ATestPlugin1&vertex_id=12448"
+                            ]
+                        },
+                        {
+                            "propName": "version",
+                            "oldValue": [
+                                "1699689442408"
+                            ],
+                            "newValue": [
+                                "1699689544968"
+                            ]
+                        },
+                        {
+                            "propName": "closedTime",
+                            "oldValue": [
+                                "2023-11-11T07:57:22+0000"
+                            ]
+                        }
+                    ],
+                    "@product_id": "ao",
+                    "@tenant_id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567890",
+                    "@doc_type_id": "itoa_alarms_all",
+                    "@doc_type_version": "3",
+                    "@timestamp": 1699689545206
+                }
+            },
+            {
+                "_index": "ao_itoa_alarms_all_3_46",
+                "_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890d56ba10e-84f1-4da1-9e0a-80b19e0505a7",
+                "_score": 13.775255,
+                "_source": {
+                    "cs_id": "HOST:TNPTestServer2",
+                    "sourceTimestamp": "2023-11-10T13:32:24+0000",
+                    "alarmType": "Alarm",
+                    "startTime": "2023-11-10T13:32:24+0000",
+                    "alarm_unique_id": "d56ba10e-84f1-4da1-9e0a-80b19e0505a7",
+                    "ci_unique_id": "HOST:TNPTestServer2",
+                    "hostname": "TNPTestServer2",
+                    "timestamp": "2023-11-10T13:32:24+0000",
+                    "external_ids": [
+                        "CUSTOM:ConnAccel:HOST:TNPTestServer2"
+                    ],
+                    "severity": "critical",
+                    "summary": "Testing custom props",
+                    "status": "NEW",
+                    "message": "Testing custom props",
+                    "custom_7": "12345,23456",
+                    "alertGUID": "d56ba10e-84f1-4da1-9e0a-80b19e0505a7",
+                    "host": "TNPTestServer2",
+                    "product": "ConnAccel",
+                    "doc_type_id": "itoa_alarms_custom",
+                    "doc_type_version": "1",
+                    "exists_metadata": false,
+                    "version": 1699623146845,
+                    "maintenance": "false",
+                    "@product_id": "ao",
+                    "@tenant_id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567890",
+                    "@doc_type_id": "itoa_alarms_all",
+                    "@doc_type_version": "3",
+                    "@timestamp": 1699623146915
+                }
+            },
+            {
+                "_index": "ao_itoa_alarms_all_3_46",
+                "_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890964905.dxi-na1.saas.broadcom.com-6cd89ea7-e06b-46d5-a3c7-fde9090a7d08-lab-host-001",
+                "_score": 13.559593,
+                "_source": {
+                    "cs_id": "SuperDomain|lab-host-001|Infrastructure|Agent",
+                    "sourceTimestamp": "2023-11-17T06:40:00+0000",
+                    "alarmType": "Application",
+                    "startTime": "2022-11-16T16:55:15+0000",
+                    "alarm_unique_id": "964905.dxi-na1.saas.broadcom.com-6cd89ea7-e06b-46d5-a3c7-fde9090a7d08-lab-host-001",
+                    "ci_unique_id": "SuperDomain|lab-host-001|Infrastructure|Agent|SystemEdge|127.0.0.1",
+                    "alarm_name": "All Instance Availability",
+                    "alarm_description": "Alert is triggered if Connection to Database instance is unavailable.",
+                    "alarm_domain": "SuperDomain",
+                    "management_module": "SaaS",
+                    "agent_process": "Infrastructure",
+                    "component_name": "lab-host-001|Infrastructure|Agent",
+                    "caution_threshold": 1,
+                    "danger_threshold": 1,
+                    "metric_value": "0",
+                    "host": "lab-host-001",
+                    "metric_external_id": "SystemEdge|127.0.0.1:Availability",
+                    "alert_external_id": "SuperDomain:SaaS:All Instance Availability",
+                    "vertex_id": "964905.dxi-na1.saas.broadcom.com_12448",
+                    "vertex_type": "AGENT",
+                    "isolation_view_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700203200000&alert_id=SuperDomain%3ASaaS%3AAll%20Instance%20Availability&vertex_id=12448",
+                    "metric_view_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700203200000&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CSystemEdge%7C127.0.0.1%3AAvailability",
+                    "metric_group_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700203200000&alert_id=SuperDomain%3ASaaS%3AAll%20Instance%20Availability&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CSystemEdge%7C127.0.0.1%3AAvailability",
+                    "alert_definition_link": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&alert_id=SuperDomain%3ASaaS%3AAll%20Instance%20Availability",
+                    "metric_name": "SuperDomain|lab-host-001|Infrastructure|Agent|SystemEdge|127.0.0.1:Availability",
+                    "product_version": "2023.9.1.22(Build 990022)",
+                    "message": "The alert All Instance Availability has breached the CRITICAL threshold of 1",
+                    "product": "Application Performance Management",
+                    "breached_threshold": 1,
+                    "ip": "198.18.0.19",
+                    "agent": "SuperDomain|lab-host-001|Infrastructure|Agent",
+                    "severity": "critical",
+                    "alarmURL": "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alarm_link?t_id=861&alert=SuperDomain%3ASaaS%3AAll+Instance+Availability",
+                    "timestamp": "2023-11-17T06:40:00+0000",
+                    "external_ids": [
+                        "APM_INFRASTRUCTURE:AGENT:lab-host-001|Infrastructure|Agent"
+                    ],
+                    "status": "UPDATED",
+                    "summaryAlert": false,
+                    "doc_type_id": "itoa_alarms_apm",
+                    "doc_type_version": "1",
+                    "exists_metadata": false,
+                    "version": 1700203200791,
+                    "apm_alarm_unique_id": "964905.dxi-na1.saas.broadcom.com|SuperDomain|lab-host-001|Infrastructure|Agent|SystemEdge|127.0.0.1:Availability|SuperDomain|All Instance Availability",
+                    "external_id": "12448",
+                    "maintenance": "false",
+                    "alarm_update": [
+                        {
+                            "propName": "sourceTimestamp",
+                            "oldValue": [
+                                "2023-11-17T06:35:00+0000"
+                            ],
+                            "newValue": [
+                                "2023-11-17T06:40:00+0000"
+                            ]
+                        },
+                        {
+                            "propName": "isolation_view_link",
+                            "oldValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700202900000&alert_id=SuperDomain%3ASaaS%3AAll%20Instance%20Availability&vertex_id=12448"
+                            ],
+                            "newValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700203200000&alert_id=SuperDomain%3ASaaS%3AAll%20Instance%20Availability&vertex_id=12448"
+                            ]
+                        },
+                        {
+                            "propName": "metric_view_link",
+                            "oldValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700202900000&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CSystemEdge%7C127.0.0.1%3AAvailability"
+                            ],
+                            "newValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700203200000&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CSystemEdge%7C127.0.0.1%3AAvailability"
+                            ]
+                        },
+                        {
+                            "propName": "metric_group_link",
+                            "oldValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700202900000&alert_id=SuperDomain%3ASaaS%3AAll%20Instance%20Availability&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CSystemEdge%7C127.0.0.1%3AAvailability"
+                            ],
+                            "newValue": [
+                                "https://apmgw.dxi-na1.saas.broadcom.com/link/apm_alert?t_id=861&time=1700203200000&alert_id=SuperDomain%3ASaaS%3AAll%20Instance%20Availability&metric=SuperDomain%7Clab-host-001%7CInfrastructure%7CAgent%7CSystemEdge%7C127.0.0.1%3AAvailability"
+                            ]
+                        },
+                        {
+                            "propName": "timestamp",
+                            "oldValue": [
+                                "2023-11-17T06:35:00+0000"
+                            ],
+                            "newValue": [
+                                "2023-11-17T06:40:00+0000"
+                            ]
+                        },
+                        {
+                            "propName": "version",
+                            "oldValue": [
+                                "1700202900666"
+                            ],
+                            "newValue": [
+                                "1700203200791"
+                            ]
+                        }
+                    ],
+                    "@product_id": "ao",
+                    "@tenant_id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567890",
+                    "@doc_type_id": "itoa_alarms_all",
+                    "@doc_type_version": "3",
+                    "@timestamp": 1700203201269
+                }
+            },
+            {
+                "_index": "ao_itoa_alarms_all_3_46",
+                "_id": "a1b2c3d4-e5f6-7890-abcd-ef12345678901cfbff4fc854aff1146e3af8312d4300641ae0691578319200000",
+                "_score": 12.879286,
+                "_source": {
+                    "cs_id": "E2E_CAVARSRV",
+                    "sourceTimestamp": "2020-01-06T14:00:00+0000",
+                    "alarmType": "Mainframe",
+                    "startTime": "2020-01-06T14:00:00+0000",
+                    "alarm_unique_id": "1cfbff4fc854aff1146e3af8312d4300641ae0691578319200000",
+                    "met_id": "1cfbff4fc854aff1146e3af8312d4300641ae069",
+                    "ci_unique_id": "E2E_CAVARSRV",
+                    "metric_unique_id": "1cfbff4fc854aff1146e3af8312d4300641ae069",
+                    "product_version": "99.9.99",
+                    "summary": "",
+                    "external_ids": [
+                        "CUSTOM:A1B2C3D4-E5F6-7890-ABCD-EF1234567890$$CA Mainframe Operational Intelligence$$E2E_CAVARSRV"
+                    ],
+                    "status": "UPDATED",
+                    "metric_type": "z/OS Job:Memory",
+                    "message": "z/OS System:E2E > z/OS Job:CAVARSRV > JOBRSTG",
+                    "severity": "minor",
+                    "metric_name": "JOBRSTG",
+                    "configuration_item": "E2E_CAVARSRV",
+                    "product": "CA Mainframe Operational Intelligence",
+                    "configuration_item_type": "",
+                    "host": "E2E",
+                    "tags": [
+                        "CA Mainframe Operational Intelligence",
+                        "MOI",
+                        "z/OS Job",
+                        "Memory"
+                    ],
+                    "alarmURL": "http://host-690.example.com:61480/MPM/#/view/Analytics?params=analysis,metricKey=1cfbff4fc854aff1146e3af8312d4300641ae069,from=1578318900000,to=1578319500000,showSelectedMetric=true",
+                    "doc_type_id": "itoa_alarms_custom",
+                    "doc_type_version": "1",
+                    "timestamp": "2023-11-01T17:37:33+0000",
+                    "exists_metadata": true,
+                    "version": 1699037730618,
+                    "maintenance": "false",
+                    "services_impacted": [
+                        "Mainframe Service"
+                    ],
+                    "sa_unique_id": [
+                        "40b30858-6ae5-4ed4-8f3c-63e4d54eff41"
+                    ],
+                    "alarm_update": [
+                        {
+                            "propName": "version",
+                            "oldValue": [
+                                "1699037554240"
+                            ],
+                            "newValue": [
+                                "1699037730618"
+                            ]
+                        }
+                    ],
+                    "@product_id": "ao",
+                    "@tenant_id": "A1B2C3D4-E5F6-7890-ABCD-EF1234567890",
+                    "@doc_type_id": "itoa_alarms_all",
+                    "@doc_type_version": "3",
+                    "@timestamp": 1699037730723
+                }
+            }
+        ]
+    }
+}

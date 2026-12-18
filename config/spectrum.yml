@@ -1,0 +1,52 @@
+# dynatrace.yml
+#
+# Generic Consumer definition for Dynatrace
+#
+id: dynatrace
+
+product: Spectrum
+
+urls:
+- id: models
+  url: "/spectrum/restful/models"
+
+settings: 
+  invattributes: [ "0x1006e", "0x129e7", "0x11ee8", "0x12adb", "0x11d42" ]
+  contentType: xml
+
+inventory:
+  mdrtypes:
+  - typename: EventModel
+    keyattr: ModelHandle
+    nameattr: "0x1006e"
+    productInTasKey: false
+
+  collect:
+  # Event Models
+  - urlid: models
+    mdrtype: EventModel
+    resultArr: model-responses
+    entryta: model
+    forEachSetting: mhfilter
+
+  normalize:
+    rules:
+    - ruleName: allModels
+      matchCriteria:
+      - attr: mdrtype
+        oper: equals
+        value: EventModel
+      copylist: ModelHandle
+      setattr:
+        category: Network
+        oitype: SONETDevice
+      mapattr:
+        name: "0x1006e"
+        TopologyModelNameString: "0x129e7"
+        ModelClass: "0x11ee8"
+        hostname: "0x1006e"
+        "spectrum.groups": "0x12adb"
+        spectrum_landscape: "0x11d42"
+      format:
+        ci_unique_id: ${spectrum_landscape}_${ModelHandle}
+

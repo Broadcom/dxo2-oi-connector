@@ -1,0 +1,2 @@
+# Placeholder so this directory exists in the deployment bundle.
+# OIIntegrator requires logs/, logs/metrics/ and logs/consumers/ to pre-exist.

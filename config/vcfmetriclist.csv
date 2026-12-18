@@ -1,0 +1,34 @@
+do_poll,mdr_type,mdr_metric_name,metric_name,metric_type,metric_subtype,metric_unit,conv_div,decimals,aggregation,data_value_type,data_point_freq
+yes,HostSystem,mem|host_usable,Memory Free,Host Metrics,Physical Memory,GB,1048576,3,avg,258,300
+yes,HostSystem,mem|host_usage,Memory Used,Host Metrics,Physical Memory,GB,1048576,3,avg,258,300
+yes,HostSystem,mem|host_usagePct,Percent Used,Host Metrics,Physical Memory,%,1,2,avg,4096,300
+yes,HostSystem,mem|host_contentionPct,Contention %,Host Metrics,Physical Memory,%,1,2,avg,4096,300
+yes,HostSystem,mem|compressed_average,Compressed Average,Host Metrics,Physical Memory,%,1,2,avg,4096,300
+yes,HostSystem,cpu|usage_average,CPU Average Usage %,Host Metrics,CPU,%,1,2,avg,4096,300
+yes,HostSystem,cpu|demandPct,CPU Demand %,Host Metrics,CPU,%,1,2,avg,4096,300
+yes,HostSystem,cpu|iowait,CPU I/O Wait %,Host Metrics,CPU,%,1,2,avg,4096,300
+yes,HostSystem,cpu|vcpus_allocated_on_all_powered_on_vms,Powered on vCPU count,Host Metrics,CPU,count,1,0,avg,258,300
+yes,HostSystem,badge|health,Health,Host Metrics,Badge,%,1,2,avg,4096,300
+yes,HostSystem,badge|efficiency,Efficiency,Host Metrics,Badge,%,1,2,avg,4096,300
+yes,VirtualMachine,mem|guest _usage,Guest Usage,Host Metrics,Memory,GB,1048576,3,avg,258,300
+yes,VirtualMachine,mem|host_demand,Host Demand,Host Metrics,Memory,GB,1048576,3,avg,258,300
+yes,VirtualMachine,mem|usage_average,Average Usage,Host Metrics,Memory,%,1,2,avg,4096,300
+yes,VirtualMachine,mem|balloonPct,Balloon %,Host Metrics,Memory,%,1,2,avg,4096,300
+yes,VirtualMachine,mem|host_contentionPct,Host Contention %,Host Metrics,Memory,%,1,2,avg,4096,300
+yes,VirtualMachine,mem|reservation_used,Reservation Used,Host Metrics,Memory,GB,1048576,3,avg,258,300
+yes,VirtualMachine,mem|compressed_average,Compressed Average,Host Metrics,Memory,:,1048576,3,avg,258,300
+yes,VirtualMachine,cpu|usage_average,CPU Average Usage %,Host Metrics,CPU,%,1,2,avg,4096,300
+no,VirtualMachine,cpu|readyPct,Ready %,Host Metrics,CPU,%,1,2,avg,4096,300
+no,VirtualMachine,cpu|swapwaitPct,Swap Wait %,Host Metrics,CPU,%,1,2,avg,4096,300
+yes,VirtualMachine,cpu|iowaitPct,CPU I/O Wait %,Host Metrics,CPU,%,1,2,avg,4096,300
+yes,VirtualMachine,guest|mem.free_latest,Free Memory,Guest,Memory,GB,1048576,3,avg,258,300
+yes,VirtualMachine,guest|mem.needed_latest,Memory Needed,Guest,Memory,GB,1048576,3,avg,258,300
+yes,VirtualMachine,guest|mem.physUsable_latest,Physically Usable,Guest,Memory,GB,1048576,3,avg,258,300
+yes,VirtualMachine,guest|used_memory,Used Memory,Guest,Memory,GB,1048576,3,avg,258,300
+yes,VirtualMachine,cpu|cpu_queue,CPU Queue,Guest,CPU,count,1,0,avg,258,300
+yes,VirtualMachine,cpu|workload,CPU Workload,Guest,CPU,%,1,2,avg,4096,300
+yes,VirtualMachine,badge|health,Health,Host Metrics,Badge,%,1,2,avg,4096,300
+yes,VirtualMachine,badge|efficiency,Efficiency,Host Metrics,Badge,%,1,2,avg,4096,300
+yes,VirtualMachine,net|usage_average,Usage Average,Host Metrics,Network,MB/s,1048576,2,avg,516,300
+yea,VirtualMachine,net|received_average,Received Average,Host Metrics,Network,MB/s,1048576,2,avg,516,300
+yea,VirtualMachine,net|transmitted_everage,Usage Average,Host Metrics,Network,MB/s,1048576,2,avg,516,300

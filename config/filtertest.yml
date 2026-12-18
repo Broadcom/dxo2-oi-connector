@@ -1,0 +1,13 @@
+settings:
+  postok: false
+  #inputfile: test/capayloads.json
+  inputfile: test/dttest.json
+  informat: json
+  #filterattr: body.alertGUID
+  #filtervals: [ "7c78c3c4-5171-4454-b843-242d016b0650", "f91e605b-e8a5-42e6-a559-aa9b6b88b606" ]
+  filterattr: ImpactedEntities.type
+  filtervals: [ "HOST" ]
+  outputfile: test/filtertest.json
+  connaccel_endpoint: http://localhost:7777
+  event_source: oem
+  delay: 0
