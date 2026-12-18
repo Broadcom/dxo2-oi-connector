@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ConnAccel>
+   <Connector id="Base" type="Base" >
+      <Listener type="http" port="7777" />
+      <Listener type="snmp" port="162" />
+      <Destination product="dxoi" />
+      <DXOIConnect api_endpoint="https://api.dxi-na1.saas.broadcom.com" tas_endpoint="https://apmgw.dxi-na1.saas.broadcom.com" cohort_id="${CUSTOMER_2_OLD_DXOI_COHORT_ID}" taskey="${CUSTOMER_2_OLD_DXOI_TASKEY}" postok="false" postinv="true" />
+
+      <ColumnMap from="message" to="product" pattern="(.*?):.*" />
+
+      <Normalize evtsource="scom" name="GLOBAL" >
+   <!--      <Default product="SCOM" />   -->
+         <ColumnMap from="message" to="product" pattern="(.*?):.*" />
+      </Normalize>
+      
+      <Normalize evtsource="sitescope" name="GLOBAL" >
+         <ValueMap input="ss_severity" output="severity" >
+            <mapentry inmatch="1" outval="Normal" />
+            <mapentry inmatch="2" outval="Major" />
+            <mapentry inmatch="3" outval="Critical" />
+            <mapentry inmatch="4" outval="Information" />
+         </ValueMap>
+      </Normalize>
+ 
+   </Connector>
+
+   <SNMPConfig>
+      <SNMPSource tag="sitescope" snmp_enterprise_oid="1.3.6.1.4.1.11.15" oidprefix="1.3.6.1.4.1.11.15" >
+         <OIDMap suffix=".1.1.2" attr="source_host" />
+         <OIDMap suffix=".1.2.1.1" attr="monitor_name" />
+         <OIDMap suffix=".1.2.1.2" attr="monitor_type" />
+         <OIDMap suffix=".1.2.1.3" attr="monitor_uuid" />
+         <OIDMap suffix=".1.2.1.4" attr="alarmURL" />
+         <OIDMap suffix=".1.2.1.5" attr="host" />
+         <OIDMap suffix=".1.2.1.6" attr="ip_address" />
+         <OIDMap suffix=".1.2.1.7" attr="full_monitor_name" />
+         <OIDMap suffix=".1.3.1.1" attr="message" />
+         <OIDMap suffix=".1.3.1.3" attr="ss_severity" />
+         <OIDMap suffix=".1.3.1.4" attr="startTime" />
+         <OIDMap suffix=".1.3.1.6" attr="messageDetails" />
+         <OIDMap suffix=".1.3.1.7" attr="event_key" />
+         <OIDMap suffix=".1.3.1.8" attr="alertKey" />
+      </SNMPSource>
+   </SNMPConfig>
+   
+   <AlertSummary>
+   </AlertSummary>
+	
+</ConnAccel>

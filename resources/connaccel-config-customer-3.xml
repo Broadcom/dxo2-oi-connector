@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ConnAccel>
+	<Connector id="Base" type="Base" >
+		<Listener type="http" port="7777" />
+        <!--<Listener type="snmp" port="162" />-->
+        <Destination product="dxoi" forwarding="on" forward_endpoint="${CUSTOMER_3_FORWARD_ENDPOINT}" /> 
+        <DXOIConnect api_endpoint="https://apmgw.dxi-na1.saas.broadcom.com" tas_endpoint="https://apmgw.dxi-na1.saas.broadcom.com" cohort_id="${CUSTOMER_3_DXOI_COHORT_ID}" taskey="${CUSTOMER_3_DXOI_TASKEY}" postok="false" />
+   </Connector>
+    
+   <SNMPConfig>
+      <SNMPSource tag="CAAPM" snmp_enterprise_oid="1.3.6.1.4.1.791" oidprefix="1.3.6.1.4.1.791" >
+         <OIDMap suffix=".4.4.1" attr="timestamp" />
+         <OIDMap suffix=".4.4.2" attr="sourcehost" />
+         <OIDMap suffix=".4.4.3" attr="sourceip" />
+         <OIDMap suffix=".4.4.4" attr="message" />
+         <OIDMap suffix=".4.4.5" attr="domain" />
+         <OIDMap suffix=".4.4.6" attr="host" />
+         <OIDMap suffix=".4.4.7" attr="process" />
+         <OIDMap suffix=".4.4.8" attr="agent" />
+         <OIDMap suffix=".4.4.9" attr="metric" />
+         <OIDMap suffix=".4.4.10" attr="value" />
+         <OIDMap suffix=".4.4.11" attr="dashboardURL" />
+         <OIDMap suffix=".4.4.12" attr="threshold" />
+         <OIDMap suffix=".4.4.13" attr="enableIntegration" />
+         <OIDMap suffix=".4.4.14" attr="additionalMetrics" />
+         <OIDMap suffix=".4.4.15" attr="version" />
+         <OIDMap suffix=".4.4.16" attr="alertStatus" />
+         <OIDMap suffix=".4.4.17" attr="fullTimestamp" />
+         <OIDMap suffix=".4.4.18" attr="issummary" />
+         <OIDMap suffix=".4.4.19" attr="isTest" />
+         <OIDMap suffix=".4.4.20" attr="alertType" />
+         <OIDMap suffix=".4.4.21" attr="alertedComponent" />
+         <OIDMap suffix=".4.4.22" attr="alertedComponentId" />
+         <OIDMap suffix=".4.4.23" attr="alertedComponentName" />         
+         <OIDMap suffix=".4.4.24" attr="alertName" />
+         <OIDMap suffix=".4.4.25" attr="emHost" />
+         <OIDMap suffix=".4.4.26" attr="commpressed" />
+         <OIDMap suffix=".4.4.27" attr="mgmtModule" />
+      </SNMPSource>
+   </SNMPConfig>
+	
+</ConnAccel>

@@ -1,0 +1,16 @@
+-d ${SNMP_TRAP_DEST_IP}
+-o 1.3.6.1.4.1.733.0.4
+-i ${SNMP_TRAP_AGENT_IP}
+-c public 
+-g 6 
+-s 1
+-v 1.3.6.1.4.1.733.2.1.1.0 INTEGER 1593439614
+-v 1.3.6.1.4.1.733.2.1.2.0 STRING ${SNMP_TRAP_SOURCE_HOSTNAME}
+-v 1.3.6.1.4.1.733.2.1.3.0 STRING Interface
+-v 1.3.6.1.4.1.733.2.1.4.0 STRING IF-${SNMP_TRAP_DEVICE_HOSTNAME}/11 [ethernet1/6]
+-v 1.3.6.1.4.1.733.2.1.5.0 STRING Down
+-v 1.3.6.1.4.1.733.2.1.6.0 STRING Interface::IF-${SNMP_TRAP_DEVICE_HOSTNAME}/11
+-v 1.3.6.1.4.1.733.2.1.7.0 STRING Indicates that a failure on a port or interface is the root cause
+-v 1.3.6.1.4.1.733.2.1.8.0 INTEGER 100
+-v 1.3.6.1.4.1.733.2.1.9.0 INTEGER 5
+-v 1.3.6.1.6.3.18.1.3.0 STRING ${SNMP_TRAP_AGENT_IP}

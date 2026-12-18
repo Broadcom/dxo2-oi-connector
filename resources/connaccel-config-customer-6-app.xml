@@ -1,0 +1,175 @@
+<ConnAccel>
+    <Connector id="appcsv" type="file" format="csv" cipath="c:/ca/customers/customer-6/connaccel/appcis.csv" ciPollInterval="60" alertPollInterval="-1" >
+        <Destination product="dxoi" forwarding="off" forward_endpoint="http://localhost:8888"  />
+        <DXOIConnect api_endpoint="https://api.dxi-na1.saas.broadcom.com" tas_endpoint="https://apmgw.dxi-na1.saas.broadcom.com" cohort_id="${CUSTOMER_6_APP_DXOI_COHORT_ID_1}" taskey="${CUSTOMER_6_APP_DXOI_TASKEY_1}" postok="false"/>
+	
+	     <Params keyColName="type,system_environment,app_id" />
+        <Params productInId="false" />
+       
+        <Default attr="product" value="Customer-6" />
+        <Default attr="type" value="Application" />
+        
+        <ColumnMap from="name" to="name" />
+        <ColumnMap from="AppID" to="app_id" />
+        <ColumnMap from="SystemEnvironment" to="system_environment" />
+        <ColumnMap from="BIATier" to="bia_tier" />
+    </Connector>
+    <Connector id="Base" type="Base" >
+      <Listener type="http" port="7777" />
+      <Destination product="dxoi" />
+      <DXOIConnect api_endpoint="${CUSTOMER_6_APP_DXOI_API_ENDPOINT_2}" tas_endpoint="${CUSTOMER_6_APP_DXOI_TAS_ENDPOINT_2}" cohort_id="${CUSTOMER_6_APP_DXOI_COHORT_ID_2}" taskey="${CUSTOMER_6_APP_DXOI_TASKEY_2}" postok="false" postinv="false" />
+
+      <Params productInId="false" />
+
+      <ColumnMap from="Title" to="message" />
+      <ColumnMap from="ID" to="alarm_unique_id" />
+      <ColumnMap from="Related CI" to="cikey" format="App-$1" />
+
+      <Normalize evtsource="arcgis" name="GLOBAL" >         
+         <Default attr="type" value="Application" />
+         <Default attr="alarmType" value="Application" />
+         
+         <ColumnMap from="Category" to="product" />
+<!--         <ColumnMap from="Description" to="messageDetails" /> -->
+      
+         <ValueMap input="IsOpen" output="severity" >
+            <mapentry inmatch="true" outval="Critical" />
+            <mapentry inmatch="false" outval="Normal" />
+         </ValueMap>
+
+         <Format outattr="message" pattern="${Title}" />
+         <Format outattr="messageDetails"
+                 pattern="Title: ${Title}&#10;Collection ID: ${CollectionID}&#10;Description: ${Description}&#10;Severity: ${severity}&#10;Site URL: ${SiteURL}&#10;Related CI: ${Related CI}&#10;Time Created: ${Time Created}&#10;Source: ${Source}&#10;Category: ${product}&#10;Subcategory: ${Subcategory}&#10;Open State: ${severity}&#10;" />
+
+      </Normalize>
+      
+      <Normalize evtsource="splunk" name="GLOBAL" >
+         <Default attr="type" value="HOST" />
+         <Default attr="product" value="Splunk" />
+         
+         <ColumnMap from="Remedy_Queue" to="remedy_queue" />
+         <ColumnMap from="results_link" to="alarmURL" />
+         <ColumnMap from="result.Related_CI" to="host" />
+         
+         <ValueMap input="result.Severity" output="severity" >
+            <mapentry inmatch="ERROR" outval="Critical" />
+            <mapentry inmatch=".*" outval="Information" />
+         </ValueMap>
+
+         <Format outattr="message" pattern="${search_name} - ${severity}" />
+         <Format outattr="messageDetails"
+                 pattern="Owner: ${owner}&#10;App: ${app}&#10;Search Name: ${search_name}&#10;Description: ${result.Description}&#10;Drilldown URL: ${results+link}&#10;ID: ${result.ID}&#10;SID: ${sid}&#10;Related CI: ${result.Related_CI}&#10;Severity: ${result.Severity}&#10;" />
+
+      </Normalize>
+      
+      <Normalize evtsource="aws" name="GLOBAL" >
+         <Default attr="type" value="Application" />
+         <Default attr="product" value="AWS" />
+      
+         <ColumnMap from="Tags.Org" to="customer_6_org" />
+         <ColumnMap from="Tags.AppID" to="app_id" />
+         <!--<ColumnMap from="Tags.AppID" to="cikey" />-->
+         <ColumnMap from="Tags.owner" to="owner" />
+         <ColumnMap from="Tags.Environment" to="customer_6_environment" />
+         <ColumnMap from="Tags.DRTier" to="dr_tier" />
+      </Normalize>
+      
+      <Normalize evtsource="aws" name="CloudWatch Alarm">
+         <Match attr="AlertType" expr="AWSAlarm" />
+
+         <ValueMap input="NewStateValue" output="severity" >
+            <mapentry inmatch="ALARM" outval="Critical" />
+            <mapentry inmatch="OK" outval="Normal" />
+            <mapentry inmatch="INSUFFICIENT_DATA" outval="Unknown" />
+            <mapentry inmatch=".*" outval="Normal" />
+         </ValueMap>
+         <ValueMap input="OldStateValue" output="old_severity" >
+            <mapentry inmatch="ALARM" outval="Critical" />
+            <mapentry inmatch="OK" outval="Normal" />
+            <mapentry inmatch="INSUFFICIENT_DATA" outval="Unknown" />
+            <mapentry inmatch=".*" outval="Normal" />
+         </ValueMap>
+        
+         <Format outattr="cikey" pattern="Production:${app_id}" />
+         <Format outattr="message" pattern="${Trigger.Namespace} - Severity: ${severity} - ${AlarmName} - AppID: ${Tags.AppID}" />
+         <Format outattr="messageDetails" 
+                 pattern="Alarm Name: ${AlarmName}&#10;Namespace: ${Trigger.Namespace}&#10;Alarm Reason: ${NewStateReason}&#10;New Severity: ${severity}&#10;Old Severity: ${old_severity}&#10;Instance: ${Trigger.Dimensions.value}&#10;Customer-6 ORG: ${Tags.Org}&#10;Customer-6 Data Classification: ${Tags.DataClassification}&#10;Customer-6 AppID: ${Tags.AppID}&#10;Customer-6 AppID Number: ${Tags.AppIDNum}&#10;Customer-6 CRIS: ${Tags.CRIS}&#10;Customer-6 Owner: ${Tags.Owner}&#10;Customer-6 Compliance: ${Tags.Compliance}&#10;Customer-6 DR Tier: ${Tags.DRTier}&#10;Customer-6 Notify: ${Tags.Notify}&#10;Customer-6 Environment: ${Tags.Environment}&#10;AWS Account: ${AWSAccountId}&#10;" />
+         
+      </Normalize>
+      
+      <Normalize evtsource="aws" name="CloudWatch Rule" >
+         <Match attr="AlertType" expr="CloudWatchRule" />
+         
+         <ValueMap input="detail.state" output="severity" >
+            <mapentry inmatch="stopped|terminated" outval="Critical" />
+            <mapentry inmatch="running" outval="Normal" />
+            <mapentry inmatch="INSUFFICIENT_DATA" outval="Unknown" />
+            <mapentry inmatch=".*" outval="Normal" />
+         </ValueMap>
+
+         <Format outattr="message" pattern="${source} - Severity: ${severity} - ${detail-type} - Instance: ${detail.instance-id} State: ${detail.state} - AppID: ${Tags.AppID} - AWS Account ${account}" />
+         <Format outattr="messageDetails"
+                 pattern="Alarm Name: ${detail-type}&#10;Source: ${source}&#10;Instance-ID: ${detail.instance-id}&#10;New State: ${severity}&#10;Resources: ${resources}&#10;Customer-6 ORG: ${Tags.Org}&#10;Customer-6 Data Classification: ${Tags.DataClassification}&#10;Customer-6 AppID: ${Tags.AppID}&#10;Customer-6 AppID Number: ${Tags.AppIDNum}&#10;Customer-6 CRIS: ${Tags.CRIS}&#10;Customer-6 Owner: ${Tags.Owner}&#10;Customer-6 Compliance: ${Tags.Compliance}&#10;Customer-6 DR Tier: ${Tags.Compliance}&#10;Customer-6 Notify: ${Tags.Notify}&#10;Customer-6 Environment: ${Tags.Environment}&#10;AWS Account: ${account}&#10;" />
+
+      </Normalize>
+
+      <Normalize evtsource="aws" name="CloudWatch Generic" >
+         <Match attr="AlertType" expr="CloudWatchAlarm" />
+
+         <ValueMap input="NewStateValue" output="severity" >
+            <mapentry inmatch="ALARM" outval="Critical" />
+            <mapentry inmatch="OK" outval="Normal" />
+            <mapentry inmatch="INSUFFICIENT_DATA" outval="Unknown" />
+            <mapentry inmatch=".*" outval="Normal" />
+         </ValueMap>
+
+         <Format outattr="cikey" pattern="Production:${app_id}" />
+         <Format outattr="message" pattern="${AlarmName} - Severity: ${severity} - AppID: ${Tags.AppID}" /> 
+         <Format outattr="messageDetails"
+                 pattern="Alarm Name: ${AlarmName}&#10;Alarm Description: ${AlarmDescription}&#10;New State Value: ${severity}&#10;Alert Type: ${AlertType}&#10;Resource Id: ${ResourceId}&#10;AppID: ${Tags.AppID}&#10;CRIS: ${Tags.CRIS}&#10;Compliance: ${Tags.Compliance}&#10;Data Classification: ${Tags.DataClassification}&#10;Environment: ${Tags.Environment}&#10;Notify: ${Tags.Notify}&#10;Owner: ${Tags.Owner}&#10;AppIDNum: ${Tags.AppIDNum}&#10;" />
+
+      </Normalize>
+ 
+      <Normalize evtsource="foundry" name="GLOBAL">
+
+      </Normalize>
+
+      <Normalize evtsource="foundry" name="Agent" >
+
+      </Normalize>
+
+      <Normalize evtsource="foundry" name="Component"> 
+         <Default attr="type" value="Application" />
+         
+         <ColumnMap from="alarm_title" to="message" />
+         <ColumnMap from="obm_imfo.Severity" to="severity" />
+         <ColumnMap from="obm_info.Description" to="messageDetails" />
+         <ColumnMap from="obm_info.Related CI" to="cikey" format="App-$1" />
+         <ColumnMap from="obm_info.ID" to="alarm_unique_id" />
+         
+         <ValueMap input="obm_info.Severity" output="severity" >
+            <mapentry inmatch="Critical" outval="Critical" />
+            <mapentry inmatch="Normal" outval="Normal" />
+            <mapentry inmatch=".*" outval="Normal" />
+         </ValueMap>
+      </Normalize>
+
+      <Normalize evtsource="foundry" name="Snowflake" >
+
+      </Normalize>
+      
+      <Normalize evtsource="uc4" name="GLOBAL" >
+         <ColumnMap from="Host" to="host" />
+         <ColumnMap from="title" to="message" />
+         <ColumnMap from="Job Plan Name" to="job_plan_name" />
+         <ColumnMap from="Job Name" to="job_name" />
+         <ColumnMap from="Job Number" to ="job_number" />
+         <ColumnMap from="Job Prefix" to="job_prefix" />
+         
+         <Format outattr="alertKey" pattern="UC4Alert:${host}:${job_number}" />
+         <Format outattr="message" pattern="UC4 Plan ${Job Plan Number} blocked at Job ${Job Prefix}_ ${Job Number}" />
+         <Format outattr="messageDetails" pattern="Application: ${application}\nHost: ${host}\nSystem: ${System}\nClient: ${Client}\nJob Plan Name: ${Job Plan Name}\n Job Plan Number: ${Job Plan Number}\nJob name: ${Job Name}\nJob Number: ${Job Number}\nJob Prefix: ${Job Prefix}\n" />
+         
+      </Normalize>
+    </Connector>
+</ConnAccel>

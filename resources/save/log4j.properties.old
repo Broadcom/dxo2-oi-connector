@@ -1,0 +1,31 @@
+# Root logger option
+log4j.rootLogger=INFO, connaccel
+
+log4j.logger.com.broadcom.aiops=DEBUG, connaccel
+log4j.logger.com.ca.field=DEBUG, connaccel
+log4j.logger.com.broadcom.aiopos=DEBUG, connaccel
+log4j.logger.com.ca.integration.eif=DEBUG, eif
+
+# ConnectorAccelerator appender
+log4j.appender.connaccel=org.apache.log4j.RollingFileAppender
+log4j.appender.connaccel.File=log/ConnectorAccelerator.log
+log4j.appender.connaccel.MaxFileSize=20MB
+log4j.appender.connaccel.MaxBackupIndex=4
+log4j.appender.connaccel.layout=org.apache.log4j.PatternLayout
+log4j.appender.connaccel.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss} [%p] %c{2} - %m%n
+ 
+# EIF appender
+log4j.appender.eif=org.apache.log4j.RollingFileAppender
+log4j.appender.eif.File=log/EIFListener.log
+log4j.appender.eif.MaxFileSize=20MB
+log4j.appender.eif.MaxBackupIndex=4
+log4j.appender.eif.layout=org.apache.log4j.PatternLayout
+log4j.appender.eif.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss} [%p] %c{2} - %m%n
+ 
+ 
+# Direct log messages to stdout
+log4j.appender.stdout=org.apache.log4j.ConsoleAppender
+log4j.appender.stdout.Target=System.out
+log4j.appender.stdout.layout=org.apache.log4j.PatternLayout
+log4j.appender.stdout.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss} [%p] %c{2}- %m%n
+

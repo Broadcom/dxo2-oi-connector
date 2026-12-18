@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><!--
+  =================================================
+  == Connector Configuration Parameters
+  =================================================
+--><ConnectorConfig> 
+	<!--
+	  ====================================================
+	  == Connectors Silo Configurations: New Connector
+	  ====================================================
+	-->                       
+      <Silo MdrProdInstance="ConnAccel-MORJE10-MAC" MdrProduct="CA:77001" State="Enabled" name="CA:77001_ConnAccel-MORJE10-MAC" >
+
+		<ImplementationClass name="com.ca.field.connector.ConnectorAccelerator" policy="connaccel_policy.xml" sbpolicy="connaccel_policySB.xml"/>
+		
+        <ConnectionInfo configFileName="C:/ca/ewsluna/ConnAccel_v2/resources/connaccel-config.xml"/>
+		
+		<EncryptedProperties/>
+		
+		<ConnectorControls dns_resolution="1" getAlertsAtStartUp="0" getCIsAtStartUp="1" getServicesAtStartUp="0" isRemotable="1" performDeltaProcessing="0" useAlertFilter="0" useServiceFilter="1"/>
+
+		<LICURLS/>
+			
+		<BindingProtocol supportedProtocols="jms|ws"/>
+	
+		<connector-type-meta-data>
+			<property name="InboundToConnectorTypes">Alert</property>
+		<!-- example
+
+			 <property name="InboundToConnectorTypes">!replace this with a list of supported USM type name!</property> 
+						<property name="xxxxx">some value including comma separated etc.</property>
+						<property name="yyyy">some value including comma separated etc.</property>
+						<property name="cccc">some value including comma separated etc.</property>
+						<property name="zz">some value including comma separated etc.</property>
+			-->
+		</connector-type-meta-data>
+		<instance-meta-data>
+		<!-- example
+						<property name="abc">some value including comma separated etc.</property>
+						<property name="efg">some value including comma separated etc.</property>
+		-->
+		</instance-meta-data>
+
+	</Silo>
+
+</ConnectorConfig><!-- 
+  ====================================================
+  == Connector Configuration Parameters: END
+  ====================================================
+-->

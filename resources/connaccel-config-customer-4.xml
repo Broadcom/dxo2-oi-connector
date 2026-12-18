@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ConnAccel>
+   <Connector id="Base" type="Base" >
+      <Listener type="http" port="7777" />
+      <Listener type="snmp" port="162" />
+      <Destination product="dxoi" />
+
+      <DXOIConnect api_endpoint="https://api.dxi-na1.saas.broadcom.com" tas_endpoint="https://apmgw.dxi-na1.saas.broadcom.com" cohort_id="${CUSTOMER_4_DXOI_COHORT_ID}" taskey="${CUSTOMER_4_DXOI_TASKEY}" postok="false" postinv="true" />
+
+      <ColumnMap from="snmpsource" to="product" />
+      <ColumnMap from="fullEntity" to="hostname" /> 
+
+      <ValueMap input="mfSeverity" output="Severity">
+         <mapentry inmatch="PROBLEM" outval="Critical" />
+         <mapentry inmatch="WARNING" outval="Minor" />
+         <mapentry inmatch="NONE" outval="Normal" />
+         <mapentry inmatch="NORMAL" outval="Normal" />
+      </ValueMap>
+
+      <ValueMap input="mfAlarmType" output="type" >
+	      <mapentry inmatch="MVS" outval="MVS" />
+	      <mapentry inmatch="MQSeries" outval="QMGR_CHANNEL" />
+         <mapentry inmatch="CICS" outval="CICS_Region" />
+      </ValueMap>
+
+      <!--
+        <Filter type="exclude" attr="event" oper="regex" value=".*Deactivated" />
+        <Filter type="exclude" attr="event" oper="equals" value="SchedMaint" />
+      -->
+    </Connector>
+
+    <!--
+    <Normalize>
+        <Transform sourceattr="element_name" targetattr="hostname" copydefault="true" >
+            <Pattern regex="IGMP-(.*?)/\d+ .*" />
+            <Pattern regex="IF-(.*?)/\d+ .*" />
+            <Pattern regex="(.*?) .*" />
+        </Transform>
+        <Transform sourceattr="element_name" targetattr="ipAddress" copydefault="false" >
+            <Pattern regex="IGMP-.*?/\d+ \[.*?\] \[(.*?)\] .*" />
+        </Transform>
+    </Normalize>
+    -->
+    
+   <SNMPConfig>
+      <SNMPSource tag="SYSVIEW" snmp_enterprise_oid="1.3.6.1.4.1.791.2.6" oidprefix="1.3.6.1.4.1.791">
+         <OIDMap suffix=".2.6.4.1" attr="mfInstance" />
+         <OIDMap suffix=".2.6.4.2" attr="mfAlarmType" />
+         <OIDMap suffix=".2.6.4.3" attr="entityInstance" />
+         <OIDMap suffix=".2.6.4.4" attr="fullEntity" />
+         <OIDMap suffix=".2.6.4.101" attr="fullTrapData" />
+         <OIDMap suffix=".2.6.4.102" attr="var102" />
+         <OIDMap suffix=".2.6.4.106" attr="var106" />
+         <OIDMap suffix=".2.6.4.107" attr="metricName" />
+         <OIDMap suffix=".2.6.4.108" attr="var108" />
+         <OIDMap suffix=".2.6.4.109" attr="var109" />
+         <OIDMap suffix=".2.6.4.110" attr="instanceDetail" />
+         <OIDMap suffix=".2.6.4.111" attr="mfSeverity" />
+         <OIDMap suffix=".2.6.4.112" attr="Summary" />
+         <OIDMap suffix=".2.6.4.113" attr="var113" />
+         <OIDMap suffix=".2.6.4.114" attr="mvsCode" />
+      </SNMPSource>
+      <!--
+      <SNMPSource tag="AAI" snmp_enterprise_oid="1.3.6.1.4.1.22755.18.1.2" oidprefix="1.3.6.1.4.1.22755.18.1.2" >
+         <OIDMap suffix=".1.1.1" attr="jobName" />
+         <OIDMap suffix=".1.1.3" attr="alertType" />
+         <OIDMap suffix=".1.1.8" attr="alertTime" />
+         <OIDMap suffix=".1.1.15" attr="criticality" />
+         <OIDMap suffix=".1.1.17" attr="asInstanceName" />           
+         <OIDMap suffix=".1.1.18" attr="schedulerName" />
+         <OIDMap suffix=".1.1.19" attr="jobStreamName" />
+         <OIDMap suffix=".1.1.20" attr="rootCause" />
+         <OIDMap suffix=".1.1.21" attr="jawsServerID" />
+         <OIDMap suffix=".1.1.23" attr="alarmURL" />
+         <OIDMap suffix=".1.1.24" attr="JobstreamRunID" />
+         <OIDMap suffix=".1.1.25" attr="lateEndTime" />
+         <OIDMap suffix=".1.1.26" attr="businessAreas" />
+         <OIDMap suffix=".1.1.27" attr="currentlyRunningJobNames" />
+         <OIDMap suffix=".1.1.28" attr="jobstreamAnnotation" />
+     </SNMPSource>
+     -->
+    </SNMPConfig>
+
+    <!--
+    <AlertSummary>
+        <Transform pattern="(HIGH CPU UTILIZATION )\(.*?\) (on device .*)" replace="$1$2" />
+        <Transform pattern="(.*experiencing high CPU utilization)\.High CPU [\d\.]+ for.*minutes.*" replace="$1" />
+        <Transform pattern="(DISK.*WARNING.*on.* )is.*" replace="$1" />
+        <Transform pattern="(Server .*: The amount of swap space free )is now .*" replace="$1 is low" />
+    </AlertSummary>
+    -->
+    
+</ConnAccel>

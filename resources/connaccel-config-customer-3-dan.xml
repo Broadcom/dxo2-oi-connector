@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ConnAccel>
+	<Connector id="Base" type="Base" >
+		<Listener type="http" port="7777" />
+		<Listener type="snmp" port="7272" />
+        <Destination product="dxoi" forwarding="off" forward_endpoint="http://localhost:8888"  />
+        <DXOIConnect api_endpoint="https://api.dxi-na1.saas.broadcom.com" tas_endpoint="https://apmgw.dxi-na1.saas.broadcom.com" cohort_id="${CUSTOMER_3_DAN_DXOI_COHORT_ID}" taskey="${CUSTOMER_3_DAN_DXOI_TASKEY}" postok="false"/>
+	
+	   <ColumnMap from="Vendor" to="product" />
+		<ColumnMap from="mgmtModule" to="product" />
+		
+		<ValueMap input="user_severity" output="Severity" >
+		    <mapentry inmatch="1" outval="Normal" />
+			<mapentry inmatch="2" outval="Major" />
+			<mapentry inmatch="3" outval="Critical" />
+			<mapentry inmatch="[12]00" outval="Normal" />
+			<mapentry inmatch="[34]00" outval="Minor" />
+			<mapentry inmatch="500" outval="Major" />
+			<mapentry inmatch="600" outval="Critical" />
+			<mapentry inmatch="700" outval="Fatal" />
+		</ValueMap>
+    </Connector>
+<!--
+	<Connector id="Chassis" type="file" format="csv" cipath="c:/ca/customers/customer-3/connaccel/chassislis_short.csv" ciPollInterval="60" alertPollInterval="-1" >
+        <Destination product="dxoi" forwarding="off" forward_endpoint="http://localhost:8888"  />
+        <DXOIConnect api_endpoint="https://api.dxi-na1.saas.broadcom.com" tas_endpoint="https://apmgw.dxi-na1.saas.broadcom.com" cohort_id="${CUSTOMER_3_DAN_DXOI_COHORT_ID}" taskey="${CUSTOMER_3_DAN_DXOI_TASKEY}" postok="false"/>
+	
+	    <Params keyColName="modelHandle" />
+		<Default attr="product" value="Spectrum" />
+        <ColumnMap from="Name" to="name" />
+        <ColumnMap from="Landscape" to="landscape" pattern="(.*) \(.*" />
+        <ColumnMap from="Model Handle_tooltip" to="modelHandle" />
+        <ColumnMap from="Type" to="type" />
+    </Connector>
+-->
+    <SNMPConfig>
+        <SNMPSource tag="CAAPM" snmp_enterprise_oid="1.3.6.1.4.1.791" oidprefix="1.3.6.1.4.1.791" >
+         <OIDMap suffix=".4.4.1" attr="timestamp" />
+         <OIDMap suffix=".4.4.2" attr="sourcehost" />
+         <OIDMap suffix=".4.4.3" attr="sourceip" />
+         <OIDMap suffix=".4.4.4" attr="alertmessage" />
+         <OIDMap suffix=".4.4.5" attr="domain" />
+         <OIDMap suffix=".4.4.6" attr="host" />
+         <OIDMap suffix=".4.4.7" attr="process" />
+         <OIDMap suffix=".4.4.8" attr="agent" />
+         <OIDMap suffix=".4.4.9" attr="metric" />
+         <OIDMap suffix=".4.4.10" attr="value" />
+         <OIDMap suffix=".4.4.11" attr="dashboardURL" />
+         <OIDMap suffix=".4.4.12" attr="threshold" />
+         <OIDMap suffix=".4.4.13" attr="enableIntegration" />
+         <OIDMap suffix=".4.4.14" attr="additionalMetrics" />
+         <OIDMap suffix=".4.4.15" attr="version" />
+         <OIDMap suffix=".4.4.16" attr="alertStatus" />
+         <OIDMap suffix=".4.4.17" attr="fullTimestamp" />
+         <OIDMap suffix=".4.4.18" attr="summary" />
+         <OIDMap suffix=".4.4.19" attr="isTest" />
+         <OIDMap suffix=".4.4.20" attr="alertType" />
+         <OIDMap suffix=".4.4.21" attr="alertedComponent" />
+         <OIDMap suffix=".4.4.22" attr="alertedComponentId" />
+         <OIDMap suffix=".4.4.23" attr="alertedComponentName" />
+         <OIDMap suffix=".4.4.24" attr="alertName" />
+         <OIDMap suffix=".4.4.25" attr="emHost" />
+		 <OIDmap suffix=".4.4.26" attr="compressed" />
+         <OIDMap suffix=".4.4.27" attr="mgmtModule" />
+         </SNMPSource>
+	</SNMPConfig>
+</ConnAccel>

@@ -1,0 +1,17 @@
+{
+  "AlarmName": "Test Generic AWS Alarm Test",
+  "AlarmDescription": "Generic AWS Alarm Test",
+  "NewStateValue": "ALARM",
+  "AlertType": "AWSAlarm",
+  "ResourceId": "12345678910",
+  "Tags": {
+    "AppID": "APP-2102",
+    "CRIS": "Low",
+    "Compliance": "None",
+    "DataClassification": "Internal",
+    "Environment": "DEV",
+    "Notify": "${ALARM_NOTIFY_USER_ID}",
+    "Owner": "${ALARM_OWNER_USER_ID}",
+    "AppIDNum": "2102"
+  }
+}

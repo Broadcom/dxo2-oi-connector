@@ -1,0 +1,287 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.broadcom.aiops.field</groupId>
+  <artifactId>ConnAccel</artifactId>
+  <version>2.11.0</version>
+  <packaging>jar</packaging>
+  <name>ConnAccel</name>
+  <description>Connector Accelerator v2 - CA SOI multi-protocol connector (SNMP, EIF, JDBC, SMTP, Kafka)</description>
+
+  <properties>
+    <!-- Matches the original Eclipse JRE (1.8.0_281/1.8.0_333 per the recovered
+         workspace metadata) and the presumed deployment host, per user decision.
+         maven-compiler-plugin honors the release flag, so any JDK 8+ can do the
+         actual compiling. -->
+    <maven.compiler.release>8</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <deploy.bundle.dir>${project.build.directory}</deploy.bundle.dir>
+  </properties>
+
+  <!-- This project's own Eclipse layout predates the Maven convention: sources
+       live directly under src/ (not src/main/java), and there is no
+       src/main/resources equivalent: resources/ instead holds ~20 live
+       per-customer XML configs (several with unredacted credentials, flagged
+       separately for urgent rotation) that must NOT be baked into a build
+       artifact. Deliberately no <resources> override here so Maven's default
+       (src/main/resources, which doesn't exist) copies nothing. -->
+  <build>
+    <sourceDirectory>src</sourceDirectory>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+      </plugin>
+      <plugin>
+        <!-- Stamp the version into the manifest so the running app can report it. -->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.4.1</version>
+        <configuration>
+          <archive>
+            <manifest>
+              <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
+            </manifest>
+          </archive>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <version>3.8.0</version>
+        <executions>
+          <execution>
+            <id>copy-dependencies</id>
+            <phase>package</phase>
+            <goals>
+              <goal>copy-dependencies</goal>
+            </goals>
+            <configuration>
+              <outputDirectory>${project.build.directory}/lib</outputDirectory>
+              <includeScope>runtime</includeScope>
+            </configuration>
+          </execution>
+          <execution>
+            <!-- Separate, broader classpath for tools/smoke-test.sh only, not
+                 part of the deployment bundle. The CA SOI host jars (tuscany
+                 SDO, EMF/Ecore/XSD, core-api/core-impl, catalyst-usm,
+                 commons-lang) are "provided" scope because the real deployed
+                 lib/ snapshot we recovered doesn't ship them, meaning the host
+                 supplies them at runtime, but running ConnectorAccelerator
+                 standalone via main() (which is what the smoke test does,
+                 since there's no CA SOI host available in CI) needs them on
+                 the classpath too, just like any "provided" dependency does
+                 outside its normal container. includeScope=compile pulls in
+                 compile+provided+system, giving a complete standalone
+                 classpath without changing what actually ships. -->
+            <id>copy-dependencies-for-smoke-test</id>
+            <phase>package</phase>
+            <goals>
+              <goal>copy-dependencies</goal>
+            </goals>
+            <configuration>
+              <outputDirectory>${project.build.directory}/lib-standalone</outputDirectory>
+              <includeScope>compile</includeScope>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <artifactId>maven-assembly-plugin</artifactId>
+        <version>3.7.1</version>
+        <configuration>
+          <outputDirectory>${deploy.bundle.dir}</outputDirectory>
+          <appendAssemblyId>false</appendAssemblyId>
+          <descriptors>
+            <descriptor>src/assembly/deploy.xml</descriptor>
+          </descriptors>
+        </configuration>
+        <executions>
+          <execution>
+            <id>build-deploy-bundle</id>
+            <phase>package</phase>
+            <goals>
+              <goal>single</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <!-- Dependencies resolve from Maven Central plus the in-repo, file-based
+       repository below. No private/corporate repository or VPN is needed. -->
+  <repositories>
+    <!-- Local file-based Maven repository for jars with no public coordinate
+         (2007-vintage EMF/XSD bundles and snmp4j 2.2.4). Proprietary/restricted
+         jars are NOT included; see vendor-repo/README.md. -->
+    <repository>
+      <id>vendor-repo</id>
+      <url>file://${project.basedir}/vendor-repo</url>
+      <releases><enabled>true</enabled></releases>
+      <snapshots><enabled>false</enabled></snapshots>
+    </repository>
+  </repositories>
+
+  <dependencies>
+    <!-- Public, resolvable from Maven Central -->
+    <dependency>
+      <groupId>org.jdom</groupId>
+      <artifactId>jdom2</artifactId>
+      <version>2.0.5</version>
+    </dependency>
+    <dependency>
+      <groupId>com.sun.mail</groupId>
+      <artifactId>javax.mail</artifactId>
+      <version>1.6.2</version>
+    </dependency>
+    <dependency>
+      <groupId>commons-httpclient</groupId>
+      <artifactId>commons-httpclient</artifactId>
+      <version>3.1</version>
+    </dependency>
+    <dependency>
+      <groupId>commons-codec</groupId>
+      <artifactId>commons-codec</artifactId>
+      <version>1.3</version>
+    </dependency>
+    <dependency>
+      <groupId>commons-logging</groupId>
+      <artifactId>commons-logging</artifactId>
+      <version>1.1.1</version>
+    </dependency>
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-annotations</artifactId>
+      <version>2.5.0</version>
+    </dependency>
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-core</artifactId>
+      <version>2.5.5</version>
+    </dependency>
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <version>2.5.5</version>
+    </dependency>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-api</artifactId>
+      <version>1.7.36</version>
+    </dependency>
+    <dependency>
+      <groupId>ch.qos.reload4j</groupId>
+      <artifactId>reload4j</artifactId>
+      <version>1.2.25</version>
+    </dependency>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-reload4j</artifactId>
+      <version>1.7.36</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.kafka</groupId>
+      <artifactId>kafka-clients</artifactId>
+      <version>3.3.1</version>
+    </dependency>
+    <dependency>
+      <groupId>commons-cli</groupId>
+      <artifactId>commons-cli</artifactId>
+      <version>1.2</version>
+    </dependency>
+    <dependency>
+      <!-- Pinned to 1.2.2, confirmed via Implementation-Version in the jar
+           actually used by this project; a different, unrelated jtds-1.2.5
+           also turned up in the backup tree and must not be substituted. -->
+      <groupId>net.sourceforge.jtds</groupId>
+      <artifactId>jtds</artifactId>
+      <version>1.2.2</version>
+    </dependency>
+
+    <!-- Public upstream, but treated as provided: confirmed absent from the one
+         real deployed lib/ snapshot we recovered (eclipse-workspaces-2/ConnAccel_v2/
+         deploy/ConnAccel/lib/), meaning the CA SOI host product supplies these on
+         its own classpath at runtime rather than the connector shipping them. -->
+    <dependency>
+      <groupId>commons-lang</groupId>
+      <artifactId>commons-lang</artifactId>
+      <version>2.4</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.tuscany.sdo</groupId>
+      <artifactId>tuscany-sdo-impl</artifactId>
+      <version>1.1.1</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.tuscany.sdo</groupId>
+      <artifactId>tuscany-sdo-lib</artifactId>
+      <version>1.1.1</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.tuscany.sdo</groupId>
+      <artifactId>tuscany-sdo-api-r2.1</artifactId>
+      <version>1.1.1</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- Vendored (see <repositories> above) -->
+    <dependency>
+      <!-- Version confirmed exact from Implementation-Version in the jar's own
+           manifest and embedded pom.properties, but that metadata does NOT
+           mean it was ever published anywhere public: confirmed by querying
+           Artifactory's real Central-proxy metadata directly that
+           org.snmp4j:snmp4j jumps from 1.10.1 straight to 2.5.0 on Maven
+           Central, no 2.x.y release in between. 2.2.4 must have been a
+           SourceForge-only release bundled with the CA product. Caught this
+           only because the real CI run (fresh runner, no local cache) failed
+           to resolve it; local testing had a stale cached copy from earlier
+           manual jar installs that masked the problem. Vendoring the real jar
+           rather than jumping to 2.5.0: SNMPListener uses deep API surface
+           (MultiThreadedMessageDispatcher, MPv1/MPv2c/MPv3 processing models,
+           a USM security model, CommandResponder.processPdu()), and there's
+           no test suite to catch a behavioral regression from an unforced
+           multi-minor-version jump in a legacy app in a stability-first EOL
+           window. -->
+      <groupId>org.snmp4j</groupId>
+      <artifactId>snmp4j</artifactId>
+      <version>2.2.4</version>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.emf</groupId>
+      <artifactId>org.eclipse.xsd</artifactId>
+      <version>2.2.3.v200705141058</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.emf</groupId>
+      <artifactId>org.eclipse.emf.ecore</artifactId>
+      <version>2.2.3.v200705141058</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.emf</groupId>
+      <artifactId>org.eclipse.emf.ecore.xmi</artifactId>
+      <version>2.2.3.v200705141058</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <!-- Filename says 2.2.3, but the actual Bundle-Version in the manifest is
+           2.2.1; use the manifest version, the filename is wrong. -->
+      <groupId>org.eclipse.emf</groupId>
+      <artifactId>org.eclipse.emf.ecore.change</artifactId>
+      <version>2.2.1.v200705141058</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <!-- Same filename/manifest version mismatch as ecore.change above. -->
+      <groupId>org.eclipse.emf</groupId>
+      <artifactId>org.eclipse.emf.common</artifactId>
+      <version>2.2.1.v200705141058</version>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+</project>

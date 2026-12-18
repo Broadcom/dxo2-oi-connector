@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ConnAccel>
+	<Connector id="Base" type="Base" >
+		<Listener type="http" port="7777" />
+      <Destination product="dxoi" />
+       <DXOIConnect api_endpoint="https://api.dxi-na1.saas.broadcom.com" tas_endpoint="https://apmgw.dxi-na1.saas.broadcom.com" cohort_id="${CUSTOMER_6_ORIG_DXOI_COHORT_ID}" taskey="${CUSTOMER_6_ORIG_DXOI_TASKEY}" postok="false" postinv="true" />
+
+      <ColumnMap from="Title" to="message" />
+      <ColumnMap from="ID" to="alarm_unique_id" />
+      <ColumnMap from="Related CI" to="cikey" format="App-$1" />
+
+      <Normalize evtsource="arcgis" >         
+         <Default attr="type" value="Application" />
+         <Default attr="alarmType" value="Application" />
+         
+         <ColumnMap from="Category" to="product" />
+         <ColumnMap from="Description" to="messageDetails" />
+      
+         <ValueMap input="IsOpen" output="severity" >
+            <mapentry inmatch="true" outval="Critical" />
+            <mapentry inmatch="false" outval="Normal" />
+         </ValueMap>
+      </Normalize>
+      
+      <Normalize evtsource="splunk">
+         <Default attr="type" value="HOST" />
+         <Default attr="product" value="Splunk" />
+         
+         <ColumnMap from="Remedy_Queue" to="remedy_queue" />
+         <ColumnMap from="results_link" to="alarmURL" />
+         <ColumnMap from="result.Related_CI" to="host" />
+         
+         <ValueMap input="result.Severity" output="severity" >
+            <mapentry inmatch="ERROR" outval="Critical" />
+            <mapentry inmatch=".*" outval="Normal" />
+         </ValueMap>
+      </Normalize>
+      
+      <Normalize evtsource="aws" name="GLOBAL" >
+         <Default attr="type" value="Application" />
+         <Default attr="product" value="AWS" />
+      
+         <ColumnMap from="Tags.Org" to="customer_6_org" />
+         <ColumnMap from="Tags.AppID" to="app_id" />
+         <ColumnMap from="Tags.AppID" to="cikey" />
+         <ColumnMap from="Tags.owner" to="owner" />
+         <ColumnMap from="Tags.Environment" to="customer_6_environment" />
+         <ColumnMap from="Tags.DRTier" to="dr_tier" />
+      </Normalize>
+      
+      <Normalize evtsource="aws" name="CloudWatch Alarm">
+         <Match attr="AlertType" expr="CloudWatchAlarm" />
+
+         <ValueMap input="NewStateValue" output="severity" >
+            <mapentry inmatch="ALARM" outval="Critical" />
+            <mapentry inmatch="OK" outval="Normal" />
+            <mapentry inmatch="INSUFFICIENT_DATA" outval="Unknown" />
+            <mapentry inmatch=".*" outval="Normal" />
+         </ValueMap>
+         <ValueMap input="OldStateValue" output="old_severity" >
+            <mapentry inmatch="ALARM" outval="Critical" />
+            <mapentry inmatch="OK" outval="Normal" />
+            <mapentry inmatch="INSUFFICIENT_DATA" outval="Unknown" />
+            <mapentry inmatch=".*" outval="Normal" />
+         </ValueMap>
+        
+         <Format outattr="message" pattern="${Trigger.Namespace} - Severity: ${severity} - ${AlarmName} - AppID: ${Tags.AppID}" />
+         <Format outattr="messageDetails" 
+                 pattern="Alarm Name: ${AlarmName}&#10;Namespace: ${Trigger.Namespace}&#10;Alarm Reason: ${NewStateReason}&#10;Severity: ${severity}&#10;" />
+         
+      </Normalize>
+      
+      <Normalize evtsource="aws" name="CloudWatch Rule" >
+         <Match attr="AlertType" expr="CloudWatchRule" />
+         
+         <ValueMap input="detail.state" output="severity" >
+            <mapentry inmatch="stopped|terminated" outval="Critical" />
+            <mapentry inmatch="running" outval="Normal" />
+            <mapentry inmatch="INSUFFICIENT_DATA" outval="Unknown" />
+            <mapentry inmatch=".*" outval="Normal" />
+         </ValueMap>
+      
+      </Normalize>
+      
+      <Normalize evtsource="foundry">
+         <Default attr="type" value="Application" />
+         
+         <ColumnMap from="alarm_title" to="message" />
+         <ColumnMap from="obm_imfo.Severity" to="severity" />
+         <ColumnMap from="obm_info.Description" to="messageDetails" />
+         <ColumnMap from="obm_info.Related CI" to="cikey" format="App-$1" />
+         <ColumnMap from="obm_info.ID" to="alarm_unique_id" />
+         
+         <ValueMap input="obm_info.Severity" output="severity" >
+            <mapentry inmatch="Critical" outval="Critical" />
+            <mapentry inmatch="Normal" outval="Normal" />
+            <mapentry inmatch=".*" outval="Normal" />
+         </ValueMap>
+      </Normalize>
+      
+      <Normalize evtsource="uc4" name="GLOBAL" >
+         <SplitToken input="description" splitchar="\|" >
+            <Map index="2" attr="Host" />
+            <Map index="4" attr="System" />
+            <Map index="6" attr="Client" />
+            <Map index="8" attr="Job Plan Name" />
+            <Map index="10" attr="Job Plan Number" />
+            <Map index="12" attr="Job Name" />
+            <Map index="14" attr="Job Number" />
+            <Map index="16" attr="Job Prefix" />
+         </SplitToken>
+         
+         <ColumnMap from="Host" to="host" />
+         <ColumnMap from="title" to="message" />
+         <ColumnMap from="Job Plan Name" to="job_plan_name" />
+         <ColumnMap from="Job Name" to="job_name" />
+         <ColumnMap from="Job Number" to ="job_number" />
+         <ColumnMap from="Job Prefix" to="job_prefix" />
+         
+         <Format outattr="alertKey" pattern="UC4Alert:${host}:${job_number}" />
+         <Format outattr="message" pattern="UC4 Plan ${Job Plan Number} blocked at Job ${Job Prefix}_ ${Job Number}" />
+         <Format outattr="messageDetails" pattern="Application: ${application}\nHost: ${host}\nSystem: ${System}\nClient: ${Client}\nJob Plan Name: ${Job Plan Name}\n Job Plan Number: ${Job Plan Number}\nJob name: ${Job Name}\nJob Number: ${Job Number}\nJob Prefix: ${Job Prefix}\n" />
+         
+      </Normalize>
+    </Connector>
+
+</ConnAccel>

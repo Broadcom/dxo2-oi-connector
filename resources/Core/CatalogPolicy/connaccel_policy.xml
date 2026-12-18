@@ -1,0 +1,135 @@
+<Catalog version='1.0' globalextends='GLOBAL!' >
+
+<!-- ======Event Class====== -->
+<EventClass name='Item' >
+	<Classify>
+		<Field conditional="casource" input="casource" pattern="postAlert" output="eventtype" outval="GenericItem" />
+		<Field conditional="caccid" input="caccid" pattern=".*" output="eventtype" outval="GenericItem" />
+	</Classify>
+	<Format>
+	    <Field output='CAProductIdentifier' format='77001' input='' />
+	    <Field output='MdrProduct' format='{0}' input='ConnectorConfigMdrProduct' />
+	    <Field output='MdrProdInstance' format='{0}' input='ConnectorConfigMdrProdInstance' />
+  	</Format>
+	<Write>
+		<Field type="publishcache" properties="*" />
+	</Write>
+</EventClass>
+
+<EventClass name="GenericItem" extends="Item" >
+	<Classify>
+		<Field conditional="user_class" input="user_class" pattern="^.+$" output="eventtype" outval="CAcc_HasClass" />
+		<Field input="hostname" pattern=".+" output="eventtype" outval="CAcc_ComputerSystem" />
+	</Classify>
+	<Format>
+		<Field conditional="user_class" input="user_class" output="ClassName" format="{0}" />
+		<Field conditional="!Vendor" input="" output="Vendor" format="noVendor" />
+		<Field conditional="!ProductName" input="" output="ProductName" format="noProduct" />
+	</Format>
+	<Write>
+		<Field type="publishcache" properties="*" />
+	</Write>
+</EventClass>
+
+<EventClass name="ComputerSystem" extends="GenericItem" >
+</EventClass>
+
+<EventClass name="CAcc_ComputerSystem" extends="ComputerSystem" >
+	<Format>
+		<Field input="" output="ClassName" format="ComputerSystem" />
+		<Field conditional="hostname" input="hostname" output="PrimaryDnsName" format="{0}" />
+		<Field conditional="hostname" input="hostname" output="ComputerName" format="{0}" />
+		<Field input="PrimaryDnsName" output="MdrElementID" format="{0}" />
+	</Format>
+	<Write>
+		<Field type="publishcache" properties="*" />
+	</Write>
+</EventClass>
+
+<EventClass name="CAcc_HasClass" extends="GenericItem" >
+	<Classify>
+		<Field input="user_class" pattern="ComputerSystem" output="eventtype" outval="CAcc_ComputerSystem" />
+		<Field input="user_class" pattern="Application" output="eventtype" outval="Application" />
+		<Field input="user_class" pattern="ApplicationServer" output="eventtype" outval="ApplicationServer" />
+		<Field input="user_class" pattern=".*" output="eventtype" outval="GenericItem" />
+	</Classify>
+	<Format>
+		<Field conditional="user_class" input="user_class" output="ClassName" format="{0}" />
+	</Format>
+	<Write>
+		<Field type="publishcache" properties="*" />
+	</Write>
+</EventClass>
+
+<EventClass name="Application" extends="GenericItem" >
+	<Format>
+		<Field input="hostname" output="DeviceDnsName" format="{0}" />
+	</Format>
+	<Format2>
+		<Field input="MdrElementID" output="InstanceName" format="{0}" />
+		<Field conditional="ProcessDistinguishingID" input="ProcessDistinguishingID" output="Label" format="{0}" />
+	</Format2>
+</EventClass>
+
+<EventClass name="ApplicationServer" extends="GenericItem" >
+	<Format>
+		<Field input="hostname" output="DeviceDnsName" format="{0}" />
+	</Format>
+	<Format2>
+		<Field input="MdrElementID" output="InstanceName" format="{0}" />
+		<Field conditional="ProcessDistinguishingID" input="ProcessDistinguishingID" output="Label" format="{0}" />
+	</Format2>
+</EventClass>
+
+
+<!-- ======Event Class====== -->
+<EventClass name='Alert' >
+	<Classify>
+		<Field conditional="casource" input="casource" pattern="postAlert" output="eventtype" outval="GenericAlert" />
+	</Classify>
+	<Format>
+	    <Field output='CAProductIdentifier' format='77001' input='' />
+	    <Field output='MdrProduct' format='{0}' input='ConnectorConfigMdrProduct' />
+	    <Field output='MdrProdInstance' format='{0}' input='ConnectorConfigMdrProdInstance' />
+		<Field output='AlertedMdrProduct' format='{0}' input='ConnectorConfigMdrProduct' />
+	    <Field output='AlertedMdrProdInstance' format='{0}' input='ConnectorConfigMdrProdInstance' />
+		<Field conditional="!OccurrenceTimestamp" output="OccurrenceTimestamp" format="{0}" input="{xsdateTime(now)}"/>
+	    <Field conditional="!ReportTimestamp" output='ReportTimestamp' format='{0}' input='{xsdateTime(now)}' />
+		<Field output='AlertType' format='Risk' input='' />
+	</Format>
+	<Write>
+		<Field type="publishcache" properties="*" />
+	</Write>
+</EventClass>
+
+<EventClass name="GenericAlert" extends="Alert" >
+	<Parse>
+		<Field conditional="!user_severity" input="severity" pattern=".+" output="user_severity" />
+	</Parse>
+	<Normalize>
+		<Field input="user_severity" output="Severity" type="map">
+			<mapentry mapin="[Ff][Aa][Tt][Aa][Ll]" mapout="Down" />
+			<mapentry mapin="[Dd][Oo][Ww][Nn]" mapout="Down" />
+			<mapentry mapin="[Cc][Rr][Ii][Tt][Ii][Cc][Aa][Ll]" mapout="Critical" />
+			<mapentry mapin="[Mm][Aa][Jj][Oo][Rr]" mapout="Major" />
+			<mapentry mapin="[Mm][Ii][Nn][Oo][Rr]" mapout="Minor" />
+			<mapentry mapin="[Ww][Aa][Rr][Nn][Ii][Nn][Gg]" mapout="Minor" />
+			<mapentry mapin="[Uu][Nn][Kk][Nn][Oo][Ww][Nn]" mapout="Minor" />
+			<mapentry mapin="[Nn][Oo][Rr][Mm][Aa][Ll]" mapout="Normal" />
+			<mapentry mapin="[Hh][Aa][Rr][Mm][Ll][Ee][Ss][Ss]" mapout="Normal" />
+			<mapentry mapin="[Cc][Ll][Ee][Aa][Rr]" mapout="Normal" />
+			<mapentry mapin="1" mapout="Normal" />
+			<mapentry mapin="2" mapout="Major" />
+			<mapentry mapin="3" mapout="Critical" />
+		</Field>
+	</Normalize>
+	<Format>
+		<Field conditional="!AlertedMdrElementID" input="MdrElementID" output="AlertedMdrElementID" format="{0}"/>
+		<Field conditional="NumOccur" input="NumOccur" output="userAttribute5" format="{0}" />
+	</Format>
+</EventClass>
+
+<EventClass name="USM-Entity" > 
+</EventClass>
+
+</Catalog>

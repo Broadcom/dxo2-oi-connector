@@ -1,0 +1,5 @@
+# Everything in this directory is local-only scratch and never committed,
+# except this file and the README explaining why.
+*
+!.gitignore
+!README.md

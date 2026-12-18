@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ConnAccel>
+	<Connector id="Base" type="Base" >
+		<Listener type="http" port="7777" />
+        <!--<Listener type="snmp" port="162" />-->
+        <Destination product="dxoi" />
+        <DXOIConnect api_endpoint="https://api.dxi-na1.saas.broadcom.com" tas_endpoint="https://apmgw.dxi-na1.saas.broadcom.com" cohort_id="${CUSTOMER_2_QA_DXOI_COHORT_ID}" taskey="${CUSTOMER_2_QA_DXOI_TASKEY}" postok="true" />
+    </Connector>
+    
+	<AlertSummary>
+		<Transform pattern="(HIGH CPU UTILIZATION )\(.*?\) (on device .*)" replace="$1$2" />
+		<Transform pattern="(.*experiencing high CPU utilization)\.High CPU [\d\.]+ for.*minutes.*" replace="$1" />
+		<Transform pattern="(DISK.*WARNING.*on.* )is.*" replace="$1" />
+		<Transform pattern="(Server .*: The amount of swap space free )is now .*" replace="$1 is low" />
+	</AlertSummary>
+	
+</ConnAccel>

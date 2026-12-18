@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Connector log4j logging configuration -->
+<!DOCTYPE log4j:configuration SYSTEM "log4j.dtd"
+[
+ <!-- Unless absolutely necessary, Do not change the Fromatting patterns below -->
+ <!-- Formatting patterns -->
+ <!ENTITY pc "&#x25;"> <!-- The percent character as an XML entity, so escape it -->
+ <!ENTITY debugPattern "&pc;n- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -&pc;n[&pc;d{DATE}] [&pc;p] [&pc;c]&pc;n[Thread: &pc;t]&pc;n[Method: &pc;M]&pc;n[Line Number: &pc;L]&pc;n[&pc;m]&pc;n&pc;n">
+ <!ENTITY runPattern "&pc;n- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -&pc;n[&pc;d{DATE}] [&pc;p] [&pc;c]&pc;n[&pc;m]&pc;n&pc;n">
+ <!ENTITY concisePattern "&pc;d{DATE} - &pc;p - &pc;c.&pc;M - &pc;t - &pc;F:&pc;L [&pc;m]&pc;n">
+ <!ENTITY stdoutPattern "&pc;d{MMM dd, yyyy HH:mm:ss aa} (&pc;t) - &pc;m&pc;n">
+ <!-- Current file pattern -->
+ <!ENTITY filePattern "&pc;d{ISO8601} &pc;-5p [&pc;t] &pc;C{2}.&pc;M(&pc;L) &pc;x - &pc;m&pc;n">
+
+ <!-- Logging dir -->
+ <!-- DO not change the logdir location below -->
+
+ <!ENTITY logDir "./logs">
+]
+>
+
+<!--
+Log4j configuration
+
+    Log4j arranges "loggers" into a tree hierarchy, where each node in the
+    hierarchy represents an individual logging category. The logging hierarchy
+    is generally the _same_ as the Java package hierarchy - thus if you wanted
+    to set the logger behavior for the "com.ca.sam.ifw.foo.Bar" class, you'd
+    configure the logger named "com.ca.sam.ifw.foo.Bar". Should you want to
+    configure the logging behavior for all classes in the "foo" package, you'd
+    configure the logger named "com.ca.sam.ifw.foo".
+
+Configuring log levels
+
+    In configuring loggers, you'll most often be changing the "level" filter,
+    so that you'll only see the desired level in the logging output. The default
+    filter levels are (in the order of precedence):
+
+    FATAL, ERROR, WARN, INFO, DEBUG
+
+    There is also "OFF" to disable all logging, and "ALL" to enable all logging.
+
+    When setting a particular level, log4j will log all messages of that level
+    and _higher_. Thus, if the "WARN" level has been set for a logging category,
+    all "FATAL, "ERROR", and "WARN" messages will be logged for that category.
+    All "INFO" and "DEBUG" messages will be dropped for that category.
+
+Configuring log output
+
+    Log output is controlled by "appender" definitions. However, appenders
+    only define the output resource - they do not define what log messages
+    are sent to the resource. That responsibility lies in the logger
+    category definitions, and associating loggers to appenders.
+
+Associating logging categories to logging output
+
+    Each logging category may contain zero or more "appender-ref" elements.
+    The "appender-ref" elements reference an "appender" name, and imply that
+    all log messages of this category will be sent to the appender of the given
+    name. Log4j will filter messages if they do not meet the required
+    log level (as described above). The filtering drops the message, such that
+    appender does not receive it.
+
+This file is divided into three sections:
+    - appenders, defining the destination of the log messages (e.g. files,
+      stdout)
+    - loggers, defining the behavior the logging hierarchy. This includes
+      tying portions of the logging hierarchy to the related appenders, and
+      setting the log level filters (e.g. INFO, DEBUG, ERROR)
+    - root logger, defining the behavior of the root logger of the hierarchy
+
+Other notes
+
+    - Having 'additivity="false"' prevents these log messages from appearing in
+      parent loggers. Set to "true" to have them appear in parent logs.
+ -->
+
+<log4j:configuration debug="true" xmlns:log4j="http://jakarta.apache.org/log4j/">
+
+<!--
+****************************************************************************
+* Appender definitions
+****************************************************************************
+-->
+    
+    <appender name="CONNACCEL" class="org.apache.log4j.RollingFileAppender">
+        <param name="File" value="&logDir;/ConnectorAccelerator.log"/>
+        <param name="Append" value="true"/>
+        <param name="MaxFileSize" value="20MB"/>
+        <param name="MaxBackupIndex" value="10"/>
+         <layout class="org.apache.log4j.PatternLayout">
+            <param name="ConversionPattern" value="%d{yyyy-MM-dd HH:mm:ss,SSS} %p  [%t] %c{2} - %m. %n"/>
+        </layout>
+    </appender>
+
+    <appender name="EIF" class="org.apache.log4j.RollingFileAppender">
+        <param name="File" value="&logDir;/EIFListener.log"/>
+        <param name="Append" value="true"/>
+        <param name="MaxFileSize" value="20MB"/>
+        <param name="MaxBackupIndex" value="10"/>
+         <layout class="org.apache.log4j.PatternLayout">
+            <param name="ConversionPattern" value="%d{yyyy-MM-dd HH:mm:ss,SSS} %p  [%t] %c{2} - %m. %n"/>
+        </layout>
+    </appender>
+
+    <appender name="console" class="org.apache.log4j.ConsoleAppender">
+	    <layout class="org.apache.log4j.PatternLayout">
+		<param name="ConversionPattern"
+		  value="%d{yyyy-MM-dd HH:mm:ss,SSS} %p  [%t] %c{2} - %m. %n" />
+	    </layout>
+	</appender>
+	
+    <appender name="dumplog" class="org.apache.log4j.RollingFileAppender" >
+        <param name="File" value="&logDir;/dumplog.log"/>
+        <param name="Append" value="true"/>
+        <param name="MaxFileSize" value="50MB"/>
+        <param name="MaxBackupIndex" value="10"/>
+         <layout class="org.apache.log4j.PatternLayout">
+            <param name="ConversionPattern" value="%d{yyyy-MM-dd HH:mm:ss,SSS} %m %n"/>
+        </layout>  	
+	</appender>
+    
+<!-- 
+****************************************************************************
+* Logger definitions
+****************************************************************************
+-->
+
+    <logger name="com.ca.field" additivity="false">
+        <level value="DEBUG" />
+        <appender-ref ref="CONNACCEL" />
+        <appender-ref ref="console" />
+    </logger>
+    
+    <logger name="com.broadcom.aiops" additivity="false">
+        <level value="DEBUG" />
+        <appender-ref ref="CONNACCEL" />
+        <appender-ref ref="console" />
+    </logger>
+	
+	<logger name="com.ca.field.connector.http" additivity="false">
+	    <level value="TRACE" />
+		<appender-ref ref="CONNACCEL" />
+		<appender-ref ref="console" />
+	</logger>
+    
+    <logger name="com.ca.integration.eif" additivity="false">
+        <level value="INFO" />
+        <appender-ref ref="EIF" />
+    </logger>
+
+	<logger name="dumplog" >
+		<level value="INFO" />
+		<appender-ref ref="dumplog" />
+	</logger>
+
+  	<root>
+        <level value="ERROR" />      	
+        <appender-ref ref="CONNACCEL" />
+        <appender-ref ref="console" />
+    </root>    
+    
+	
+</log4j:configuration>

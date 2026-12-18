@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ConnAccel>
+	<Connector id="chassis" type="file" format="csv" cipath="c:/ca/customers/customer-3/connaccel/chassislist_short.csv" ciPollInterval="60" alertPollInterval="-1" >
+		<Listener type="http" port="7777" />
+        <!--<Listener type="snmp" port="162" />-->
+      <Destination product="dxoi" forwarding="off" forward_endpoint="${CUSTOMER_3_CSV_FORWARD_ENDPOINT}" /> 
+      <DXOIConnect api_endpoint="https://api.dxi-na1.saas.broadcom.com" tas_endpoint="https://apmgw.dxi-na1.saas.broadcom.com" cohort_id="${CUSTOMER_3_CSV_DXOI_COHORT_ID}" taskey="${CUSTOMER_3_CSV_DXOI_TASKEY}" postok="true" postinv="false" />
+
+      <Params keyColName="modelHandle" />
+        
+      <Default attr="product" value="Spectrum" />
+
+		<ColumnMap from="Name" to="name" /> 
+      <ColumnMap from="Landscape" to="landscape" pattern="(.*) \(.*" />
+      <ColumnMap from="Model Handle_tooltip" to="modelHandle" />
+      <ColumnMap from="Type" to="type" />
+      
+    </Connector>
+	
+</ConnAccel>

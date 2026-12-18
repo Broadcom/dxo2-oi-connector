@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ConnAccel>
+	<Connector id="Base" type="Base" >
+		<Listener type="http" port="7777" />
+		<Listener type="kafka" evtsource="derms" propsfile="derms.properties" topics="admsservicestopic-test-qa" />
+        <!--<Listener type="snmp" port="162" />-->
+        <Destination product="dxoi" forwarding="off" forward_endpoint="${CUSTOMER_6_DERMS_FORWARD_ENDPOINT}" /> 
+        <DXOIConnect api_endpoint="https://api.dxi-na1.saas.broadcom.com" tas_endpoint="https://apmgw.dxi-na1.saas.broadcom.com" cohort_id="${CUSTOMER_6_DERMS_DXOI_COHORT_ID}" taskey="${CUSTOMER_6_DERMS_DXOI_TASKEY}" postok="false" />
+        
+	   <Normalize evtsource="derms" name="GLOBAL" >
+         <Default attr="product" value="DERMS" />
+         <Default attr="type" value="Application" />
+
+         <ColumnMap from="ApplicationName" to="derms_module" />
+         <ColumnMap from="Description" to="message" />
+         <ColumnMap from="Severity" to="severity" />
+         <ColumnMap from="NotificationCode" to="derms_code" />
+         <ColumnMap from="EventSource" to="derms_source" />
+         <ColumnMap from="Environment" to="derms_environment" />
+
+         <Format outattr="host" pattern="DERMS_${derms_environment}_${derms_module}" />
+         <Format outattr="cikey" pattern="${host}" />
+         <Format outattr="alertKey" pattern="${host}_${derms_code}" />
+       </Normalize>
+
+    </Connector>
+
+    <!--
+    <SNMPConfig>
+		<SNMPSource tag="EMC" oidprefix="1.3.6.1.4.1.733">
+			<OIDMap suffix=".2.1.1.0" attr="epochtime_secs" />
+			<OIDMap suffix=".2.1.2.0" attr="hostname" />
+			<OIDMap suffix=".2.1.3.0" attr="emc_class" />
+			<OIDMap suffix=".2.1.4.0" attr="element_name" />
+			<OIDMap suffix=".2.1.5.0" attr="event" />
+			<OIDMap suffix=".2.1.6.0" attr="ipAddress" />
+			<OIDMap suffix=".2.1.7.0" attr="Summary" />
+			<OIDMap suffix=".2.1.8.0" attr="certainty" />
+            <OIDMap suffix=".2.1.9.0" attr="emc_severity" />
+		</SNMPSource>
+	</SNMPConfig> 
+    -->
+    
+	<AlertSummary>
+		<Transform pattern="(HIGH CPU UTILIZATION )\(.*?\) (on device .*)" replace="$1$2" />
+		<Transform pattern="(.*experiencing high CPU utilization)\.High CPU [\d\.]+ for.*minutes.*" replace="$1" />
+		<Transform pattern="(DISK.*WARNING.*on.* )is.*" replace="$1" />
+		<Transform pattern="(Server .*: The amount of swap space free )is now .*" replace="$1 is low" />
+	</AlertSummary>
+	
+</ConnAccel>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ConnAccel>
+   <Connector id="Base" type="Base" >
+      <Listener type="http" port="7777" />
+      <Listener type="snmp" port="162" />
+      <Destination product="dxoi" />
+      <DXOIConnect api_endpoint="https://api.dxi-na1.saas.broadcom.com" tas_endpoint="https://apmgw.dxi-na1.saas.broadcom.com" cohort_id="${CUSTOMER_2_DXOI_COHORT_ID}" taskey="${CUSTOMER_2_DXOI_TASKEY}" postok="true" postinv="true" />
+
+      <ColumnMap from="Summary" to="message" />
+      <ColumnMap from="Message" to="messageDetails" />
+      <ColumnMap from="Severity" to="severity" />
+      <ColumnMap from="hostname" to="host" />
+
+      <ColumnMap from="message" to="product" pattern="(.*?):.*" />
+         
+      <Normalize evtsource="sitescope" name="GLOBAL" >
+         <ColumnMap from="ss_provider" to="product" /> 
+         <ColumnMap from="ss_host" to="host" />
+         <ColumnMap from="ss_message" to="message" />
+         <ColumnMap from="ss_ip_address" to="ip_address" />
+         <ColumnMap from="ss_full_monitor_name" to="full_monitor_name" />
+         <ColumnMap from="ss_event_closekey_pattern" to="alertKey" />
+         <ColumnMap from="ss_time" to="ss_time" />
+         <ColumnMap from="ss_drilldown_url" to="alarmURL" />
+
+         <ValueMap input="ss_severity" output="severity" >
+            <mapentry inmatch="1" outval="Normal" />
+            <mapentry inmatch="2" outval="Major" />
+            <mapentry inmatch="3" outval="Critical" />
+            <mapentry inmatch="4" outval="Information" />
+         </ValueMap>
+
+         <Format outattr="messageDetails" pattern="Group = ${ss_group}&#10;Monitor Name = ${ss_monitor_name}&#10;Severity = ${severity}&#10;Monitor Type = ${ss_monitor_type}&#10;Monitor Description = ${ss_event_description}&#10;State = ${ss_state}&#10;Sample = ${ss_sample}&#10;MonitorDrillDownURL = ${alarmURL}&#10;Monitor Target Host = ${host}&#10;Monitor Target IP = ${ip_address}&#10;Event Title = ${message}" />
+      </Normalize>
+
+      <Normalize evtsource="hpbsmbpm" name="GLOBAL" >
+         <Default attr="type" value="SyntheticTransaction" />
+         <Default attr="product" value="BSM" />
+         
+         <ColumnMap from="bsm_alertName" to="host" pattern="(.*?)_Failure" />
+         <ColumnMap from="bsmHost" to="bsm_host" />
+         <ColumnMap from="bsm_alarmURL" to="alarmURL" />
+         <ColumnMap from="bsm_alertUserMessage" to="app_id" />
+
+         <ValueMap input="bsm_alertSeverity" output="severity" >
+            <mapentry inmatch="^Informational$"   outval="Normal" /> 
+            <mapentry inmatch="^Warning$"   outval="Minor" /> 
+            <mapentry inmatch="^Minor$"      outval="Minor" /> 
+            <mapentry inmatch="^Major$"      outval="Major" /> 
+            <mapentry inmatch="^Critical$"   outval="Critical" /> 
+            <mapentry inmatch=".*"       outval="Unknown" />
+         </ValueMap>
+
+         <Format outattr="cikey" pattern="${app_id}:${host}" />
+         <Format outattr="message" pattern="HP-BSM: ${bsm_alertName}: ${bsm_alertActualDescription}" />
+         <Format outattr="messageDetails" pattern="Group = ${bsm_entityName}&#10;Monitor Name = ${bsm_alertName}&#10;Severity = ${severity}&#10;Monitor Type = ${bsm_btfNam}&#10;Monitor Description = ${bsm_alertActualDescription}&#10;State = ${bsm_alertSeverity}&#10;MonitorDrillDownURL = ${alarmURL}&#10;Monitor Target Host = ${host}&#10;Event Title = ${message}" />
+
+      </Normalize>
+
+   </Connector>
+
+   <SNMPConfig>
+      <SNMPSource tag="hpbsmbpm" snmp_enterprise_oid="1.3.6.1.4.1.5233.4" oidprefix="1.3.6.1.4.1.5233.4" >
+         <OIDMap suffix=".1" attr="bsm_entityName" />
+         <OIDMap suffix=".2" attr="bsm_alertName" />
+         <OIDMap suffix=".4" attr="bsm_alertID" />
+         <OIDMap suffix=".5" attr="bsm_alertSeverity" />
+         <OIDMap suffix=".6" attr="bsm_message" />
+         <OIDMap suffix=".7" attr="bsm_alertActualDescription" />
+         <OIDMap suffix=".8" attr="bsm_alertUserMessage" />
+         <OIDMap suffix=".9" attr="bsm_entityID" />
+         <OIDMap suffix=".11.1.4.1.3.1.9.1.1" attr="bsm_btfName" />
+         <OIDMap suffix=".11.1.4.1.3.1.9.1.2" attr="bsm_txnName" />
+         <OIDMap suffix=".11.1.4.1.3.1.3.1.1" attr="bsm_transName" />
+         <OIDMap suffix=".11.1.4.1.3.1.4.1.1" attr="bsm_time" />
+         <OIDMap suffix=".11.1.4.1.3.1.7.1.1" attr="bsmHost" />
+         <OIDMap suffix=".11.1.4.1.3.1.10.1.1" attr="bsm_alarmURL" />
+      </SNMPSource>
+
+      <SNMPSource tag="sitescope" snmp_enterprise_oid="1.3.6.1.2.1.1.3.6.1.4.1.11.2.17.1" oidprefix="1.3.6.1.4.1.11.15" >
+         <OIDMap suffix=".1.1.2" attr="ss_source_host" />
+         <OIDMap suffix=".1.1.3" attr="ss_provider" />
+         <OIDMap suffix=".1.2.1.1" attr="ss_monitor_name" />
+         <OIDMap suffix=".1.2.1.2" attr="ss_monitor_type" />
+         <OIDMap suffix=".1.2.1.3" attr="ss_monitor_uuid" />
+         <OIDMap suffix=".1.2.1.4" attr="ss_drilldown_url" />
+         <OIDMap suffix=".1.2.1.5" attr="ss_host" />
+         <OIDMap suffix=".1.2.1.6" attr="ss_ip_address" />
+         <OIDMap suffix=".1.2.1.7" attr="ss_full_monitor_name" />
+         <OIDMap suffix=".1.3.1.1" attr="ss_message" />
+         <OIDMap suffix=".1.3.1.3" attr="ss_severity" />
+         <OIDMap suffix=".1.3.1.4" attr="ss_time" />
+         <OIDMap suffix=".1.3.1.6" attr="ss_event_description" />
+         <OIDMap suffix=".1.3.1.7" attr="ss_event_key" />
+         <OIDMap suffix=".1.3.1.8" attr="ss_event_closekey_pattern" />
+         <OIDMap suffix=".1.3.1.9" attr="ss_state" />
+         <OIDMap suffix=".1.3.1.10" attr="ss_group" />
+         <OIDMap suffix=".1.3.1.12" attr="ss_sample" />
+         <OIDMap suffix=".1.3.1.13" attr="ss_monitor_desc" />
+      </SNMPSource>
+   </SNMPConfig>
+   
+   <AlertSummary>
+   </AlertSummary>
+   
+</ConnAccel>

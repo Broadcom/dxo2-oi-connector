@@ -1,0 +1,16 @@
+{
+    "severity": "CRITICAL",
+    "Job Plan Number": "111",
+    "Job Plan Name": "BN_EDI_BILLING_INTERFACE_BN301",
+    "Job Name": "BN_BN311FTP",
+    "Host": "${UC4_HOSTNAME}",
+    "title": "UC4 job 123456789 is blocked",
+    "System": "UC4G6F",
+    "Job Prefix": "BN",
+    "Job Number": "123456789",
+    "application": "UC4",
+    "isJson": "true",
+    "category": "UC4",
+    "Client": "15",
+    "status": "open"
+}

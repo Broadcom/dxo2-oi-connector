@@ -1,0 +1,26 @@
+ConnAccel
+Copyright Broadcom. All rights reserved.
+
+This product bundles or depends on third-party software under the licenses
+below. Full license texts are in the licenses/ directory; per-component detail
+is in THIRD-PARTY-NOTICES.md.
+
+Apache License, Version 2.0 (licenses/Apache-2.0.txt)
+  - Apache Kafka clients 3.3.1 (and its lz4-java, snappy-java, zstd-jni deps)
+  - Jackson 2.5.x / 2.15.x, SnakeYAML, json-path, json-smart, accessors-smart
+  - Apache Commons: httpclient, codec, logging, cli, lang
+  - Apache Log4j 2, reload4j
+  - SNMP4J 2.2.4 (vendor-repo/)
+  - Apache Tuscany SDO 1.1.1 (provided scope; not redistributed)
+
+Eclipse Public License, Version 1.0 (licenses/EPL-1.0.txt)
+  - Eclipse EMF / XSD 2007 OSGi bundles (vendor-repo/, provided scope):
+    org.eclipse.emf.common 2.2.1, org.eclipse.emf.ecore 2.2.3,
+    org.eclipse.emf.ecore.xmi 2.2.3, org.eclipse.emf.ecore.change 2.2.1,
+    org.eclipse.xsd 2.2.3
+    Source: https://www.eclipse.org  (the jars' about.html carries the
+    upstream notice; org.eclipse.emf.ecore also includes Apache-licensed
+    XML4J/Xerces-derived classes)
+
+This product includes software developed by the Apache Software Foundation
+(http://www.apache.org/).

@@ -1,0 +1,43 @@
+{
+  "AlarmName": "Test 12/15 OBM_Test_Alarm_StatusCheckFailed_Instance",
+  "AlarmDescription": null,
+  "AWSAccountId": "${AWS_ACCOUNT_ID}",
+  "NewStateValue": "ALARM",
+  "NewStateReason": "Threshold Crossed: 1 out of the last 1 datapoints [0.0 (01/07/21 18:54:00)] was greater than or equal to the threshold (0.0) (minimum 1 datapoint for OK -> ALARM transition).",
+  "StateChangeTime": "2021-07-01T18:59:46.891+0000",
+  "Region": "US West (Oregon)",
+  "AlarmArn": "arn:aws:cloudwatch:us-west-2:${AWS_ACCOUNT_ID}:alarm:Test_Alarm_StatusCheckFailed_Instance",
+  "OldStateValue": "OK",
+  "Trigger": {
+    "MetricName": "StatusCheckFailed_Instance",
+    "Namespace": "AWS/EC2",
+    "StatisticType": "Statistic",
+    "Statistic": "AVERAGE",
+    "Unit": null,
+    "Dimensions": [
+      {
+        "value": "${AWS_EC2_INSTANCE_ID}",
+        "name": "InstanceId"
+      }
+    ],
+    "Period": 300,
+    "EvaluationPeriods": 1,
+    "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+    "Threshold": 0,
+    "TreatMissingData": "- TreatMissingData: missing",
+    "EvaluateLowSampleCountPercentile": ""
+  },
+  "Tags": {
+    "Org": "Information Technology",
+    "DataClassification": "Confidential",
+    "AppID": "APP-2102",
+    "AppIDNum": "2102",
+    "CRIS": "High",
+    "Owner": "S518_S4MW_BDG3",
+    "Compliance": "None",
+    "DRTier": "TIER 1 - Active / Active",
+    "Notify": "${ALARM_NOTIFY_EMAIL}",
+    "Environment": "DEV"
+  },
+  "AlertType": "CloudWatchAlarm"
+}

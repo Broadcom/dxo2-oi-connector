@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ConnAccel>
+	<Connector id="Base" type="Base" >
+		<Listener type="http" port="7777" />
+        <!--
+        <Destination product="dxoi" />
+        <DXOIConnect api_endpoint="http://api.dxi-na1.saas.broadcom.com" tas_endpoint="http://apmgw.dxi-na1.saas.broadcom.com" cohort_id="" taskey="" />
+        -->
+    </Connector>
+
+	<AlertSummary>
+	</AlertSummary>
+	
+</ConnAccel>

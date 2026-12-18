@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ConnectorData>
+<CI>
+		<property tag="MdrElementID" value="MyMachine21" />
+		<property tag="className" value="ComputerSystem" />
+		<property tag="Description" value="Description of an Universal Connector Entity" />
+		<property tag="AdministrativeStatus" value="Managed" />
+		<property tag="Vendor" value="Dell" />
+		<property tag="PrimaryDnsName" value="MyMachine21.ca.com" />
+		<property tag="ComputerName" value="MyMachine21" />
+		<property tag="SysName" value="MyMachine21" />
+		<property tag="MemoryInGB" value="1024" />
+		<property tag="usm-core2:NumberOfPhysicalDrives" value="2" />			
+</CI>
+<CI>
+		<property tag="MdrElementID" value="MyMachine22" />
+		<property tag="className" value="ComputerSystem" />
+		<property tag="Description" value="Description of an Universal Connector Entity" />
+		<property tag="AdministrativeStatus" value="Managed" />
+		<property tag="Vendor" value="Dell" />
+		<property tag="PrimaryDnsName" value="MyMachine22.ca.com" />
+		<property tag="ComputerName" value="MyMachine22" />
+		<property tag="SysName" value="MyMachine22" />
+		<property tag="MemoryInGB" value="1024" />
+		<property tag="usm-core2:NumberOfPhysicalDrives" value="2" />			
+</CI>
+<Junk>
+	<property tag="className" value="MediaDrive" />
+	<property tag="DeviceDnsName" value="MyMachine21" />
+	<property tag="LocalUniqueID" value="Bus 2 Enclosure 2 Disk 2" />
+	<property tag="MdrElementID" value="MyMachine21:Bus 2 Enclosure 2 Disk 2" />
+	<property tag="DriveType" value="HardDrive" />
+</Junk>
+<Junk>
+	<property tag="className" value="MediaDrive" />
+	<property tag="DeviceDnsName" value="MyMachine21" />
+	<property tag="LocalUniqueID" value="Bus 1 Enclosure 1 Disk 1" />
+	<property tag="MdrElementID" value="MyMachine21:Bus 1 Enclosure 1 Disk 1" />
+	<property tag="DriveType" value="HardDrive" />
+</Junk>
+</ConnectorData>
